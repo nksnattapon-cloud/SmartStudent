@@ -190,10 +190,86 @@ function chooseSet(g,s,d,cat,mode,count=30){
 function applyPrefs(){let p=settings(),theme=p.theme==='ตามระบบ'?(matchMedia('(prefers-color-scheme: dark)').matches?'มืด':'สว่าง'):p.theme;document.body.dataset.theme=theme;document.body.dataset.size=p.size;document.querySelector('meta[name=theme-color]')?.setAttribute('content',theme==='มืด'?'#24222f':'#f7f8ff')}
 function stopMedia(){clearTimeout(memoryTimer);if(activeMedia){try{activeMedia.pause()}catch(e){}activeMedia=null}try{speechSynthesis.cancel()}catch(e){}if(speechEngine){speechToken++;try{speechEngine.abort()}catch(e){}speechEngine=null}}
 function speak(text,code='th-TH',statusId=''){if(!('speechSynthesis'in window)){if(statusId&&document.getElementById(statusId))document.getElementById(statusId).textContent='เครื่องนี้ไม่รองรับเสียงอ่าน';else alert('เครื่องนี้ไม่รองรับระบบเสียงอ่าน');return false}try{if(activeMedia){activeMedia.pause();activeMedia=null}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(String(text));u.lang=code;u.rate={ช้า:.72,ปกติ:.92,เร็ว:1.12}[settings().speed]||.92;let voices=speechSynthesis.getVoices(),v=voices.find(x=>x.lang.toLowerCase()===code.toLowerCase())||voices.find(x=>x.lang.slice(0,2)===code.slice(0,2));if(v)u.voice=v;u.onstart=()=>{let e=document.getElementById(statusId);if(e)e.textContent='กำลังอ่าน…'};u.onend=()=>{let e=document.getElementById(statusId);if(e)e.textContent='กดฟังซ้ำได้'};u.onerror=()=>{let e=document.getElementById(statusId);if(e)e.textContent='ไม่สามารถเล่นเสียงนี้ได้ ตรวจการตั้งค่าเสียงของเครื่อง'};speechSynthesis.speak(u);return true}catch(e){return false}}
-function playSound(id,statusId){let s=soundData.find(x=>x.id===id);if(!s)return;try{speechSynthesis.cancel()}catch(e){}if(activeMedia)activeMedia.pause();let a=new Audio(s.src);activeMedia=a;let el=document.getElementById(statusId);if(el)el.textContent='กำลังเล่นเสียง…';a.addEventListener('ended',()=>{if(el)el.textContent='กดฟังซ้ำได้'});a.play().catch(()=>{if(el)el.textContent='เล่นเสียงไม่ได้ กรุณาตรวจระดับเสียงหรือเบราว์เซอร์'})}
+// Audio fallback: a failed media API should never stop the exercise.
+function playSound(id,statusId){
+ let s=soundData.find(x=>x.id===id);
+ const status=t=>{let e=document.getElementById(statusId);if(e)e.textContent=t};
+ const failed=()=>status(String(statusId).startsWith('rstatus')?'เปิดเสียงไม่ได้บนเครื่องนี้':'เปิดเสียงไม่ได้ • กด “อ่านโจทย์แทน” เพื่อทำต่อ');
+ if(!s){failed();return false}
+ try{
+  try{speechSynthesis.cancel()}catch(e){}
+  if(activeMedia)activeMedia.pause();
+  if(typeof Audio!=='function'){failed();return false}
+  let a=new Audio(s.src);activeMedia=a;status('กำลังเล่นเสียง…');
+  a.addEventListener('ended',()=>{if(activeMedia===a)status('กดฟังซ้ำได้')});
+  a.addEventListener('error',()=>{if(activeMedia===a)failed()});
+  const playback=a.play();
+  if(playback&&typeof playback.catch==='function')playback.catch(()=>{if(activeMedia===a)failed()});
+  return true;
+ }catch(e){failed();return false}
+}
+const soundTextClues282={
+ 'ไก่ตัวผู้':['เอ้ก อี เอ้ก เอ้ก','สัตว์ปีกที่มักส่งเสียงตอนเช้า'],
+ 'สุนัข':['โฮ่ง โฮ่ง','สัตว์เลี้ยงที่มักเฝ้าบ้าน'],
+ 'แมว':['เหมียว เหมียว','สัตว์เลี้ยงที่มีหนวดและชอบนอน'],
+ 'วัว':['มอ มอ','สัตว์สี่ขาที่ให้เราได้นม'],
+ 'ช้าง':['แปร๋น แปร๋น','สัตว์ตัวใหญ่ที่มีงวงยาว'],
+ 'หมู':['อู๊ด อู๊ด','สัตว์ที่มีจมูกกลมและชอบคุ้ยดิน'],
+ 'อีกา':['กา กา','นกสีดำที่ส่งเสียงแหบ'],
+ 'รถไฟ':['ฉึกฉัก ฉึกฉัก / ปู๊น ปู๊น','ยานพาหนะที่วิ่งตามราง'],
+ 'รถยนต์':['บรื้น บรื้น','ยานพาหนะสี่ล้อที่วิ่งบนถนน'],
+ 'ฝนตก':['ซ่า ซ่า / เปาะแปะ','หยดน้ำจำนวนมากตกลงมาจากท้องฟ้า'],
+ 'ฟ้าร้อง':['ครืน โครม','เสียงดังจากท้องฟ้าตอนมีพายุ'],
+ 'กระดิ่งประตู':['ติ๊ง ต่อง','เสียงเรียกคนในบ้านให้มาเปิดประตู'],
+ 'กบ':['อ๊บ อ๊บ','สัตว์ที่กระโดดเก่งและมักอยู่ใกล้น้ำ'],
+ 'นาฬิกาปลุก':['ติ๊ด ติ๊ด','เสียงเตือนเมื่อถึงเวลาตื่นนอน'],
+ 'แกะ':['แบะ แบะ','สัตว์สี่ขาที่มีขนฟูใช้ทำเสื้อกันหนาวได้'],
+ 'แป้นพิมพ์':['ก๊อก แก๊ก','เสียงกดปุ่มตัวอักษรเพื่อพิมพ์ข้อความ'],
+ 'คลื่นทะเล':['ซู่ ซ่า','น้ำเคลื่อนขึ้นลงกระทบชายหาด'],
+ 'โทรศัพท์':['กริ๊ง กริ๊ง','เสียงเตือนเมื่อมีคนโทรเข้ามา'],
+ 'เปียโน':['ติ๊ง ต่อง ทำนอง','เครื่องดนตรีที่กดคีย์สีขาวและดำ'],
+ 'กีตาร์':['ตึง ติง ติง','เครื่องดนตรีที่ดีดสาย'],
+ 'กลอง':['ตึ้บ ตุ้ม ตุ้ม','เครื่องดนตรีที่ใช้มือตีหรือใช้ไม้ตี'],
+ 'ขลุ่ย':['ฟิ้ว วี๊ด เป็นทำนอง','เครื่องดนตรีที่เป่าลมผ่านท่อ'],
+ 'เป็ด':['ก๊าบ ก๊าบ','สัตว์ปีกที่ชอบว่ายน้ำและมีปากแบน'],
+ 'เครื่องบิน':['บรืนนนน','ยานพาหนะที่มีปีก บินรับส่งผู้โดยสารบนท้องฟ้า'],
+ 'นก':['จิ๊บ จิ๊บ','สัตว์ปีกที่มักเกาะอยู่บนกิ่งไม้'],
+ 'เฮลิคอปเตอร์':['ฟึ่บ ฟึ่บ ฟึ่บ','ยานพาหนะบินได้ที่มีใบพัดหมุนอยู่ด้านบน'],
+ 'จิ้งหรีด':['จิ๊บ จิ๊บ','แมลงตัวเล็กที่มักส่งเสียงยามค่ำคืน']
+};
+function listeningText282(q){
+ if(!q||q.kind!=='listen')return null;
+ if(q.soundId){
+  let sound=soundData.find(s=>s.id===q.soundId),clue=sound&&soundTextClues282[sound.th];
+  return clue?{title:'เสียงอะไรเอ่ย?',text:clue[0],hint:clue[1],lang:'th',instruction:'อ่านคำใบ้ แล้วเลือกภาพหรือคำตอบที่ตรงกัน'}:null;
+ }
+ if(typeof q.spoken==='string'&&q.spoken.trim())return {title:'อ่านแทนเสียง',text:q.spoken,hint:'',lang:String(q.lang||'th-TH').split('-')[0],instruction:'อ่านคำหรือประโยค แล้วเลือกคำตอบที่ตรงกัน'};
+ return null;
+}
+function listeningTextHTML282(q,i){
+ let c=listeningText282(q);
+ if(!c)return '';
+ let open=Boolean(exam?.listenTextOpen282?.[i]);
+ return '<div class="listen-alt282"><button type="button" id="listenAltBtn'+i+'" class="secondary wide listen-alt-btn282" onclick="toggleListeningText282('+i+')" aria-controls="listenAltText'+i+'" aria-expanded="'+open+'">'+(open?'ซ่อนโจทย์แบบอ่าน':'🔇 ไม่มีเสียง? อ่านโจทย์แทน')+'</button><div class="listen-alt-card282" id="listenAltText'+i+'" '+(open?'':'hidden')+'><strong class="listen-alt-title282">'+esc(c.title)+'</strong><div class="listen-alt-main282" lang="'+esc(c.lang)+'">'+esc(c.text)+'</div>'+(c.hint?'<div class="listen-alt-hint282">'+esc(c.hint)+'</div>':'')+'<small>'+esc(c.instruction)+'</small></div></div>';
+}
+function toggleListeningText282(i){
+ const e=exam,q=e?.qs[i],c=listeningText282(q);
+ if(!e||!c||e.online25?.locked)return;
+ let card=document.getElementById('listenAltText'+i),btn=document.getElementById('listenAltBtn'+i);
+ if(!card||!btn)return;
+ e.listenTextOpen282=e.listenTextOpen282||{};
+ e.listenTextUsed282=e.listenTextUsed282||{};
+ const open=!e.listenTextOpen282[i];
+ e.listenTextOpen282[i]=open;
+ if(open){e.listenTextUsed282[i]=true;stopMedia()}
+ card.hidden=!open;btn.setAttribute('aria-expanded',String(open));
+ btn.textContent=open?'ซ่อนโจทย์แบบอ่าน':'🔇 ไม่มีเสียง? อ่านโจทย์แทน';
+ let status=document.getElementById('qstatus'+i);
+ if(open&&status)status.textContent='อ่านโจทย์แทนเสียงได้';
+}
 function speakQuestion(i){let q=exam?.qs[i];if(!q)return;let x=q.question;if(q.pic||q.kind==='match'||q.kind==='memory')x=x.split('\n')[0];else x=x.replaceAll('×',' คูณ ').replaceAll('÷',' หาร ').replaceAll('+',' บวก ').replaceAll('−',' ลบ ').replaceAll('= ?',' เท่ากับเท่าไร');speak(x,'th-TH','qstatus'+i)}
 function speakOption(i,j){let q=exam?.qs[i];if(!q)return;let x=q.options[j];let p=pictures.find(r=>r.icon===x);if(p)x=p.th;speak(x,q.kind==='listen'?(q.lang||'th-TH'):exam.subject==='eng'&&/^[A-Za-z ]+$/.test(x)?'en-US':exam.subject==='chinese'&&/[\u4e00-\u9fff]/.test(x)?'zh-CN':'th-TH','qstatus'+i)}
-function playListening(i,review=false){let q=review?result?.qs[i]:exam?.qs[i];if(!q)return;let id=(review?'rstatus':'qstatus')+i;if(q.soundId)playSound(q.soundId,id);else if(q.spoken)speak(q.spoken,q.lang||'th-TH',id)}
+function playListening(i,review=false){let q=review?result?.qs[i]:exam?.qs[i];if(!q)return;let id=(review?'rstatus':'qstatus')+i;if(q.soundId)playSound(q.soundId,id);else if(q.spoken){try{if(speak(q.spoken,q.lang||'th-TH',id)===false){let el=document.getElementById(id);if(el)el.textContent=review?'เครื่องนี้ไม่รองรับเสียงอ่าน':'เปิดเสียงไม่ได้ • กด “อ่านโจทย์แทน” เพื่อทำต่อ'}}catch(e){let el=document.getElementById(id);if(el)el.textContent=review?'เครื่องนี้ไม่รองรับเสียงอ่าน':'เปิดเสียงไม่ได้ • กด “อ่านโจทย์แทน” เพื่อทำต่อ'}}}
 function readExample(i,review=false){let q=review?result?.qs[i]:exam?.qs[i];if(q)speak(practiceSpoken(q),q.lang,(review?'rstatus':'readexample'+i))}
 function setPref(k,v){settings()[k]=v;persist();applyPrefs()}
 function footer(page,total,prev,next,disablePrev,disableNext,nextLabel='ถัดไป ›',status=''){return '<div class="book-footer" id="bookfooter"><div><button class="btn" '+(disablePrev?'disabled':'')+' onclick="'+prev+'">‹ ก่อนหน้า</button></div><div>'+page+' / '+total+(status?'<small style="display:block;color:var(--sub);font-size:12px;font-weight:600" aria-live="polite">'+esc(status)+'</small>':'')+'</div><div><button class="primary" '+(disableNext?'disabled':'')+' onclick="'+next+'">'+esc(nextLabel)+'</button></div></div>'}
@@ -291,7 +367,7 @@ function regularChoices(q,i,kg){let pic=questionVisual(q)&&q.options.every(x=>St
 function examQuestion(q,i,kg){let qtext=q.kind==='read'?'อ่านคำหรือประโยคที่แสดง':q.question;let h='<section class="paper-question" id="question'+i+'"><div class="row"><span class="question-number">ข้อที่ '+(i+1)+'</span>'+(kg&&q.kind!=='read'?'<button class="back small-btn" onclick="speakQuestion('+i+')">🔊 ฟังคำถาม</button>':'')+'</div><h3 class="'+(kg||questionVisual(q)?'visual':'')+'">'+esc(qtext)+'</h3>'+imageHTML(q);
  if(q.kind==='match')h+=matchQuestionHTML(q,i);
  else if(q.kind==='read')h+=readQuestionHTML(q,i);
- else if(q.kind==='listen'){h+='<div class="center"><button class="audio-ball" onclick="playListening('+i+')" aria-label="ฟังเสียง">🔊</button><b>กดเพื่อฟังเสียง</b><div id="qstatus'+i+'" class="muted">ฟังซ้ำได้</div>'+(q.soundId?'':'')+'</div>'+regularChoices(q,i,kg)}
+ else if(q.kind==='listen'){h+='<div class="center"><button class="audio-ball" onclick="playListening('+i+')" aria-label="ฟังเสียง">🔊</button><b>กดเพื่อฟังเสียง</b><div id="qstatus'+i+'" class="muted" role="status">ฟังซ้ำได้</div>'+'</div>'+listeningTextHTML282(q,i)+regularChoices(q,i,kg)}
  else if(q.kind==='memory'){let m=exam.memSeen[i];if(m==='show'){h+='<div class="reading-pic" style="font-size:35px">'+esc(q.memoryText)+'</div><p class="center muted">จดจำลำดับภาพ</p>'}else if(m==='done'){h+=regularChoices(q,i,kg)}else{h+='<button class="secondary wide" onclick="revealMemory('+i+')">👀 เปิดภาพให้จดจำ</button><p class="muted center">ภาพจะปิดอัตโนมัติ แล้วจึงเลือกคำตอบ</p>'}}
  else h+=regularChoices(q,i,kg);
  return h+'</section>'
@@ -303,12 +379,12 @@ document.addEventListener('touchend',ev=>{if(!swipeStart)return;let t=ev.changed
 function correctAnswer(q,a){if(a===null||a===undefined)return false;if(q.kind==='match')return Array.isArray(a)&&a.length===q.map.length&&a.every((v,j)=>v===q.map[j]);if(q.kind==='read')return typeof a==='object'&&a.matched===true;return q.answer===a}
 function feedback(score,count){let p=count?score/count:0;return p>=.9?{name:'ดีเยี่ยม',icon:'🏆',bg:'#fff0c3',accent:'#e5ae32',text:'#9a6810',message:'สุดยอดเลย',effect:'gold',sub:'ความตั้งใจของหนูยอดเยี่ยมมาก'}:p>=23/30?{name:'ดีมาก',icon:'🌟',bg:'#ece5ff',accent:'#8467d6',text:'#5942a7',message:'เก่งมาก',effect:'stars',sub:'ทำได้ดีมาก พัฒนาต่อไปนะ'}:p>=.6?{name:'ดี',icon:'🎉',bg:'#e0f5e7',accent:'#53ae80',text:'#267f54',message:'ทำได้ดีเลย',effect:'balloons',sub:'ทุกครั้งที่ฝึกทำให้เราเก่งขึ้น'}:p>=.5?{name:'พอใช้',icon:'💪',bg:'#e4efff',accent:'#6594d1',text:'#3469aa',message:'พยายามได้ดีมาก',effect:'gentle',sub:'มาทบทวนข้อที่ยังไม่เข้าใจกัน'}:{name:'ควรฝึกเพิ่มเติม',icon:'🌱',bg:'#fff1df',accent:'#de9a58',text:'#96642f',message:'ไม่เป็นไรนะ',effect:'gentle',sub:'ทุกครั้งที่ฝึกคือการพัฒนาตัวเอง'};}
 function playChime(effect){if(!settings().effects)return;try{let AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;let ctx=new AC(),notes=effect==='gold'?[523,659,784,1047]:effect==='stars'?[523,659,784]:effect==='balloons'?[523,659,698]:[440,523];ctx.resume().then(()=>{notes.forEach((hz,i)=>{let o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+i*.15;o.type='sine';o.frequency.value=hz;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.055,t+.025);g.gain.exponentialRampToValueAtTime(.0001,t+.24);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+.26)});setTimeout(()=>ctx.close(),1300)}).catch(()=>{})}catch(e){}}
-finishExam=function(timedOut=false){let e=exam;if(!e)return;clearInterval(quizClock);stopMedia();let score=e.qs.reduce((n,q,i)=>n+Number(correctAnswer(q,e.answers[i])),0);result={id:String(Date.now())+Math.random(),profile:profile().id,nickname:e.nickname,grade:e.grade,subject:e.subject,title:e.title,level:e.level,category:e.category,sourceMode:e.sourceMode,lang:e.lang,iqType:e.iqType,listenType:e.listenType,date:new Date().toISOString(),score,count:e.qs.length,ms:Date.now()-e.start,qs:e.qs,answers:e.answers,timedOut,manual:e.answers.filter(a=>a&&typeof a==='object'&&!Array.isArray(a)&&a.manual).length};db.history.unshift(result);let seen=new Set(db.seen[e.seenKey]||[]);e.qs.filter((q,i)=>isAnswered(e.answers[i])).forEach(q=>seen.add(questionID(q)));db.seen[e.seenKey]=[...seen].slice(-3000);persist();exam=null;view='result';filter='all';reviewIndex=0;render();window.scrollTo(0,0);playChime(feedback(score,result.count).effect)}
+finishExam=function(timedOut=false){let e=exam;if(!e)return;clearInterval(quizClock);stopMedia();let score=e.qs.reduce((n,q,i)=>n+Number(correctAnswer(q,e.answers[i])),0);result={id:String(Date.now())+Math.random(),profile:profile().id,nickname:e.nickname,grade:e.grade,subject:e.subject,title:e.title,level:e.level,category:e.category,sourceMode:e.sourceMode,lang:e.lang,iqType:e.iqType,listenType:e.listenType,date:new Date().toISOString(),score,count:e.qs.length,ms:Date.now()-e.start,qs:e.qs,answers:e.answers,timedOut,listenTextUsed282:Object.keys(e.listenTextUsed282||{}).length,manual:e.answers.filter(a=>a&&typeof a==='object'&&!Array.isArray(a)&&a.manual).length};db.history.unshift(result);let seen=new Set(db.seen[e.seenKey]||[]);e.qs.filter((q,i)=>isAnswered(e.answers[i])).forEach(q=>seen.add(questionID(q)));db.seen[e.seenKey]=[...seen].slice(-3000);persist();exam=null;view='result';filter='all';reviewIndex=0;render();window.scrollTo(0,0);playChime(feedback(score,result.count).effect)}
 function nicknameFor(r){return r.nickname||db.profiles.find(p=>p.id===r.profile)?.name||'นักเรียน'}
 function taskBars(r){let by={};r.qs.forEach((q,i)=>{let k=q.topic||'ทั่วไป';if(!by[k])by[k]={n:0,c:0};by[k].n++;by[k].c+=Number(correctAnswer(q,r.answers[i]))});return '<div class="panel"><h3>ผลการประเมินแยกตามทักษะ</h3>'+Object.entries(by).map(([k,x])=>'<div style="margin:12px 0"><div class="row"><span>'+esc(k)+'</span><b>'+x.c+'/'+x.n+'</b></div><div class="historybar"><div style="width:'+x.c/x.n*100+'%;background:'+(x.c===x.n?'#66b68f':'#e1b758')+'"></div></div></div>').join('')+(Object.entries(by).some(([k,x])=>x.c<x.n)?'<div class="notice"><b>ทักษะที่ควรทบทวน:</b> '+Object.entries(by).filter(([k,x])=>x.c<x.n).map(([k])=>esc(k)).join('、')+'</div>':'')+'</div>'}
 resultPage=function(){if(!result){go('history');return}let r=result,p=r.count?r.score/r.count:0,t=feedback(r.score,r.count),name=nicknameFor(r),effect=t.effect==='gold'||t.effect==='stars'||t.effect==='balloons';
 let conf=effect?Array.from({length:t.effect==='gold'?32:16},(_,i)=>'<i aria-hidden="true" class="confetti" style="--x:'+(i*37%100)+'%;--c:'+['#f3c64f','#a48de8','#e793a8','#7bd0a8','#71b7ed'][i%5]+';--dur:'+(1.8+i%5*.23)+'s;--delay:'+(i%9*.07)+'s;'+(t.effect==='stars'?'border-radius:50%':'')+'"></i>').join(''):'';
-mainContent('<div class="resulthero" style="background:'+t.bg+';color:'+t.text+'">'+conf+'<div class="success-art">'+t.icon+'</div><h1 style="margin:8px 0">'+esc(t.message)+' '+esc(name)+'!</h1><p style="margin:0">'+esc(t.sub)+'</p><p style="font-size:13px;margin:8px 0">'+esc(r.title||subName(r.subject))+' • '+esc(r.grade)+' • '+levels[r.level]+'</p><div class="score-ring" style="--pct:'+p*100+'%;background:conic-gradient('+t.accent+' '+p*100+'%,#ffffff8c 0)"><div style="background:#fffdf9;color:'+t.text+'"><b>'+r.score+'/'+r.count+'</b><span>'+(p*100).toFixed(2)+'%</span></div></div><h2 style="margin:10px 0 0">ผลประเมิน: '+t.name+'</h2></div><div class="stats"><div class="stat"><b style="color:#25845d">'+r.score+'</b><small>ตอบถูก</small></div><div class="stat"><b style="color:#cc616b">'+(r.count-r.score)+'</b><small>ตอบผิด / ไม่ตอบ</small></div><div class="stat"><b>'+duration(r.ms)+'</b><small>เวลาที่ใช้</small></div></div>'+(r.timedOut?'<div class="notice">หมดเวลาที่กำหนด ข้อที่ยังไม่ตอบนับเป็นไม่ถูก</div>':'')+(r.subject==='iq'?taskBars(r)+'<p class="muted">เป็นคะแนนแบบฝึกทักษะ ไม่ใช่ค่า IQ มาตรฐาน</p>':'')+(r.subject==='read'?'<div class="notice">การประเมินเป็นการเปรียบเทียบข้อความที่ระบบรู้จำ ไม่ใช่คะแนนความถูกต้องของเสียงหรือวรรณยุกต์'+(r.manual?' • ผู้ปกครองตรวจเอง '+r.manual+' ข้อ':'')+'</div>':'')+'<div class="panel"><h3>เกณฑ์การประเมิน</h3>'+[['27–30','ดีเยี่ยม'],['23–26','ดีมาก'],['18–22','ดี'],['15–17','พอใช้'],['0–14','ควรฝึกเพิ่มเติม']].map(([s,n])=>'<div class="row" style="border-radius:9px;padding:9px;'+(t.name===n?'background:'+t.bg+';color:'+t.text:'')+'"><span>'+s+' คะแนน</span><b>'+n+(t.name===n?' ✓':'')+'</b></div>').join('')+'</div><div class="panel"><button class="primary wide" onclick="openReview(\'all\')">📖 เปิดหนังสือเฉลย '+r.count+' ข้อ</button><button class="secondary wide" style="margin-top:9px" '+(r.score===r.count?'disabled':'')+' onclick="openReview(\'wrong\')">ทบทวนเฉพาะข้อที่ตอบผิด</button><div class="flex" style="margin-top:9px"><button class="btn" style="flex:1" onclick="newFromResult()">ทำชุดใหม่</button><button class="btn" style="flex:1" onclick="go(\'games\')">🎮 เล่นเกม</button></div><p class="muted center">'+(saveError?'ไม่สามารถบันทึกผลลงเครื่องได้':'บันทึกผลสอบแล้ว')+'</p></div>');}
+mainContent('<div class="resulthero" style="background:'+t.bg+';color:'+t.text+'">'+conf+'<div class="success-art">'+t.icon+'</div><h1 style="margin:8px 0">'+esc(t.message)+' '+esc(name)+'!</h1><p style="margin:0">'+esc(t.sub)+'</p><p style="font-size:13px;margin:8px 0">'+esc(r.title||subName(r.subject))+' • '+esc(r.grade)+' • '+levels[r.level]+'</p><div class="score-ring" style="--pct:'+p*100+'%;background:conic-gradient('+t.accent+' '+p*100+'%,#ffffff8c 0)"><div style="background:#fffdf9;color:'+t.text+'"><b>'+r.score+'/'+r.count+'</b><span>'+(p*100).toFixed(2)+'%</span></div></div><h2 style="margin:10px 0 0">ผลประเมิน: '+t.name+'</h2></div><div class="stats"><div class="stat"><b style="color:#25845d">'+r.score+'</b><small>ตอบถูก</small></div><div class="stat"><b style="color:#cc616b">'+(r.count-r.score)+'</b><small>ตอบผิด / ไม่ตอบ</small></div><div class="stat"><b>'+duration(r.ms)+'</b><small>เวลาที่ใช้</small></div></div>'+(r.timedOut?'<div class="notice">หมดเวลาที่กำหนด ข้อที่ยังไม่ตอบนับเป็นไม่ถูก</div>':'')+(r.listenTextUsed282?'<div class="notice"><b>ใช้โจทย์แบบอ่านแทนเสียง '+Number(r.listenTextUsed282)+' ข้อ</b><br>คะแนนรวมตามคำตอบเดิม แต่ส่วนนี้เป็นการอ่าน/คำใบ้ ไม่ใช่การทดสอบฟังเสียงโดยตรง</div>':'')+(r.subject==='iq'?taskBars(r)+'<p class="muted">เป็นคะแนนแบบฝึกทักษะ ไม่ใช่ค่า IQ มาตรฐาน</p>':'')+(r.subject==='read'?'<div class="notice">การประเมินเป็นการเปรียบเทียบข้อความที่ระบบรู้จำ ไม่ใช่คะแนนความถูกต้องของเสียงหรือวรรณยุกต์'+(r.manual?' • ผู้ปกครองตรวจเอง '+r.manual+' ข้อ':'')+'</div>':'')+'<div class="panel"><h3>เกณฑ์การประเมิน</h3>'+[['27–30','ดีเยี่ยม'],['23–26','ดีมาก'],['18–22','ดี'],['15–17','พอใช้'],['0–14','ควรฝึกเพิ่มเติม']].map(([s,n])=>'<div class="row" style="border-radius:9px;padding:9px;'+(t.name===n?'background:'+t.bg+';color:'+t.text:'')+'"><span>'+s+' คะแนน</span><b>'+n+(t.name===n?' ✓':'')+'</b></div>').join('')+'</div><div class="panel"><button class="primary wide" onclick="openReview(\'all\')">📖 เปิดหนังสือเฉลย '+r.count+' ข้อ</button><button class="secondary wide" style="margin-top:9px" '+(r.score===r.count?'disabled':'')+' onclick="openReview(\'wrong\')">ทบทวนเฉพาะข้อที่ตอบผิด</button><div class="flex" style="margin-top:9px"><button class="btn" style="flex:1" onclick="newFromResult()">ทำชุดใหม่</button><button class="btn" style="flex:1" onclick="go(\'games\')">🎮 เล่นเกม</button></div><p class="muted center">'+(saveError?'ไม่สามารถบันทึกผลลงเครื่องได้':'บันทึกผลสอบแล้ว')+'</p></div>');}
 function newFromResult(){grade=result.grade;chosenGrade=grade;profile().grade=grade;classSelected=true;persist();subject=result.subject;level=result.level;category=result.category||'ทั้งหมด';language=result.lang||'อังกฤษ';iqType=result.iqType||'ทั้งหมด';listenType=result.listenType||'เสียงจริง';sourceMode=result.sourceMode||'all';go('setup')}
 function openReview(f){filter=f;reviewIndex=0;setView('review')}
 function reviewIndices(){return result?result.qs.map((q,i)=>i).filter(i=>filter==='all'||!correctAnswer(result.qs[i],result.answers[i])):[]}
