@@ -2,20 +2,10 @@
 <html lang="th">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#5143a6"><meta name="apple-mobile-web-app-capable" content="yes"><title>Smart Student | ห้องเรียนสนุก</title>
-<link rel="stylesheet" href="style.css?v=23">
-</head><body><header><div class="head"><div class="brand"><div class="logo">✦</div><div>Smart Student<span class="subbrand">ห้องเรียนสนุก</span></div></div><button class="profile" onclick="view==='home'?openNickname22():go('settings')">👤 <span id="profileLabel">นักเรียน</span></button></div></header><main id="app"></main><nav class="nav" id="nav"></nav>
+<link rel="stylesheet" href="style.css?v=24">
+</head><body><header><div class="head"><div class="brand"><div class="logo">✦</div><div>Smart Student<span class="subbrand">ห้องเรียนสนุก</span></div></div><button id="profileButton24" class="profile profile-button24" onclick="openNickname22()" aria-label="บัญชีนักเรียน"><span id="profileLabel">นักเรียน</span></button></div></header><main id="app"></main><nav class="nav" id="nav"></nav>
 
-<dialog id="nicknameDialog22" aria-labelledby="nicknameTitle22">
-  <form id="nicknameForm22" novalidate>
-    <div class="nickname-top22"><div class="nickname-avatar22" aria-hidden="true">👤</div><button class="nickname-close22" type="button" aria-label="ปิดหน้าต่าง" onclick="closeNickname22()">×</button></div>
-    <h2 id="nicknameTitle22">ชื่อเล่นของฉัน</h2>
-    <p>ใช้ชื่อเล่นนี้แสดงในหน้าหลักและสรุปผลการเรียน</p>
-    <label for="nicknameInput22">ชื่อเล่น</label>
-    <input id="nicknameInput22" name="nickname" type="text" maxlength="40" autocomplete="off" placeholder="เช่น น้องต้นกล้า" required>
-    <span id="nicknameError22" role="alert"></span>
-    <div class="nickname-actions22"><button type="button" class="nickname-cancel22" onclick="closeNickname22()">ยกเลิก</button><button type="submit" class="nickname-save22">บันทึกชื่อเล่น</button></div>
-  </form>
-</dialog>
+<dialog id="nicknameDialog22" class="account-dialog24" aria-labelledby="account-title24"></dialog>
 <script src="question-bank.js"></script>
 <script src="core.js"></script>
 <script src="audio.js"></script>
@@ -28,5 +18,5 @@
 <script src="religion.js"></script>
 <script src="workbook.js"></script>
 <script src="kindergarten.js?v=23"></script>
-<script src="nickname.js"></script>
-<script src="start.js"></script></body></html>
+<script src="nickname.js?v=24"></script>
+<script src="start.js?v=24"></script></body></html>
