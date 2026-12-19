@@ -166,3 +166,50 @@ button.v22-object{cursor:pointer;touch-action:manipulation}
 .practice-play{font-size:clamp(18px,5vw,23px);min-height:58px;margin:14px 0 4px}
 .practice-status{min-height:44px;line-height:1.5;margin-top:8px}
 .practice-note{margin:12px 0}
+
+/* V2.3 preschool: illustrated clay art, not emoji-sized answer graphics. */
+.kindergarten23{--purple:#7641c7;--purple2:#9a65da;--paper:#fffaf2}
+.kindergarten23 .book-cover{background:linear-gradient(142deg,#e7dcfa,#cfb8ef);padding:10px 9px 14px;border-radius:22px}
+.kindergarten23 .paper{border:1px solid #e4d6be;border-radius:21px 21px 15px 15px;box-shadow:0 5px 0 #e2d5c3,0 9px 0 #f0e4d2,0 12px 12px #8d6cb122}
+.kindergarten23 .paper-question h3.visual{font-size:clamp(23px,5.6vw,32px);line-height:1.42;text-align:center;font-weight:800;margin:14px 0}
+.kindergarten23 .v22-choice-grid{gap:10px}
+.kindergarten23 .v22-choice{border-radius:20px;background:#fff;min-height:90px;padding:7px 6px;flex-direction:column;color:#45245c}
+.kindergarten23 .v22-choice.picked{border-color:#7641c7;background:#f1e8ff;box-shadow:0 0 0 1px #7641c7}
+.kindergarten23 .v22-choice .letter{font-size:17px;align-self:flex-start;line-height:1.3}
+.kindergarten23 .v22-choice .v22-visual{width:100%;gap:3px;justify-content:center}
+.kg-art{display:inline-block;width:100%;max-width:160px;aspect-ratio:1/1;flex-shrink:0;background-repeat:no-repeat;border-radius:13px;vertical-align:middle;background-color:#fff9ed}
+.kindergarten23 .v22-choice .kg-art{width:100%;max-width:145px}
+.kindergarten23 .v22-choice .v22-visual.many .kg-art{width:calc(33.3% - 4px);max-width:55px}
+.kindergarten23 .v22-choice .v22-visual:has(.kg-art:nth-child(2)) .kg-art{max-width:65px;width:45%}
+.kindergarten23 .v22-choice .v22-visual.many:has(.kg-art:nth-child(3)) .kg-art{max-width:55px;width:30%}
+.kindergarten23 .v22-match-card .kg-art{width:100%;max-width:92px}
+.kindergarten23 .v22-match-card .v22-visual.many .kg-art{width:30%;max-width:48px}
+.kindergarten23 .v22-object .kg-art{width:100%;max-width:110px}
+.kindergarten23 .v22-object.marked{border-color:#168975;background:#d9f6ec}
+.kindergarten23 .v22-choice-grid.numeric .v22-choice{font-size:32px;min-height:82px}
+.kindergarten23 .v22-choice-grid .small-btn{font-size:12px;min-height:31px}
+.kindergarten23 .kg-tile .kg-art{max-width:103px;width:70%;margin:auto}
+.kindergarten23 .kg-tile{min-height:150px;justify-content:center;gap:8px;padding:12px 5px}
+.kg-setup-hero .kg-art{width:90px;max-width:26vw}
+.kg-calendar{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-height:80px;min-width:78px;width:100%;max-width:135px;background:linear-gradient(#fffefa,#fff0d1);border-radius:14px;box-shadow:0 5px 0 #c9adc6,0 8px 11px #5a3b6c24;border-top:12px solid #b473df;color:#522c75;padding:7px;position:relative;font-size:16px;overflow-wrap:anywhere;text-align:center}
+.kg-calendar i:before,.kg-calendar i:after{content:"";width:8px;height:15px;position:absolute;top:-17px;background:#76727c;border-radius:8px;left:24%}
+.kg-calendar i:after{left:auto;right:24%}.kg-calendar strong{font-size:clamp(13px,3.8vw,20px)}.kg-calendar small{color:#7a588b;font-size:16px}
+.kg-shape-wrap{display:inline-flex;align-items:center;justify-content:center;aspect-ratio:1;width:100%;max-width:138px;border-radius:14px;background:#fff9f1}
+.kg-shape{position:relative;display:block;width:85%;height:85%;background:radial-gradient(circle at 25% 18%,#ffffff85 0%,transparent 35%),linear-gradient(155deg,var(--clay) 35%,color-mix(in srgb,var(--clay) 75%,#512e31));box-shadow:inset -4px -5px 8px #0002,inset 3px 3px 8px #fff4;filter:drop-shadow(0px 6px 3px #5b3b3828);border-radius:20%}
+.kg-circle,.kg-sphere{border-radius:50%}.kg-oval{width:88%;height:66%;border-radius:50%}.kg-rectangle{width:95%;height:62%;border-radius:13%}.kg-triangle{clip-path:polygon(50% 0%,98% 93%,2% 93%);border-radius:0}.kg-diamond{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);border-radius:0}.kg-pentagon{clip-path:polygon(50% 0,98% 37%,80% 97%,20% 97%,2% 37%)}.kg-hexagon{clip-path:polygon(25% 4%,75% 4%,100% 50%,75% 96%,25% 96%,0 50%)}.kg-star{clip-path:polygon(50% 0,64% 34%,99% 37%,73% 61%,79% 98%,50% 79%,19% 98%,26% 61%,0 37%,35% 34%)}.kg-heart{clip-path:polygon(50% 96%,7% 52%,1% 30%,8% 10%,26% 2%,50% 15%,74% 2%,92% 10%,99% 30%,93% 52%)}.kg-semicircle{height:46%;width:90%;border-radius:100% 100% 0 0}.kg-cube{clip-path:polygon(50% 0,96% 24%,96% 76%,50% 100%,4% 76%,4% 24%);background:conic-gradient(from 0deg at 50% 45%,color-mix(in srgb,var(--clay) 60%, #fff) 0deg 120deg,var(--clay) 120deg 240deg,color-mix(in srgb,var(--clay) 80%,#572c48) 240deg)}.kg-cone{clip-path:polygon(50% 0,94% 72%,100% 85%,80% 96%,20% 96%,0 85%,6% 72%);background:linear-gradient(100deg,#0004,var(--clay) 50%,#fff4),var(--clay)}.kg-cylinder{height:88%;width:64%;border-radius:50%/15%;background:linear-gradient(90deg,#0003,var(--clay) 50%,#fff4),var(--clay)}.kg-cylinder:before{content:"";position:absolute;top:0;left:0;width:100%;height:26%;border-radius:50%;background:color-mix(in srgb,var(--clay) 75%,#fff)}
+.kg-shape i,.kg-shape b{position:absolute;background:#4a2d33;top:54%;width:11%;height:11%;border-radius:50%;box-shadow:inset 2px 2px 0 #fffc}.kg-shape i{left:33%}.kg-shape b{right:33%}.kg-shape em{position:absolute;width:18%;height:11%;border:0;border-bottom:3px solid #4a2d33;border-radius:50%;top:64%;left:41%}
+.kg-trafficlight{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:62px;background:linear-gradient(100deg,#52525b,#252631);padding:6px;border-radius:20px;gap:5px;box-shadow:0 5px 6px #322b4533}
+.kg-trafficlight i{width:39px;height:39px;border-radius:50%;background:#727378;box-shadow:inset 2px 3px 4px #0006}.kg-trafficlight .red.lit{background:#f34449;box-shadow:0 0 9px #ff3434,inset 2px 3px 4px #fff6}.kg-trafficlight .yellow.lit{background:#ffc92a;box-shadow:0 0 9px #ffc400,inset 2px 3px 4px #fff6}.kg-trafficlight .green.lit{background:#42cf74;box-shadow:0 0 9px #37c969,inset 2px 3px 4px #fff6}
+.kg-sky{display:inline-grid;place-items:center;aspect-ratio:1;width:100%;max-width:120px;border-radius:14px;background:#a9ddf7}.kg-sky i{width:55%;height:55%;background:radial-gradient(circle,#ffdf66,#f7b12c);border-radius:50%;box-shadow:0 0 13px #ffd460}.kg-moon{background:#5b5b91}.kg-moon i{background:#fff1ab;box-shadow:12px -8px 0 #5b5b91}
+.practice-picture .kg-art{width:clamp(125px,52vw,208px);max-width:none}
+[data-theme=มืด].kindergarten23 .paper{background:#37303e;border-color:#63556f}
+[data-theme=มืด].kindergarten23 .v22-choice.picked{background:#d9c5fe;color:#45245c}
+/* Keep single pictures prominent and make counted choices use the whole cell. */
+.kindergarten23 .v22-picture-board:has(>.v22-object:only-child){grid-template-columns:minmax(0,1fr);justify-items:center}
+.kindergarten23 .v22-picture-board:has(>.v22-object:only-child)>.v22-object{width:min(78%,228px);min-height:150px}
+.kindergarten23 .v22-picture-board:has(>.v22-object:only-child) .kg-art{max-width:200px}
+.kindergarten23 .v22-choice .v22-visual.many .kg-art,.kindergarten23 .v22-choice .v22-visual.many:has(.kg-art:nth-child(3)) .kg-art,.kindergarten23 .v22-match-card .v22-visual.many .kg-art{width:100%;max-width:none}
+.kindergarten23 .v22-choice .v22-visual.many,.kindergarten23 .v22-match-card .v22-visual.many{gap:3px}
+.kindergarten23 .v22-choice .v22-visual:has(.kg-art:only-child){min-height:100px}
+.kindergarten23 .v22-match-card .v22-visual:has(.kg-art:only-child){width:100%}
+.kindergarten23 .kg-tile .kg-art{background-color:var(--t,#fff9ed);border:1px solid #f2e8da}
