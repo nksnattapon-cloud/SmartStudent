@@ -196,7 +196,7 @@ function speakOption(i,j){let q=exam?.qs[i];if(!q)return;let x=q.options[j];let 
 function playListening(i,review=false){let q=review?result?.qs[i]:exam?.qs[i];if(!q)return;let id=(review?'rstatus':'qstatus')+i;if(q.soundId)playSound(q.soundId,id);else if(q.spoken)speak(q.spoken,q.lang||'th-TH',id)}
 function readExample(i,review=false){let q=review?result?.qs[i]:exam?.qs[i];if(q)speak(q.readText,q.lang,(review?'rstatus':'qstatus')+i)}
 function setPref(k,v){settings()[k]=v;persist();applyPrefs()}
-function footer(page,total,prev,next,disablePrev,disableNext){return '<div class="book-footer" id="bookfooter"><div><button class="btn" '+(disablePrev?'disabled':'')+' onclick="'+prev+'">‹ ก่อนหน้า</button></div><div>'+page+' / '+total+'</div><div><button class="primary" '+(disableNext?'disabled':'')+' onclick="'+next+'">ถัดไป ›</button></div></div>'}
+function footer(page,total,prev,next,disablePrev,disableNext,nextLabel='ถัดไป ›',status=''){return '<div class="book-footer" id="bookfooter"><div><button class="btn" '+(disablePrev?'disabled':'')+' onclick="'+prev+'">‹ ก่อนหน้า</button></div><div>'+page+' / '+total+(status?'<small style="display:block;color:var(--sub);font-size:12px;font-weight:600" aria-live="polite">'+esc(status)+'</small>':'')+'</div><div><button class="primary" '+(disableNext?'disabled':'')+' onclick="'+next+'">'+esc(nextLabel)+'</button></div></div>'}
 function addFooter(html){document.getElementById('bookfooter')?.remove();document.body.insertAdjacentHTML('beforeend',html)}
 function mainContent(html){$('#app').innerHTML=html}
 function setView(v){stopMedia();view=v;render();window.scrollTo(0,0)}
@@ -224,6 +224,26 @@ function updateClock(){if(!exam||view!=='exam')return;let elapsed=Date.now()-exa
 function autoQuestion(){if(exam&&grades.indexOf(exam.grade)<3&&settings().auto)speakQuestion(exam.page*exam.pageSize)}
 function navigatePage(p){if(!exam)return;let pages=Math.ceil(exam.qs.length/exam.pageSize);if(p<0||p>=pages)return;for(const k of Object.keys(exam.memSeen))if(exam.memSeen[k]==='show')exam.memSeen[k]='done';stopMedia();exam.page=p;exam.index=p*exam.pageSize;examPage();window.scrollTo(0,0);autoQuestion()}
 function isAnswered(a){return a!==null&&a!==undefined}
+function nextUnanswered(){
+ if(!exam)return;
+ let e=exam,i=e.answers.findIndex(a=>!isAnswered(a));
+ if(i===-1){finishExam();return}
+ let p=Math.floor(i/e.pageSize);
+ if(e.page!==p)navigatePage(p);
+ requestAnimationFrame(()=>{if(exam===e){document.getElementById('question'+i)?.scrollIntoView({block:'center',behavior:'instant'})}});
+}
+function nextExamPage(){
+ if(!exam)return;
+ let lastPage=Math.ceil(exam.qs.length/exam.pageSize)-1;
+ if(exam.page<lastPage)navigatePage(exam.page+1);
+ else nextUnanswered();
+}
+function pendingExamNotice(e){
+ if(e.page!==Math.ceil(e.qs.length/e.pageSize)-1)return '';
+ let missing=e.answers.flatMap((a,i)=>isAnswered(a)?[]:[i+1]);
+ if(!missing.length)return '<div class="notice">ตอบครบแล้ว สามารถตรวจคำตอบได้</div>';
+ return '<div class="notice" role="status"><b>เหลืออีก '+missing.length+' ข้อ</b><p style="margin:6px 0 10px">ยังไม่ได้ตอบข้อ '+missing.join(', ')+' กรุณาตอบให้ครบเพื่อดูคะแนน</p><button class="secondary wide" onclick="nextUnanswered()">ไปยังข้อที่ยังไม่ได้ตอบ</button></div>';
+}
 function questionVisual(q){return q.pic||q.kind==='match'||q.kind==='memory'}
 function markAnswer(i,a){if(!exam)return;exam.answers[i]=a;if(exam.answers.every(isAnswered)){finishExam();return}examPage()}
 answer=function(i){if(exam)markAnswer(exam.index,i)};
@@ -256,7 +276,7 @@ function examQuestion(q,i,kg){let qtext=q.kind==='read'?'อ่านคำห�
  else h+=regularChoices(q,i,kg);
  return h+'</section>'
 }
-examPage=function(){if(!exam){go('home');return}let e=exam,pages=Math.ceil(e.qs.length/e.pageSize),start=e.page*e.pageSize,done=e.answers.filter(isAnswered).length,kg=grades.indexOf(e.grade)<3;mainContent('<div class="row"><button class="back" onclick="go(\'setup\')">‹ ออกจากข้อสอบ</button><span class="badge-v2">⏱ <span id="clock">'+(e.limit?duration(Math.max(0,e.limit*60000-Date.now()+e.start)):duration(Date.now()-e.start))+'</span></span></div><div class="row"><b>'+esc(e.title)+' '+esc(e.grade)+'</b><span class="badge-v2">'+levels[e.level]+'</span></div><div class="row muted"><span>'+esc(e.nickname)+'</span><span>ตอบแล้ว '+done+' / 30</span></div><div class="progress"><div style="width:'+done/30*100+'%"></div></div><div class="book-cover"><div class="paper"><div class="paper-top"><b style="color:var(--purple)">'+esc(e.title)+'</b><span class="muted">'+(e.pageSize===1?'ข้อ '+(start+1):'ข้อ '+(start+1)+'–'+Math.min(start+2,30))+'</span></div>'+e.qs.slice(start,start+e.pageSize).map((q,j)=>examQuestion(q,start+j,kg)).join('')+'</div></div><details class="panel"><summary>เลือกหน้าหนังสือ</summary><div class="page-choices">'+Array.from({length:pages},(_,p)=>'<button class="'+(e.answers.slice(p*e.pageSize,p*e.pageSize+e.pageSize).every(isAnswered)?'done ':'')+(p===e.page?'now':'')+'" onclick="navigatePage('+p+')">'+(p+1)+'</button>').join('')+'</div><div class="muted">สีเขียวคือหน้าที่ตอบครบแล้ว</div></details><div class="bookfooter-placeholder"></div>');addFooter(footer(e.page+1,pages,'navigatePage('+(e.page-1)+')','navigatePage('+(e.page+1)+')',e.page===0,e.page===pages-1));updateClock()}
+examPage=function(){if(!exam){go('home');return}let e=exam,pages=Math.ceil(e.qs.length/e.pageSize),start=e.page*e.pageSize,done=e.answers.filter(isAnswered).length,kg=grades.indexOf(e.grade)<3;mainContent('<div class="row"><button class="back" onclick="go(\'setup\')">‹ ออกจากข้อสอบ</button><span class="badge-v2">⏱ <span id="clock">'+(e.limit?duration(Math.max(0,e.limit*60000-Date.now()+e.start)):duration(Date.now()-e.start))+'</span></span></div><div class="row"><b>'+esc(e.title)+' '+esc(e.grade)+'</b><span class="badge-v2">'+levels[e.level]+'</span></div><div class="row muted"><span>'+esc(e.nickname)+'</span><span>ตอบแล้ว '+done+' / 30</span></div><div class="progress"><div style="width:'+done/30*100+'%"></div></div><div class="book-cover"><div class="paper"><div class="paper-top"><b style="color:var(--purple)">'+esc(e.title)+'</b><span class="muted">'+(e.pageSize===1?'ข้อ '+(start+1):'ข้อ '+(start+1)+'–'+Math.min(start+2,30))+'</span></div>'+e.qs.slice(start,start+e.pageSize).map((q,j)=>examQuestion(q,start+j,kg)).join('')+'</div></div>'+pendingExamNotice(e)+'<details class="panel"><summary>เลือกหน้าหนังสือ</summary><div class="page-choices">'+Array.from({length:pages},(_,p)=>'<button class="'+(e.answers.slice(p*e.pageSize,p*e.pageSize+e.pageSize).every(isAnswered)?'done ':'')+(p===e.page?'now':'')+'" onclick="navigatePage('+p+')">'+(p+1)+'</button>').join('')+'</div><div class="muted">สีเขียวคือหน้าที่ตอบครบแล้ว</div></details><div class="bookfooter-placeholder"></div>');addFooter(footer(e.page+1,pages,'navigatePage('+(e.page-1)+')','nextExamPage()',e.page===0,false,e.page===pages-1?(done===e.qs.length?'ตรวจคำตอบ':'ไปข้อที่ขาด'):'ถัดไป ›','ตอบ '+done+'/'+e.qs.length));updateClock()}
 let swipeStart=null;
 document.addEventListener('touchstart',ev=>{if(!['exam','review'].includes(view)||ev.target.closest('button,input,select,textarea,details'))return;let t=ev.touches[0];swipeStart={x:t.clientX,y:t.clientY}}, {passive:true});
 document.addEventListener('touchend',ev=>{if(!swipeStart)return;let t=ev.changedTouches[0],dx=t.clientX-swipeStart.x,dy=t.clientY-swipeStart.y;swipeStart=null;if(Math.abs(dx)>75&&Math.abs(dx)>Math.abs(dy)*1.7){if(view==='exam'&&exam)navigatePage(exam.page+(dx<0?1:-1));if(view==='review')reviewJump(reviewIndex+(dx<0?1:-1))}},{passive:true});
