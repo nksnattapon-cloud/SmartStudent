@@ -13,3 +13,46 @@
 .room-list25 .room-list-button26{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line,#dedbea);background:transparent;padding:12px 1px;color:var(--text,#302b41);cursor:pointer}
 .tutor-entry26{background:linear-gradient(110deg,#e7f1ed,#edf3f7);border-color:#d4e0da}.tutor-entry26 strong{color:#39705b}.tutor-icon26{display:grid;place-items:center;background:#d5e7dc;width:67px;height:57px;border-radius:12px;flex:0 0 67px;font-size:32px}.tutor-hero26{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:23px 18px;margin:10px 0 15px;border:1px solid #cddfd4;border-radius:20px;background:linear-gradient(120deg,#e5f2e7,#e6eef4);color:#245541}.tutor-hero26 h1{margin:0;font-size:25px}.tutor-hero26 p{margin:6px 0 0;font-size:13px;color:#466c60}.tutor-hero26>span{font-size:38px}.tutor-form26 label{display:block;font-weight:700;margin:14px 0 6px}.tutor-form26 label:first-child{margin-top:0}.tutor-form26 select{width:100%}.tutor-count26{padding:13px 0 0}.tutor-explain26{margin-top:14px}.tutor-explain26 p{white-space:pre-wrap}.tutor-final26{font-size:45px;font-weight:800;color:var(--green,#428465);padding:20px 0}.tutor-form26 button:disabled{opacity:.5}
 @media(min-width:560px){.room-crown26{font-size:21px;top:-16px}}
+
+/* V2.6.1 — separate admissions room, based on the supplied illustration layout */
+.entrance-page261{width:100%;max-width:860px;margin:0 auto;color:var(--text,#29253f);padding-bottom:12px}
+.entrance-page261 h1{font-size:clamp(22px,5.05vw,35px);letter-spacing:-.025em;line-height:1.4;margin:10px 0 20px;font-weight:800}
+.entrance-room-grid261,.entrance-list261{display:grid;gap:14px}
+.entrance-room261{display:flex;align-items:center;text-align:left;gap:10px;padding:0 10px 0 0;width:100%;border:1px solid #e4e1ec;border-radius:19px;background:#fff;box-shadow:0 5px 13px #3025500d;overflow:hidden;color:#27233b;min-height:100px}
+.entrance-art261{display:block;flex:0 0 47%;align-self:center;background-image:url('entrance-art.webp?v=261');background-size:218.6186% auto;background-repeat:no-repeat;background-position-x:5.57%;border-radius:16px}
+.art-school261{aspect-ratio:333 / 305;background-position-y:21.365%}
+.art-university261{aspect-ratio:333 / 257;background-position-y:46.44%}
+.art-career261{aspect-ratio:333 / 236;background-position-y:67.46%}
+.art-skills261{aspect-ratio:333 / 224;background-position-y:86.89%}
+.entrance-room-text261{min-width:0;flex:1;display:flex;flex-direction:column;gap:5px;word-break:normal;overflow-wrap:anywhere}
+.entrance-room-text261 strong{font-size:clamp(14px,3.9vw,23px);font-weight:800;line-height:1.4}
+.entrance-room-text261 small{font-size:clamp(12px,3.3vw,18px);font-weight:400;line-height:1.45;color:#5d586f}
+.entrance-arrow261,.entrance-item261>span:last-child{flex:none;font-size:28px;line-height:1;color:#6040c6}
+.entrance-back261{margin:8px 0 3px;padding:8px 0;background:none;border:0;color:var(--accent,#5945a8);font-size:15px;font-weight:650;cursor:pointer}
+.entrance-note261{color:#77718d;font-size:12px;line-height:1.65;margin:16px 0 3px;text-align:center}
+.entrance-sub261{color:#77718d;margin:-12px 0 18px}
+.entrance-item261{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;background:#fff;border:1px solid #e2dfed;border-radius:16px;box-shadow:0 4px 12px #30255008;padding:18px 16px;color:#29253d}
+.entrance-item261 strong{display:block;font-size:17px;font-weight:750;line-height:1.45}
+.entrance-item261 small{display:block;margin-top:5px;font-size:13px;line-height:1.5;color:#706982}
+.entrance-quiz261{padding:20px 16px;border:1px solid #e5e1ee;border-radius:20px;background:#fff;color:#29253d;box-shadow:0 5px 15px #3025500b}
+.entrance-quiz261 h2{font-size:clamp(18px,4.7vw,25px);font-weight:750;line-height:1.6;margin:20px 0}
+.entrance-progress-label261{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#706982;gap:10px}
+.entrance-quiz261 progress{width:100%;height:9px;accent-color:#6b59bd;margin:11px 0 0;border-radius:10px;overflow:hidden}
+.entrance-options261{display:grid;gap:10px}
+.entrance-option261{display:flex;align-items:center;gap:12px;text-align:left;width:100%;padding:12px;background:#faf9fd;border:1px solid #e6e2ef;color:#29253d;border-radius:13px;line-height:1.65;font-size:15px}
+.entrance-option261 span{display:grid;place-items:center;width:31px;height:31px;flex:none;background:#eeeaf8;border-radius:9px;font-weight:700;color:#665694}
+.entrance-option261 b{font-weight:500;overflow-wrap:anywhere;min-width:0}
+.entrance-option261.selected{border:2px solid #6b59bd;background:#f0edf9;padding:11px}
+.entrance-option261.right,.entrance-explain261.right{background:#e6f5e9;border-color:#87c49c;color:#235c3c}
+.entrance-option261.wrong,.entrance-explain261.wrong{background:#fff0e9;border-color:#e9ac99;color:#914437}
+.entrance-option261:disabled{opacity:1;cursor:default}
+.entrance-explain261{margin-top:16px;border:1px solid;border-radius:12px;padding:12px 15px;line-height:1.65}
+.entrance-explain261 p{margin:6px 0 0;font-size:14px}
+.entrance-action261{width:100%;padding:14px 10px;background:#6653b5;color:#fff;border:0;border-radius:13px;margin-top:18px;font-size:16px;font-weight:700}
+.entrance-action261:disabled{opacity:.5;cursor:not-allowed}
+.entrance-action261.secondary{background:#f0edf9;color:#5945a8;margin-top:10px}
+.entrance-result261{text-align:center}.entrance-score261{display:block;color:#5945a8;font-size:52px;line-height:1.5}
+.entrance-room261:focus-visible,.entrance-item261:focus-visible,.entrance-option261:focus-visible,.entrance-action261:focus-visible{outline:3px solid #8c78d4;outline-offset:3px}
+@media(min-width:700px){.entrance-room-grid261{gap:20px}.entrance-room261{gap:20px;padding-right:22px}.entrance-art261{flex-basis:44%}}
+body[data-theme="มืด"] .entrance-page261{color:var(--ink)}
+body[data-theme="มืด"] .entrance-note261,body[data-theme="มืด"] .entrance-sub261{color:var(--sub)}

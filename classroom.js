@@ -15,7 +15,7 @@ async function roomCall25(action,data={},token=roomToken25()){
  }catch(e){if(e.name==='AbortError'||e instanceof TypeError)throw Error('เชื่อมต่อไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่');throw e}finally{clearTimeout(timer)}
 }
 const roomPriorHome25=home;
-home=function(){roomPriorHome25();const app=$('#app');let p=app.querySelector('.stats')||app.querySelector('.hero');p?.insertAdjacentHTML('afterend','<button class="room-entry25" onclick="go(\'classroom\')"><span class="room-entry-art25"><i></i><i></i><i></i></span><span><b>ห้องเรียนสะสมคะแนน</b><small>ทำข้อสอบ เลื่อนที่นั่งไปหน้าห้อง</small></span><strong>›</strong></button><button class="room-entry25 tutor-entry26" onclick="go(\'tutor\')"><span class="tutor-icon26" aria-hidden="true">📖</span><span><b>ห้องติวข้อสอบ</b><small>เลือกบทเรียน ฝึกทีละข้อ พร้อมคำอธิบาย</small></span><strong>›</strong></button>')};
+home=function(){roomPriorHome25();const app=$('#app');let p=app.querySelector('.stats')||app.querySelector('.hero');p?.insertAdjacentHTML('afterend','<button class="room-entry25" onclick="go(\'classroom\')"><span class="room-entry-art25"><i></i><i></i><i></i></span><span><b>ห้องเรียนสะสมคะแนน</b><small>ทำข้อสอบ เลื่อนที่นั่งไปหน้าห้อง</small></span><strong>›</strong></button><button class="room-entry25 tutor-entry26" onclick="go(\'tutor\')"><span class="tutor-icon26" aria-hidden="true">📖</span><span><b>ติวสอบสู่โรงเรียนในฝัน</b><small>สอบเข้า ม.1 • ม.4 • มหาวิทยาลัย</small></span><strong>›</strong></button>')};
 function roomCrown26(){return '<span class="room-crown26" title="หัวหน้าห้อง" aria-label="หัวหน้าห้อง">👑</span>'}
 function roomAvatar26(s,cl=''){return '<span class="room-avatar-wrap26">'+avatarHTML24({kind:'preset',index:Number(s.avatar)},cl)+(s.leader?roomCrown26():'')+'</span>'}
 const roomUUID26=id=>typeof id==='string'&&/^[a-f0-9-]{36}$/i.test(id);
@@ -64,12 +64,12 @@ async function roomRefresh25(){let pid=profile().id,req=++roomReq25;roomProfile2
  catch(e){if(req!==roomReq25||profile().id!==pid)return;roomError25=e.message;roomBusy25=false;if(view==='classroom')roomDraw25()}}
 async function roomShowTier25(t,offset){roomDialog25('<h2>'+roomTiers25[t]+'</h2><p>กำลังโหลด…</p>');const seq=roomDialogSeq26;try{let r=await roomCall25('board',{tier:t,offset});if(seq!==roomDialogSeq26||!$('#roomDialog25').open||view!=='classroom')return;roomTierStudents26=r.students;let total=Number(r.students[0]?.tier_count||0);roomDialog25('<h2>'+roomTiers25[t]+'</h2><p class="muted">'+total+' คน</p><div class="room-list25">'+r.students.filter(s=>roomUUID26(s.id)).map(s=>'<button class="room-list-button26" onclick="roomStudent26(\''+s.id+'\')">'+roomAvatar26(s)+'<b>'+esc(s.nickname)+(s.mine?' (ฉัน)':'')+'</b><span>'+Number(s.score).toLocaleString('th-TH')+'</span></button>').join('')+'</div><div class="row"><button class="btn" '+(offset===0?'disabled':'')+' onclick="roomShowTier25('+t+','+Math.max(0,offset-30)+')">ก่อนหน้า</button><button class="btn" '+(offset+30>=total?'disabled':'')+' onclick="roomShowTier25('+t+','+(offset+30)+')">ถัดไป</button></div>')}catch(e){if(seq===roomDialogSeq26&&$('#roomDialog25').open)roomDialog25('<p>'+esc(e.message)+'</p>')}}
 const roomPriorRender25=render;
-render=function(){roomPriorRender25();if(view==='classroom'){if(roomProfile25!==profile().id){roomData25=null;roomError25='';roomProfile25=profile().id}roomDraw25();roomRefresh25()}if(view==='tutor')tutorDraw26();if(view==='home'||view==='settings')for(const el of $('#app').querySelectorAll('p,span,b,.kicker'))if(!el.childElementCount&&el.textContent.includes('Smart Student V2.4.1'))el.textContent=el.textContent.replace('V2.4.1','V2.6')};
+render=function(){roomPriorRender25();if(view==='classroom'){if(roomProfile25!==profile().id){roomData25=null;roomError25='';roomProfile25=profile().id}roomDraw25();roomRefresh25()}if(view==='tutor')tutorDraw26();if(view==='home'||view==='settings')for(const el of $('#app').querySelectorAll('p,span,b,.kicker'))if(!el.childElementCount&&el.textContent.includes('Smart Student V2.4.1'))el.textContent=el.textContent.replace('V2.4.1','V2.6.1')};
 setInterval(()=>{if(view==='classroom'&&!roomBusy25&&!$('#roomDialog25').open)roomRefresh25()},45000);
 const roomPriorSettings25=settingsPage;
 settingsPage=function(){roomPriorSettings25();$('#app').insertAdjacentHTML('beforeend','<div class="panel"><h3>ห้องเรียนออนไลน์</h3><p>จัดการชื่อเล่นสาธารณะ ตัวละคร และคะแนนสะสม</p><button class="secondary wide" onclick="go(\'classroom\')">เปิดห้องเรียน</button></div>')};
 const roomPriorChange25=changelogPage;
-changelogPage=function(){roomPriorChange25();let a=$('#app');for(const e of a.querySelectorAll('.badge-good'))if(e.textContent==='เวอร์ชันนี้')e.textContent='เวอร์ชันก่อน';a.querySelector('.changelog-topic')?.insertAdjacentHTML('beforebegin','<details class="panel changelog-topic topic-fold"><summary><b>Smart Student V2.6 — ห้องเรียนและห้องติว</b><span class="badge-good">เวอร์ชันนี้</span></summary><div class="topic-content"><ul><li>จัดอันดับตามคะแนนสูงสุดรายวิชา และมงกุฎหัวหน้าห้องตามจำนวนคะแนนเต็ม</li><li>ใช้ชื่อเล่นและตัวละครจากบัญชีเดิม</li><li>แตะรูปดูคะแนนสูงสุดเมื่อเจ้าของอนุญาต</li><li>ห้องติวพร้อมเฉลยทีละข้อ ไม่เพิ่มคะแนนออนไลน์</li><li>เก็บคะแนน V2.5 แยกต่างหาก</li></ul></div></details>');oneTopicAtATime(a,'.changelog-topic')};
+changelogPage=function(){roomPriorChange25();let a=$('#app');for(const e of a.querySelectorAll('.badge-good'))if(e.textContent==='เวอร์ชันนี้')e.textContent='เวอร์ชันก่อน';a.querySelector('.changelog-topic')?.insertAdjacentHTML('beforebegin','<details class="panel changelog-topic topic-fold"><summary><b>Smart Student V2.6.1 — แยกห้องติวสอบเข้า</b><span class="badge-good">เวอร์ชันนี้</span></summary><div class="topic-content"><ul><li>จัดอันดับตามคะแนนสูงสุดรายวิชา และมงกุฎหัวหน้าห้องตามจำนวนคะแนนเต็ม</li><li>ใช้ชื่อเล่นและตัวละครจากบัญชีเดิม</li><li>แตะรูปดูคะแนนสูงสุดเมื่อเจ้าของอนุญาต</li><li>ห้องติวสอบเข้าแยกจากแบบฝึกหัดปกติ พร้อมแนวข้อสอบใหม่และเฉลย</li><li>เก็บคะแนน V2.5 แยกต่างหาก</li></ul></div></details>');oneTopicAtATime(a,'.changelog-topic')};
 
 // Participants get server-issued questions, not client-reported scores.
 let roomStarting25=false;
@@ -108,84 +108,3 @@ examPage=function(){roomPriorExamPage25();if(exam?.online25?.locked){for(const e
 const roomPriorResult25=resultPage;
 resultPage=function(){roomPriorResult25();if(result?.online25){$('#app .resulthero')?.insertAdjacentHTML('afterend','<div class="panel room-result25"><b>สะสมคะแนนออนไลน์ +'+Number(result.online25.delta??result.online25.points)+'</b><p>สถิติสูงสุด '+Number(result.online25.best??result.online25.points)+'/30 • '+(result.online25.delta===0?'รักษาคะแนนสูงสุดเดิม':'อัปเดตคะแนนสูงสุด')+'</p><p>คะแนนรวม '+Number(result.online25.total).toLocaleString('th-TH')+' คะแนน</p><button class="primary wide" onclick="go(\'classroom\')">ดูที่นั่งของฉัน →</button></div>')}};
 
-// V2.6 tutoring: independent practice with the installed curriculum bank.
-// Uses the existing question renderer (including illustrated / matching questions).
-let tutorConfig26={g:null,s:'math',d:0,cat:'ทั้งหมด',topic:'ทั้งหมด'},tutorPool26=[],tutorPoolKey26='',tutorOwner26='',tutorDone26=null;
-function tutorSubjects26(g){
- if(grades.indexOf(g)<3)return kidTiles.filter(x=>!['read','listen'].includes(x[0])&&(x[0]!=='chinese'||settings().kgChinese!==false)).map(x=>[x[0]+'|'+x[3],x[2]]);
- return subjects.filter(x=>!['read','listen','iq'].includes(x[0])).map(x=>[x[0]+'|ทั้งหมด',x[2]]);
-}
-function tutorFields26(){
- const t=tutorConfig26, list=tutorSubjects26(t.g);
- if(!list.some(x=>x[0]===t.s+'|'+t.cat)){[t.s,t.cat]=list[0][0].split('|');t.topic='ทั้งหมด'}
- return list;
-}
-function tutorLoad26(){
- const t=tutorConfig26,k=[t.g,t.s,t.d,t.cat].join('|');
- if(k===tutorPoolKey26)return;
- tutorPoolKey26=k;tutorPool26=[];
- const cats=grades.indexOf(t.g)<3&&t.s==='general'&&t.cat==='สิ่งต่าง ๆ รอบตัว'?['สิ่งต่าง ๆ รอบตัว','ยานพาหนะ','วันและเดือน']:grades.indexOf(t.g)<3&&t.s==='health'?['ทักษะชีวิต','จราจรและความปลอดภัย']:[t.cat];
- try{
-  const pooled=cats.flatMap(cat=>buildPool(t.g,t.s,t.d,cat).filter(q=>q.kind!=='read'&&q.kind!=='listen'&&q.kind!=='memory'&&(q.kind==='match'?Array.isArray(q.map):Number.isInteger(q.answer))).map(q=>({...q,topic:q.topic||cat||'ทั่วไป'})));
-  tutorPool26=[...new Map(pooled.map(q=>[questionID(q),q])).values()];
- }catch(e){tutorPool26=[]}
-}
-function tutorChange26(k,v){
- const t=tutorConfig26;
- if(k==='g'&&grades.includes(v)){t.g=v;t.cat='ทั้งหมด';t.topic='ทั้งหมด'}
- if(k==='s'){[t.s,t.cat]=v.split('|');t.topic='ทั้งหมด'}
- if(k==='d'&&[0,1,2].includes(+v)){t.d=+v;t.topic='ทั้งหมด'}
- if(k==='topic')t.topic=v;
- tutorDraw26();
-}
-function tutorDraw26(){
- if(tutorOwner26!==profile().id){tutorOwner26=profile().id;tutorConfig26={g:grades.includes(profile().grade)?profile().grade:'ป.3',s:'math',d:0,cat:'ทั้งหมด',topic:'ทั้งหมด'};tutorPoolKey26='';tutorDone26=null}
- const t=tutorConfig26,list=tutorFields26();tutorLoad26();
- const topics=[...new Set(tutorPool26.map(q=>q.topic))].filter(x=>x&&x!=='ทั้งหมด').sort((a,b)=>a.localeCompare(b,'th'));
- if(t.topic!=='ทั้งหมด'&&!topics.includes(t.topic))t.topic='ทั้งหมด';
- const n=tutorPool26.filter(q=>t.topic==='ทั้งหมด'||q.topic===t.topic).length;
- const opts=(arr,v)=>arr.map(([val,name])=>'<option value="'+esc(val)+'" '+(String(val)===String(v)?'selected':'')+'>'+esc(name)+'</option>').join('');
- document.body.classList.remove('kindergarten23');
- mainContent('<button class="back" onclick="go(\'home\')">‹ หน้าหลัก</button><div class="tutor-hero26"><div><h1>ห้องติวข้อสอบ</h1><p>ฝึกก่อนสอบจริง พร้อมคำอธิบายทุกข้อ</p></div><span aria-hidden="true">📖</span></div><div class="room-account26">'+avatarHTML24(chosenAvatar24(profile()))+'<div><b>'+esc(profile().name)+'</b><small>ใช้บัญชีปัจจุบันโดยอัตโนมัติ</small></div></div><div class="panel tutor-form26"><label for="tutorGrade26">ระดับชั้น</label><select id="tutorGrade26" onchange="tutorChange26(\'g\',this.value)">'+opts(grades.map(x=>[x,x]),t.g)+'</select><label for="tutorSubject26">วิชา</label><select id="tutorSubject26" onchange="tutorChange26(\'s\',this.value)">'+opts(list,t.s+'|'+t.cat)+'</select><label for="tutorLevel26">ระดับความยาก</label><select id="tutorLevel26" onchange="tutorChange26(\'d\',this.value)">'+opts(levels.map((x,i)=>[i,x]),t.d)+'</select><label for="tutorTopic26">บทเรียน</label><select id="tutorTopic26" onchange="tutorChange26(\'topic\',this.value)">'+opts([['ทั้งหมด','ทุกบทเรียน'],...topics.map(x=>[x,x])],t.topic)+'</select><div class="row tutor-count26"><span>จำนวนข้อ</span><b>'+Math.min(30,n)+' ข้อ</b></div><p class="muted">ไม่จับเวลา ไม่เพิ่มคะแนนห้องเรียน'+(n>0&&n<30?' • บทนี้มี '+n+' ข้อที่ไม่ซ้ำ':'')+'</p><button class="primary wide" onclick="tutorStart26()" '+(n?'':'disabled')+'>เริ่มติวข้อสอบ →</button>'+(n?'':'<p class="notice">ยังไม่มีโจทย์ในบทเรียนนี้ กรุณาเลือกบทอื่น</p>')+'</div>')
-}
-function tutorStart26(){
- const t=tutorConfig26;tutorLoad26();
- const pool=tutorPool26.filter(q=>t.topic==='ทั้งหมด'||q.topic===t.topic);
- if(!pool.length)return;
- const qs=shuffle(pool).slice(0,30).map(mixOptions);
- stopMedia();tutorDone26=null;
- exam={id:Date.now(),tutor26:true,qs,answers:Array(qs.length).fill(null),checked:{},matchDraft:{},matchLeft:{},readDraft:{},memSeen:{},index:0,page:0,pageSize:1,start:Date.now(),grade:t.g,subject:t.s,level:t.d,category:t.cat,title:t.topic==='ทั้งหมด'?subName(t.s):t.topic,nickname:profile().name,limit:0};
- view='exam';render();window.scrollTo(0,0);autoQuestion()
-}
-const tutorPriorExam26=examPage,tutorPriorMark26=markAnswer,tutorPriorNavigate26=navigatePage;
-markAnswer=function(i,a){if(!exam?.tutor26)return tutorPriorMark26(i,a);if(exam.checked[i]||i!==exam.page)return;exam.answers[i]=a;examPage()};
-navigatePage=function(p){if(exam?.tutor26)return;return tutorPriorNavigate26(p)};
-function tutorCheck26(){
- const e=exam;if(!e?.tutor26||!isAnswered(e.answers[e.page])||e.checked[e.page])return;
- e.checked[e.page]=true;stopMedia();examPage();document.querySelector('.tutor-explain26')?.scrollIntoView({block:'nearest'});
-}
-function tutorNext26(){
- const e=exam;if(!e?.tutor26||!e.checked[e.page])return;
- if(e.page===e.qs.length-1){
-  tutorDone26={score:e.qs.reduce((n,q,i)=>n+Number(correctAnswer(q,e.answers[i])),0),count:e.qs.length,title:e.title,nickname:e.nickname};
-  stopMedia();exam=null;view='tutorDone';render();window.scrollTo(0,0);return;
- }
- stopMedia();e.page++;e.index=e.page;examPage();window.scrollTo(0,0);autoQuestion();
-}
-examPage=function(){
- if(!exam?.tutor26)return tutorPriorExam26();
- let e=exam,i=e.page,q=e.qs[i],checked=e.checked[i],kg=grades.indexOf(e.grade)<3;
- document.body.classList.toggle('kindergarten23',kg);
- const ok=correctAnswer(q,e.answers[i]);
- const correct=q.kind==='match'?q.left.map((l,j)=>l+' → '+q.right[q.map[j]]).join('\n'):q.options[q.answer];
- const readable=kg&&typeof kgLabelAll==='function'?kgLabelAll(correct):correct;
- mainContent('<div class="row"><button class="back" onclick="go(\'tutor\')">‹ ออกจากห้องติว</button><span class="badge-v2">ฝึกซ้อม</span></div><div class="row"><b>'+esc(e.title)+' • '+esc(e.grade)+'</b><span class="muted">'+esc(levels[e.level])+'</span></div><div class="row muted"><span>'+esc(e.nickname)+'</span><span>ข้อ '+(i+1)+' / '+e.qs.length+'</span></div><div class="progress"><div style="width:'+Object.keys(e.checked).length/e.qs.length*100+'%"></div></div><div class="book-cover"><div class="paper">'+examQuestion(q,i,kg)+'</div></div>'+(checked?
- '<div class="panel tutor-explain26"><b class="'+(ok?'badge-good':'badge-warn')+'">'+(ok?'✓ ตอบถูก':'ตอบผิด ลองทบทวนดูนะ')+'</b><p><b>คำตอบที่ถูกต้อง:</b> '+esc(readable)+'</p><div class="explain"><b>คำอธิบาย</b><p>'+esc(q.explain||'ทบทวนจากคำตอบที่ถูกต้องด้านบน')+'</p></div><button class="primary wide" onclick="tutorNext26()">'+(i===e.qs.length-1?'ดูผลการติว':'ข้อถัดไป →')+'</button></div>':'<div class="panel"><button class="primary wide" onclick="tutorCheck26()" '+(isAnswered(e.answers[i])?'':'disabled')+'>ตรวจคำตอบและดูเฉลย</button></div>')+'<p class="muted center">คะแนนฝึกซ้อมเท่านั้น ไม่รวมในอันดับห้องเรียน</p>');
- if(checked)for(const b of document.querySelectorAll('.paper-question button'))b.disabled=true;
- document.body.classList.remove('bookmode');
-};
-const tutorPriorRender26=render;
-render=function(){tutorPriorRender26();if(view==='tutorDone'&&tutorDone26){
- document.body.classList.remove('kindergarten23','bookmode');
- mainContent('<div class="tutor-hero26"><div><h1>ติวเสร็จแล้ว!</h1><p>'+esc(tutorDone26.nickname)+' • '+esc(tutorDone26.title)+'</p></div></div><div class="panel center"><div class="tutor-final26">'+tutorDone26.score+' / '+tutorDone26.count+'</div><p>ตอบถูก '+tutorDone26.score+' ข้อ</p><p class="muted">ผลนี้เป็นการฝึกซ้อม ไม่ถูกบันทึกในอันดับห้องเรียน</p><button class="primary wide" onclick="go(\'tutor\')">เลือกบทเรียน / ติวอีกครั้ง</button><button class="secondary wide" style="margin-top:10px" onclick="go(\'home\')">กลับหน้าหลัก</button></div>')
-}};
