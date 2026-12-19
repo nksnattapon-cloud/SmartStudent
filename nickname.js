@@ -167,3 +167,19 @@ const oldRender24=render;
 render=function(){oldRender24();let header=$('#profileButton24');if(header){header.innerHTML=avatarHTML24(chosenAvatar24(profile()))+'<span id="profileLabel">'+esc(profile().name)+'</span>';}
  if(view==='home'||view==='settings')for(let el of $('#app').querySelectorAll('p,span,b,.kicker'))if(el.childElementCount===0&&el.textContent.includes('Smart Student V2.3'))el.textContent=el.textContent.replace('Smart Student V2.3','Smart Student V2.4');
 };
+
+
+// V2.4.1: Approved Smart Student brand mark. Existing local data and learning logic are unchanged.
+const oldChange241=changelogPage;
+changelogPage=function(){
+ oldChange241();
+ const a=$('#app');
+ for(const e of a.querySelectorAll('.badge-good'))if(e.textContent==='เวอร์ชันนี้')e.textContent='เวอร์ชันก่อน';
+ a.querySelector('.changelog-topic')?.insertAdjacentHTML('beforebegin','<details class="panel changelog-topic topic-fold" name="changelog-topic"><summary><b>Smart Student V2.4.1 — โลโก้ใหม่</b><span class="badge-good">เวอร์ชันนี้</span></summary><div class="topic-content"><ul><li>ปรับโลโก้แอปเป็นเด็กถือหนังสือและชูนิ้ว สีเขียวธรรมชาติและสีทอง</li><li>เปลี่ยนไอคอนเว็บไซต์และไอคอนสำหรับเพิ่มไปยังหน้าจอโฮม</li><li>คงระบบการเรียน ข้อสอบ และข้อมูลผู้เรียนเดิม</li></ul></div></details>');
+ oneTopicAtATime(a,'.changelog-topic');
+};
+const oldRender241=render;
+render=function(){
+ oldRender241();
+ if(view==='home'||view==='settings')for(const el of $('#app').querySelectorAll('p,span,b,.kicker'))if(el.childElementCount===0&&el.textContent.includes('Smart Student V2.4'))el.textContent=el.textContent.replace('Smart Student V2.4','Smart Student V2.4.1');
+};
