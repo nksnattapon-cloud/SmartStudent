@@ -1,0 +1,36 @@
+# แหล่งไฟล์เสียงจริง
+ไฟล์ MP3 เหล่านี้ถอดจากข้อมูลเสียงเดิมของ Smart Student V2.2 ซึ่งตัดทอนและแปลงจากแหล่งที่ระบุไว้ สัญญาอนุญาตเดิมยังคงใช้กับแต่ละไฟล์
+
+- 01-17b28efa909b.mp3 — Rooster_crowing.oga | Georgethewriter | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Rooster_crowing.oga
+- 02-4c1cced6d091.mp3 — George_vuf_1996.ogg | Broadbeer | Public domain | https://commons.wikimedia.org/wiki/File:George_vuf_1996.ogg
+- 03-f0508aa730c9.mp3 — Barking_dog_in_Rome.ogg | Nicholas Gemini | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Barking_dog_in_Rome.ogg
+- 04-1ced45454fcb.mp3 — Perro_ladrando.ogg | Armartinell | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Perro_ladrando.ogg
+- 05-6baf427d8cfd.mp3 — Meow_of_a_pleading_cat.oga | Heismark | Public domain | https://commons.wikimedia.org/wiki/File:Meow_of_a_pleading_cat.oga
+- 06-c93a43d09d07.mp3 — Whiskers'_purr.ogg | Adam Cuerden | Public domain | https://commons.wikimedia.org/wiki/File:Whiskers%27_purr.ogg
+- 07-4852a2e76bb2.mp3 — Mudchute_cow_1.ogg | Secretlondon | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Mudchute_cow_1.ogg
+- 08-4063f150559e.mp3 — Elephant_voice_-_trumpeting.ogg | தகவலுழவன் | CC0 1.0 | https://commons.wikimedia.org/wiki/File:Elephant_voice_-_trumpeting.ogg
+- 09-accdd9983422.mp3 — Pig_grunt_-_Erdie.ogg | erdie | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Pig_grunt_-_Erdie.ogg
+- 10-912b1fb89c2f.mp3 — Corvus_cornix.ogg | Oona Räisänen (Mysid) | Public domain | https://commons.wikimedia.org/wiki/File:Corvus_cornix.ogg
+- 11-f35f7ec1b2f0.mp3 — 3000_class_train_horn.ogg | Cityedit14 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:3000_class_train_horn.ogg
+- 12-7487eb5e1506.mp3 — Prime_PM-920.ogg | HarveyHenkelmann | CC0 1.0 | https://commons.wikimedia.org/wiki/File:Prime_PM-920.ogg
+- 13-f3ec266e7812.mp3 — Nathan_P5.ogg | HarveyHenkelmann | CC0 1.0 | https://commons.wikimedia.org/wiki/File:Nathan_P5.ogg
+- 14-0f0cbfc72f9b.mp3 — Leslie_A200-156.ogg | HarveyHenkelmann | CC0 1.0 | https://commons.wikimedia.org/wiki/File:Leslie_A200-156.ogg
+- 15-8c02f9b89106.mp3 — Car_Horn.wav | 15HPanska_Ruttner_Jan | CC0 1.0 | https://commons.wikimedia.org/wiki/File:Car_Horn.wav
+- 16-8a628a3164d4.mp3 — Sound_of_rain.ogg | Effib | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Sound_of_rain.ogg
+- 17-bd573c1bd8f0.mp3 — Storm_thunderbolts.ogg | PDSounds contributor (see original) | Public domain | https://commons.wikimedia.org/wiki/File:Storm_thunderbolts.ogg
+- 18-bff6c086b00f.mp3 — Ladenklingel.ogg | Manfred Heyde | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Ladenklingel.ogg
+- 19-410d38ff7edb.mp3 — Rain_against_the_window.ogg | PDSounds contributor (see original) | Public domain | https://commons.wikimedia.org/wiki/File:Rain_against_the_window.ogg
+- 20-510b5d4ad65c.mp3 — Frogs_croak_calling_chorus_at_night.ogg | JogiAsad | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Frogs_croak_calling_chorus_at_night.ogg
+- 21-5c4ee4ae956e.mp3 — Alarm_clock_-_01.ogg | Mathieu Kappler | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Alarm_clock_-_01.ogg
+- 22-2825c35b7a38.mp3 — Sheep_bleat.ogg | Eviatar Bach | CC0 1.0 | https://commons.wikimedia.org/wiki/File:Sheep_bleat.ogg
+- 23-4f17f022efb4.mp3 — Typing_-_Model_F_122_1984.ogg | Raymangold22 | CC0 1.0 | https://commons.wikimedia.org/wiki/File:Typing_-_Model_F_122_1984.ogg
+- 24-84b89181e6bd.mp3 — Sea_waves.wav | Ganesh Mohan T | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Sea_waves.wav
+- 25-1ce6d8472dc6.mp3 — Telephone.ogg | Dsw4 | Public domain | https://commons.wikimedia.org/wiki/File:Telephone.ogg
+- 26-46a1b4cbf8f7.mp3 — 68448_pinkyfinger_Piano_G.ogg | pinkyfinger | CC0 1.0 | https://commons.wikimedia.org/wiki/File:68448_pinkyfinger_Piano_G.ogg
+- 27-47bde0b712a9.mp3 — Guitar_Standard_Tuning.ogg | Raoul NK | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Guitar_Standard_Tuning.ogg
+- 28-84e985a657b0.mp3 — Beat_1-1.ogg | Atallcostsky | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Beat_1-1.ogg
+- 29-c6c30376618a.mp3 — Native_American_flute2.ogg | Jossifresco | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Native_American_flute2.ogg
+- 30-c3475a9da9dd.mp3 — Dendrocygna_viduata_call_001.ogg | Alex Dunkel (Maky) | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Dendrocygna_viduata_call_001.ogg
+- 31-3c69fc5e7a8b.mp3 — Chinook_helicopter_flying_over_Greenwich_in_London.ogg | JoBrodie | CC0 1.0 | https://commons.wikimedia.org/wiki/File:Chinook_helicopter_flying_over_Greenwich_in_London.ogg
+- 32-4372ad26f8f7.mp3 — Young_rooster_crowing.ogg | Filo gèn' | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Young_rooster_crowing.ogg
+- 33-0d06f23035f8.mp3 — Field_cricket_unedited.ogg | Thatcher | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Field_cricket_unedited.ogg
