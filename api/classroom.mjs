@@ -45,28 +45,34 @@ export default async function handler(req,res){
  try{
   const b=typeof req.body==='string'?JSON.parse(req.body):req.body;
   if(!b||JSON.stringify(b).length>32000)throw fail('ข้อมูลไม่ถูกต้อง');
-  const h=tokenOK(b.token)?hash(b.token):null,a=b.action;
+  const h=tokenOK(b.token)?hash(b.token):null,a=b.action,v26=b.version===26;
   if(a==='board'){
    const tier=Number.isInteger(b.tier)&&b.tier>=0&&b.tier<=5?b.tier:null;
-   return res.status(200).json(await rpc('ss_board',{p_hash:h,p_tier:tier,p_offset:Math.min(100000,Math.max(0,Number.isInteger(b.offset)?b.offset:0))}));
+   return res.status(200).json(await rpc(v26?'ss_board26':'ss_board',{p_hash:h,p_tier:tier,p_offset:Math.min(100000,Math.max(0,Number.isInteger(b.offset)?b.offset:0))}));
+  }
+  if(a==='profile'){
+   if(!uuidOK(b.student))throw fail('ข้อมูลนักเรียนไม่ถูกต้อง');
+   const data=await rpc('ss_profile26',{p_hash:h,p_student:b.student});
+   if(!data)throw fail('ไม่พบข้อมูลนักเรียน',404);
+   return res.status(200).json(data);
   }
   if(!h)throw fail('กรุณาเข้าร่วมห้องเรียนก่อน',403);
   if(a==='join'){
    let name=typeof b.name==='string'?b.name.trim().normalize('NFC'):'';
    if(!/^[\p{L}\p{M}\p{N} _.-]{1,24}$/u.test(name)||/\d{7,}/.test(name)||!Number.isInteger(b.avatar)||b.avatar<0||b.avatar>11||b.consent!==true)throw fail('ใช้ชื่อเล่น 1–24 ตัวอักษรและตัวละครที่กำหนดเท่านั้น');
-   return res.status(200).json(await rpc('ss_join',{p_hash:h,p_name:name,p_avatar:b.avatar}));
+   return res.status(200).json(await rpc(v26?'ss_join26':'ss_join',{p_hash:h,p_name:name,p_avatar:b.avatar,...(v26?{p_share:b.share===true}:{})}));
   }
   if(a==='leave')return res.status(200).json(await rpc('ss_leave',{p_hash:h}));
   if(a==='begin'){
    const p=b.params||{};
    if(!['math','thai','eng','sci','social','hist','chinese','tech','health','art','work','general','listen','iq'].includes(p.s)||!Number.isInteger(p.d)||p.d<0||p.d>2||!['ไทย','อังกฤษ','จีน'].includes(p.lang)||!['เสียงจริง','ไทย','อังกฤษ','จีน'].includes(p.listen)||typeof p.g!=='string'||p.g.length>6||typeof p.cat!=='string'||p.cat.length>90||typeof p.iq!=='string'||p.iq.length>80)throw fail('ข้อมูลวิชาไม่ถูกต้อง');
    const qs=qsFor(p);
-   const id=await rpc('ss_begin',{p_hash:h,p_qs:qs});
+   const id=await rpc(v26?'ss_begin26':'ss_begin',{p_hash:h,p_qs:qs,...(v26?{p_grade:p.g,p_subject:p.s,p_difficulty:p.d}:{})});
    return res.status(200).json({id,qs:qs.map(publicQ)});
   }
   if(a==='submit'){
    if(!uuidOK(b.id)||!Array.isArray(b.answers)||b.answers.length!==30||b.answers.some(x=>x!==null&&!(Number.isInteger(x)&&x>=0&&x<10)&&!(Array.isArray(x)&&x.length<=8&&x.every(y=>Number.isInteger(y)&&y>=0&&y<10))))throw fail('ข้อมูลคำตอบไม่ถูกต้อง');
-   return res.status(200).json(await rpc('ss_submit',{p_hash:h,p_attempt:b.id,p_answers:b.answers}));
+   return res.status(200).json(await rpc(v26?'ss_submit26':'ss_submit',{p_hash:h,p_attempt:b.id,p_answers:b.answers}));
   }
   throw fail('ไม่รู้จักคำสั่ง');
  }catch(e){return res.status(e.status||503).json({error:e.status?e.message:'ระบบออนไลน์ขัดข้อง กรุณาลองใหม่'});}
