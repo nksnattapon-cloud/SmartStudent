@@ -258,16 +258,19 @@ function normalizeSpeech(t){return String(t||'').toLowerCase().normalize('NFKC')
 function speechMatches(expected,alternatives){let norm=normalizeSpeech(expected);return alternatives.some(x=>normalizeSpeech(x)===norm)}
 // Push-to-talk: keep the same DOM button during a press, so pointer capture survives.
 let readSpeechSession=null;
+function readMicLabel(d){return d.opening?'รอไมค์พร้อมก่อนเริ่มพูด':d.recording?'🎙️ พร้อมแล้ว! พูดได้เลย':d.processing?'กำลังตรวจคำที่อ่าน…':'กดไมค์ค้างไว้เพื่อพูด • ปล่อยเมื่ออ่านจบ'}
 function readMicState(i){
- const d=exam?.readDraft[i]||{},btn=document.getElementById('readmic'+i),label=document.getElementById('readmiclabel'+i),status=document.getElementById('qstatus'+i),resultBox=document.getElementById('readcapture'+i);
- if(btn){btn.classList.toggle('recording',!!d.recording);btn.classList.toggle('processing',!!d.processing);btn.setAttribute('aria-pressed',String(!!d.recording));btn.setAttribute('aria-busy',String(!!d.processing));}
- if(label)label.textContent=d.recording?'กำลังฟัง… ปล่อยนิ้วเมื่ออ่านจบ':d.processing?'กำลังตรวจคำที่อ่าน…':'กดไมค์ค้างไว้เพื่อพูด • ปล่อยเมื่ออ่านจบ';
+ const d=exam?.readDraft[i]||{},btn=document.getElementById('readmic'+i),label=document.getElementById('readmiclabel'+i),status=document.getElementById('qstatus'+i),resultBox=document.getElementById('readcapture'+i),live=document.getElementById('readlive'+i),toggle=document.getElementById('readtoggle'+i);
+ if(btn){btn.classList.toggle('recording',!!d.recording&&!d.opening);btn.classList.toggle('opening',!!d.opening);btn.classList.toggle('processing',!!d.processing);btn.setAttribute('aria-pressed',String(!!d.recording));btn.setAttribute('aria-busy',String(!!d.processing||!!d.opening));}
+ if(label)label.textContent=readMicLabel(d);
  if(status)status.textContent=d.status||'';
  if(resultBox&&(d.recording||d.processing))resultBox.hidden=true;
+ if(live)live.textContent=d.live?'กำลังได้ยิน: '+d.live:'';
+ if(toggle)toggle.textContent=readSpeechSession?.mode==='toggle'&&d.recording?'หยุดรับเสียง':'แตะเพื่อเริ่ม / หยุด (ทางเลือก)';
 }
 function readSessionCurrent(s){return readSpeechSession===s&&exam===s.exam&&view==='exam'&&s.token===speechToken;}
 function clearReadSession(s){
- clearTimeout(s.timer);clearTimeout(s.safetyTimer);
+ clearTimeout(s.timer);clearTimeout(s.endTimer);clearTimeout(s.safetyTimer);
  if(readSpeechSession===s)readSpeechSession=null;
  if(speechEngine===s.engine)speechEngine=null;
 }
@@ -280,20 +283,39 @@ function cancelReadCapture(){
 function readFinish(s,status=''){
  if(!readSessionCurrent(s))return;
  clearReadSession(s);
- const alts=s.alts||[],transcript=alts[0]||'',matched=!!transcript&&speechMatches(s.q.readText,alts);
- s.exam.readDraft[s.i]=transcript?{status:matched?'ระบบได้ยินคำอ่านตรงกับโจทย์ ✓':'ตรวจสอบคำที่ระบบได้ยิน หรือลองอ่านอีกครั้ง',transcript,matched,options:alts}:{status:status||'ไม่ได้ยินเสียง ลองกดค้างแล้วอ่านใหม่',transcript:'',manual:true};
- examPage();
+ const final=s.finalAlts||[],partial=s.partialAlts||[];
+ // Retain an interim transcript when the browser returns no final one. It must be confirmed.
+ const confirmed=final.length>0&&!s.hasInterim,alts=confirmed?final:partial.length?partial:final;
+ const match=alts.find(v=>speechMatches(s.q.readText,[v])),transcript=match||alts[0]||'',matched=!!match;
+ if(!transcript){s.exam.readDraft[s.i]={status:status||'ยังไม่ได้รับข้อความจากไมค์ ลองรอคำว่า “พร้อมแล้ว” ก่อนพูด หรือใช้ปุ่มแตะเริ่ม/หยุด',transcript:'',manual:true};examPage();return}
+ const auto=confirmed&&matched;
+ s.exam.readDraft[s.i]={status:auto?'✓ บันทึกคำตอบแล้ว':confirmed?'ตรวจสอบข้อความที่ระบบได้ยิน หรือลองอ่านอีกครั้ง':'ได้รับข้อความเบื้องต้นแล้ว กรุณาตรวจและยืนยัน ไม่ต้องอ่านซ้ำหากข้อความตรง',transcript,matched,options:alts,provisional:!confirmed,saved:auto};
+ // Save an exact final match immediately. Do not grade a tentative transcript or a mismatch without confirmation.
+ if(auto)markAnswer(s.i,{transcript,matched:true,manual:false});else examPage();
 }
-function readAlternatives(results,expected){
+function readAlternatives(results,includeInterim=false){
  if(!results?.length)return [];
  let combinations=[''],best=[];
  for(let i=0;i<results.length;i++){
-  const row=results[i];if(row.isFinal===false)continue;
+  const row=results[i];if(!row||(!includeInterim&&row.isFinal===false))continue;
   const words=Array.from(row,r=>String(r.transcript||'').trim()).filter(Boolean);if(!words.length)continue;
   best.push(words[0]);combinations=combinations.flatMap(x=>words.map(w=>(x+' '+w).trim())).slice(0,27);
  }
  if(!best.length)return [];
  return [...new Set([best.join(' '),...combinations])].filter(Boolean);
+}
+function readWaitForResult(s,msg=''){
+ if(!readSessionCurrent(s))return;
+ if(msg)s.endMessage=msg;
+ clearTimeout(s.endTimer);
+ // Some implementations deliver results slightly after end/nomatch. Keep the session alive for late results.
+ const delay=s.finalAlts.length&&!s.hasInterim?250:1800;
+ s.endTimer=setTimeout(()=>{if(readSessionCurrent(s))readFinish(s,s.endMessage)},delay);
+}
+function readToggle(i){
+ const s=readSpeechSession;
+ if(s){if(s.i===i&&s.mode==='toggle')recognitionStop(i);return}
+ recognitionStart(i,'toggle');
 }
 function recognitionStart(i,mode='hold',pointerId=null){
  const q=exam?.qs[i];if(!q||q.kind!=='read'||readSpeechSession)return;
@@ -301,22 +323,45 @@ function recognitionStart(i,mode='hold',pointerId=null){
  if(!SR){exam.readDraft[i]={status:'เบราว์เซอร์นี้ไม่รองรับการรู้จำเสียง กรุณาให้ผู้ปกครองประเมิน',transcript:'',manual:true};examPage();return}
  stopMedia();
  let r;try{r=new SR()}catch(e){exam.readDraft[i]={status:'เปิดไมโครโฟนไม่ได้ กรุณาตรวจสิทธิ์ไมค์',manual:true};examPage();return}
- let s={exam,q,i,engine:r,token:++speechToken,mode,pointerId,stopping:false,alts:[],timer:null,safetyTimer:null};
+ let s={exam,q,i,engine:r,token:++speechToken,mode,pointerId,stopping:false,ready:false,ended:false,finalAlts:[],partialAlts:[],hasInterim:false,timer:null,endTimer:null,safetyTimer:null};
  speechEngine=r;readSpeechSession=s;
- r.lang=q.lang;r.interimResults=false;r.maxAlternatives=3;r.continuous=true;
- exam.readDraft[i]={status:'กำลังเปิดไมโครโฟน…',recording:true};readMicState(i);
- r.onstart=()=>{if(!readSessionCurrent(s))return;if(s.stopping){try{r.stop()}catch(e){}return;}exam.readDraft[i].status='อ่านคำหรือประโยคที่เห็นได้เลย';readMicState(i)};
- r.onresult=e=>{if(!readSessionCurrent(s))return;const alts=readAlternatives(e.results,q.readText);if(alts.length)s.alts=alts;};
- r.onerror=e=>{if(!readSessionCurrent(s))return;let msg=e.error==='not-allowed'||e.error==='service-not-allowed'?'ไม่ได้รับอนุญาตให้ใช้ไมโครโฟน เปิดสิทธิ์ที่เบราว์เซอร์ หรือให้ผู้ปกครองประเมิน':e.error==='no-speech'?'ไม่ได้ยินเสียง ลองกดค้างแล้วอ่านใหม่':e.error==='aborted'?'หยุดรับเสียงแล้ว ลองอ่านใหม่':'รู้จำเสียงไม่ได้ ลองใหม่หรือให้ผู้ปกครองประเมิน';readFinish(s,msg)};
- r.onend=()=>{if(readSessionCurrent(s))readFinish(s)};
+ r.lang=q.lang;r.interimResults=true;r.maxAlternatives=3;
+ // Short vocabulary and sentence exercises need only one utterance; avoid a continuous session waiting for another phrase.
+ r.continuous=false;
+ exam.readDraft[i]={status:'กำลังเปิดไมโครโฟน… รอสัญญาณพร้อมก่อนพูด',opening:true,recording:true};readMicState(i);
+ const onReady=()=>{if(!readSessionCurrent(s))return;if(s.stopping){try{r.stop()}catch(e){}return;}s.ready=true;exam.readDraft[i].opening=false;exam.readDraft[i].status='อ่านคำหรือประโยคที่เห็นได้เลย';readMicState(i)};
+ r.onstart=onReady;r.onaudiostart=onReady;
+ r.onresult=e=>{
+  if(!readSessionCurrent(s))return;
+  const final=readAlternatives(e.results,false),partial=readAlternatives(e.results,true);
+  if(final.length)s.finalAlts=final;
+  if(partial.length){s.partialAlts=partial;s.hasInterim=Array.from(e.results).some(row=>row&&row.isFinal===false)}
+  // If a final result was received before a trailing interim result was retracted, prefer the actual final result.
+  else if(s.finalAlts.length){s.hasInterim=false;s.partialAlts=s.finalAlts}
+  if(partial.length){s.exam.readDraft[i].live=partial[0];readMicState(i)}
+  if(s.ended)readWaitForResult(s);
+ };
+ r.onerror=e=>{
+  if(!readSessionCurrent(s))return;
+  let msg=e.error==='not-allowed'||e.error==='service-not-allowed'?'ไม่ได้รับอนุญาตให้ใช้ไมโครโฟน เปิดสิทธิ์ที่เบราว์เซอร์ หรือให้ผู้ปกครองประเมิน':e.error==='no-speech'?'ไม่ได้ยินเสียง ลองรอไมค์พร้อมก่อนพูด':e.error==='network'?'การรู้จำเสียงเชื่อมต่อไม่สำเร็จ ลองตรวจอินเทอร์เน็ตหรือให้ผู้ปกครองประเมิน':e.error==='aborted'?'หยุดรับเสียงแล้ว ลองใหม่':'รู้จำเสียงไม่ได้ ลองใหม่หรือให้ผู้ปกครองประเมิน';
+  if(e.error==='not-allowed'||e.error==='service-not-allowed'||e.error==='audio-capture'){readFinish(s,msg);return}
+  s.ended=true;s.stopping=true;s.exam.readDraft[i]={status:'กำลังรอข้อความที่ตรวจได้…',processing:true,live:s.partialAlts[0]||''};readMicState(i);readWaitForResult(s,msg);
+ };
+ r.onnomatch=()=>{if(readSessionCurrent(s)){s.ended=true;s.stopping=true;s.exam.readDraft[i]={status:'กำลังรอข้อความที่ตรวจได้…',processing:true,live:s.partialAlts[0]||''};readMicState(i);readWaitForResult(s,'ระบบไม่พบคำที่ชัดเจน ลองอ่านใหม่หรือให้ผู้ปกครองประเมิน')}};
+ r.onend=()=>{
+  if(!readSessionCurrent(s))return;
+  s.ended=true;s.stopping=true;
+  s.exam.readDraft[i]={status:'กำลังรอข้อความที่ตรวจได้…',processing:true,live:s.partialAlts[0]||''};readMicState(i);
+  readWaitForResult(s)
+ };
  try{r.start();if(readSessionCurrent(s))s.safetyTimer=setTimeout(()=>recognitionStop(i),60000)}catch(e){readFinish(s,'เริ่มไมโครโฟนไม่ได้ กรุณาตรวจสิทธิ์ หรือให้ผู้ปกครองประเมิน')}
 }
 function recognitionStop(i){
  const s=readSpeechSession;if(!s||s.i!==i||s.stopping||!readSessionCurrent(s))return;
  s.stopping=true;clearTimeout(s.safetyTimer);
- s.exam.readDraft[i]={status:'หยุดรับเสียงแล้ว รอผลการตรวจคำอ่าน…',processing:true};readMicState(i);
- // A release may happen before the browser sends its onstart event. onstart also stops such a pending request.
- s.timer=setTimeout(()=>{if(readSessionCurrent(s)){readFinish(s,'ยังไม่ได้รับผลจากไมโครโฟน กรุณาลองใหม่');try{s.engine.abort()}catch(e){}}},8000);
+ s.exam.readDraft[i]={status:'หยุดรับเสียงแล้ว รอผลการตรวจคำอ่าน…',processing:true,live:s.partialAlts[0]||''};readMicState(i);
+ // Wait for the speech recognizer to return its result; do not abort on release.
+ s.timer=setTimeout(()=>{if(readSessionCurrent(s)){readFinish(s,'ยังไม่ได้รับผลจากไมโครโฟน กรุณาลองใหม่');try{s.engine.abort()}catch(e){}}},12000);
  try{s.engine.stop()}catch(e){}
 }
 function readPressDown(event,i){
@@ -334,12 +379,12 @@ function readKeyUp(event,i){if(![' ','Enter'].includes(event.key))return;event.p
 function readAccessibleClick(event,i){event.preventDefault();if(event.detail!==0)return;const s=readSpeechSession;if(s?.mode==='accessible'&&s.i===i)recognitionStop(i);else if(!s)recognitionStart(i,'accessible')}
 window.addEventListener('pointerup',e=>{if(readSpeechSession?.mode==='pointer')readPressUp(e,readSpeechSession.i)},true);
 window.addEventListener('pointercancel',e=>{if(readSpeechSession?.mode==='pointer')readPressUp(e,readSpeechSession.i)},true);
-window.addEventListener('blur',()=>{if(readSpeechSession)recognitionStop(readSpeechSession.i)});
+window.addEventListener('blur',()=>{if(readSpeechSession?.ready)recognitionStop(readSpeechSession.i)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&readSpeechSession)recognitionStop(readSpeechSession.i)});
-function submitRead(i){let d=exam?.readDraft[i];if(!d||!d.transcript||d.recording||d.processing)return;markAnswer(i,{transcript:d.transcript,matched:!!d.matched,manual:false})}
+function submitRead(i){let d=exam?.readDraft[i];if(!d||!d.transcript||d.recording||d.processing||d.saved)return;d.saved=true;d.status='✓ บันทึกคำตอบแล้ว';markAnswer(i,{transcript:d.transcript,matched:!!d.matched,manual:false,provisional:!!d.provisional})}
 function parentRead(i,ok){if(!exam)return;if(readSpeechSession)stopMedia();if(!confirm('ผู้ปกครองยืนยันผลการอ่านข้อนี้?'))return;markAnswer(i,{transcript:exam.readDraft[i]?.transcript||'',matched:ok,manual:true})}
 function toggleReadHelp(i){if(!exam)return;if(readSpeechSession)stopMedia();exam.help=exam.help||{};exam.help[i]=exam.help[i]===false;examPage()}
-function readQuestionHTML(q,i){let d=exam.readDraft[i]||{},old=exam.answers[i],show=exam.help?.[i]!==false;return '<div class="center">'+(q.icon?'<div class="reading-pic">'+esc(q.icon)+'</div>':'')+'<div class="read-target">'+esc(q.readText)+'</div>'+(show?'<div class="muted" style="white-space:pre-line">'+esc(q.pron||'')+(q.meaning&&q.meaning!==q.readText?'<br>'+esc(q.meaning):'')+'</div>':'')+'<label class="checkline" style="justify-content:center"><input type="checkbox" '+(show?'checked':'')+' onchange="toggleReadHelp('+i+')"> แสดงคำอ่านและความหมาย</label><button class="sound-btn" onclick="readExample('+i+')">🔊 ฟังเสียงตัวอย่าง</button><div id="readexample'+i+'" class="muted" role="status"></div><button type="button" id="readmic'+i+'" class="micball '+(d.recording?'recording':d.processing?'processing':'')+'" onpointerdown="readPressDown(event,'+i+')" onpointerup="readPressUp(event,'+i+')" onpointercancel="readPressUp(event,'+i+')" onlostpointercapture="readPressUp(event,'+i+')" onkeydown="readKeyDown(event,'+i+')" onkeyup="readKeyUp(event,'+i+')" onclick="readAccessibleClick(event,'+i+')" oncontextmenu="event.preventDefault()" aria-label="กดไมโครโฟนค้างเพื่ออ่าน ปล่อยเมื่ออ่านจบ" aria-pressed="'+!!d.recording+'" aria-busy="'+!!d.processing+'">🎙️</button><b id="readmiclabel'+i+'">'+(d.recording?'กำลังฟัง… ปล่อยนิ้วเมื่ออ่านจบ':d.processing?'กำลังตรวจคำที่อ่าน…':'กดไมค์ค้างไว้เพื่อพูด • ปล่อยเมื่ออ่านจบ')+'</b><div id="qstatus'+i+'" class="muted" role="status" aria-live="polite">'+esc(d.status||'')+'</div><div id="readcapture'+i+'">'+(d.transcript?'<div class="recognized">ระบบได้ยิน: <b>'+esc(d.transcript)+'</b></div><button class="primary wide" onclick="submitRead('+i+')">บันทึกคำตอบ</button>':'')+'</div>'+(old?'<div class="notice">บันทึกคำตอบข้อนี้แล้ว สามารถลองอ่านอีกครั้งได้</div>':'')+'<details style="margin-top:12px;text-align:left"><summary class="muted">ให้ผู้ปกครองประเมินด้วยตนเอง</summary><p class="muted">เลือกเมื่อฟังเด็กอ่านด้วยตนเอง คะแนนส่วนนี้จะระบุว่าผู้ปกครองเป็นผู้ประเมิน</p><div class="flex"><button class="secondary" onclick="parentRead('+i+',true)">อ่านได้ตรง</button><button class="btn" onclick="parentRead('+i+',false)">ควรฝึกเพิ่ม</button></div></details></div>'}
+function readQuestionHTML(q,i){let d=exam.readDraft[i]||{},old=exam.answers[i],show=exam.help?.[i]!==false;return '<div class="center">'+(q.icon?'<div class="reading-pic">'+esc(q.icon)+'</div>':'')+'<div class="read-target">'+esc(q.readText)+'</div>'+(show?'<div class="muted" style="white-space:pre-line">'+esc(q.pron||'')+(q.meaning&&q.meaning!==q.readText?'<br>'+esc(q.meaning):'')+'</div>':'')+'<label class="checkline" style="justify-content:center"><input type="checkbox" '+(show?'checked':'')+' onchange="toggleReadHelp('+i+')"> แสดงคำอ่านและความหมาย</label><button class="sound-btn" onclick="readExample('+i+')">🔊 ฟังเสียงตัวอย่าง</button><div id="readexample'+i+'" class="muted" role="status"></div><button type="button" id="readmic'+i+'" class="micball '+(d.opening?'opening':d.recording?'recording':d.processing?'processing':'')+'" onpointerdown="readPressDown(event,'+i+')" onpointerup="readPressUp(event,'+i+')" onpointercancel="readPressUp(event,'+i+')" onlostpointercapture="readPressUp(event,'+i+')" onkeydown="readKeyDown(event,'+i+')" onkeyup="readKeyUp(event,'+i+')" onclick="readAccessibleClick(event,'+i+')" oncontextmenu="event.preventDefault()" aria-label="กดไมโครโฟนค้างเพื่ออ่าน ปล่อยเมื่ออ่านจบ" aria-pressed="'+!!d.recording+'" aria-busy="'+!!d.processing+'">🎙️</button><b id="readmiclabel'+i+'">'+readMicLabel(d)+'</b><div id="qstatus'+i+'" class="muted" role="status" aria-live="polite">'+esc(d.status||'')+'</div><div id="readlive'+i+'" class="muted" aria-live="polite">'+(d.live?'กำลังได้ยิน: '+esc(d.live):'')+'</div><button id="readtoggle'+i+'" class="back small-btn" onclick="readToggle('+i+')">'+(readSpeechSession?.mode==='toggle'&&d.recording?'หยุดรับเสียง':'แตะเพื่อเริ่ม / หยุด (ทางเลือก)')+'</button><div id="readcapture'+i+'">'+(d.transcript?'<div class="recognized">'+(d.provisional?'ข้อความเบื้องต้น':'ระบบได้ยิน')+': <b>'+esc(d.transcript)+'</b></div>'+(d.saved?'<div class="badge-good">✓ บันทึกคำตอบแล้ว</div>':'<button class="primary wide" onclick="submitRead('+i+')">ยืนยันและบันทึกคำตอบ</button>'):'')+'</div>'+(old?'<div class="notice">บันทึกคำตอบข้อนี้แล้ว สามารถลองอ่านอีกครั้งได้</div>':'')+'<details style="margin-top:12px;text-align:left"><summary class="muted">ให้ผู้ปกครองประเมินด้วยตนเอง</summary><p class="muted">เลือกเมื่อฟังเด็กอ่านด้วยตนเอง คะแนนส่วนนี้จะระบุว่าผู้ปกครองเป็นผู้ประเมิน</p><div class="flex"><button class="secondary" onclick="parentRead('+i+',true)">อ่านได้ตรง</button><button class="btn" onclick="parentRead('+i+',false)">ควรฝึกเพิ่ม</button></div></details></div>'}
 function revealMemory(i){if(!exam)return;let q=exam.qs[i];if(exam.memSeen[i])return;exam.memSeen[i]='show';examPage();let e=exam;clearTimeout(memoryTimer);memoryTimer=setTimeout(()=>{if(exam===e&&view==='exam'){exam.memSeen[i]='done';examPage()}},grades.indexOf(exam.grade)<3?6000:4000)}
 function regularChoices(q,i,kg){let pic=questionVisual(q)&&q.options.every(x=>String(x).length<=20),isListen=q.kind==='listen',containsListen=q.kind==='listen';return '<div class="'+(q.options.every(x=>String(x).length<=42)?'choices-grid ':' ')+(pic?'picchoice ':'')+(kg?'kidchoice':'')+'">'+q.options.map((o,j)=>'<div><button class="choice '+(exam.answers[i]===j?'picked':'')+'" onclick="markAnswer('+i+','+j+')"><span class="letter">'+letters[j]+'</span><span>'+esc(o)+'</span></button>'+(kg&&!isListen?'<button class="back small-btn" style="margin:0 0 5px" onclick="speakOption('+i+','+j+')">🔊 ฟังตัวเลือก</button>':'')+'</div>').join('')+'</div>'}
 function examQuestion(q,i,kg){let qtext=q.kind==='read'?'อ่านคำหรือประโยคที่แสดง':q.question;let h='<section class="paper-question" id="question'+i+'"><div class="row"><span class="question-number">ข้อที่ '+(i+1)+'</span>'+(kg&&q.kind!=='read'?'<button class="back small-btn" onclick="speakQuestion('+i+')">🔊 ฟังคำถาม</button>':'')+'</div><h3 class="'+(kg||questionVisual(q)?'visual':'')+'">'+esc(qtext)+'</h3>'+imageHTML(q);
@@ -369,7 +414,7 @@ function reviewIndices(){return result?result.qs.map((q,i)=>i).filter(i=>filter=
 function reviewJump(p){let n=reviewIndices().length;if(p<0||p>=n)return;stopMedia();reviewIndex=p;reviewPage();window.scrollTo(0,0)}
 function explainAudio(i){let q=result.qs[i];speak(q.explain,'th-TH','rstatus'+i)}
 function reviewAnswer(q,a){if(q.kind==='match'){let map=Array.isArray(a)?a:[];return '<div class="muted">คู่ที่เลือก</div>'+q.left.map((l,j)=>'<div class="choice '+(map[j]===q.map[j]?'good':'bad')+'">'+esc(l)+' → '+esc(q.right[map[j]]||'ไม่ได้จับคู่')+'</div>').join('')+'<p><b>คู่ที่ถูกต้อง:</b></p>'+q.left.map((l,j)=>'<div class="choice good">'+esc(l)+' → '+esc(q.right[q.map[j]])+' ✓</div>').join('')}
- if(q.kind==='read'){return '<div class="center"><div class="read-target">'+esc(q.readText)+'</div><div class="muted">'+esc(q.pron||'')+'<br>'+esc(q.meaning||'')+'</div></div><p>คำพูดที่ระบบได้ยิน: <b>'+esc(a?.transcript||'ไม่มีข้อความ')+'</b></p>'+(a?.manual?'<div class="notice">ผลประเมินจากผู้ปกครอง</div>':'')+'<button class="sound-btn" onclick="readExample('+result.qs.indexOf(q)+',true)">🔊 ฟังเสียงตัวอย่าง</button>'}
+ if(q.kind==='read'){return '<div class="center"><div class="read-target">'+esc(q.readText)+'</div><div class="muted">'+esc(q.pron||'')+'<br>'+esc(q.meaning||'')+'</div></div><p>คำพูดที่ระบบได้ยิน: <b>'+esc(a?.transcript||'ไม่มีข้อความ')+'</b></p>'+(a?.manual?'<div class="notice">ผลประเมินจากผู้ปกครอง</div>':a?.provisional?'<div class="notice">ข้อความเบื้องต้นที่ผู้เรียนยืนยันแล้ว</div>':'')+'<button class="sound-btn" onclick="readExample('+result.qs.indexOf(q)+',true)">🔊 ฟังเสียงตัวอย่าง</button>'}
  return '<div class="choices-grid">'+q.options.map((o,j)=>'<div class="choice '+(j===q.answer?'good':j===a?'bad':'')+'"><span class="letter">'+letters[j]+'</span><span>'+esc(o)+(j===q.answer?' ✓':j===a?' ✗':'')+'</span></div>').join('')+'</div><p class="muted">คำตอบของ '+esc(nicknameFor(result))+': '+esc(q.options[a]??'ไม่ได้ตอบ')+'</p><b>คำตอบที่ถูกต้อง: '+esc(q.options[q.answer])+'</b>'}
 reviewPage=function(){if(!result){go('history');return}let ids=reviewIndices();if(!ids.length){mainContent('<button class="back" onclick="setView(\'result\')">‹ ผลสอบ</button><div class="panel center">ตอบถูกทุกข้อ เยี่ยมมาก!</div>');return}reviewIndex=Math.min(reviewIndex,ids.length-1);let i=ids[reviewIndex],q=result.qs[i],a=result.answers[i],ok=correctAnswer(q,a);mainContent('<div class="row"><button class="back" onclick="setView(\'result\')">‹ กลับผลสอบ</button><span class="badge-v2">'+result.score+'/'+result.count+' คะแนน</span></div><h1 class="bighead">📖 หนังสือเฉลย</h1><div class="flex" style="flex-wrap:nowrap"><button class="level '+(filter==='all'?'active':'')+'" onclick="openReview(\'all\')">เฉลยทั้งหมด</button><button class="level '+(filter==='wrong'?'active':'')+'" onclick="openReview(\'wrong\')">เฉพาะข้อที่ผิด</button></div><div class="book-cover" style="margin-top:12px"><div class="paper"><div class="paper-top"><b>ข้อที่ '+(i+1)+'</b><span class="'+(ok?'badge-good':'badge-warn')+'">'+(ok?'✓ ตอบถูก':'✗ ตอบผิด / ไม่ตอบ')+'</span></div><div class="question" style="font-size:20px">'+esc(q.question)+'</div>'+imageHTML(q)+(q.kind==='listen'?'<button class="sound-btn" onclick="playListening('+i+',true)">🔊 ฟังเสียงอีกครั้ง</button>':'')+reviewAnswer(q,a)+'<div class="explain" style="margin-top:15px"><h3 style="color:var(--purple)">💡 ทำไมจึงตอบข้อนี้?</h3>'+esc(q.explain)+'</div><button class="sound-btn" onclick="explainAudio('+i+')">🔊 ฟังคำอธิบาย</button><div id="rstatus'+i+'" class="muted"></div><p class="muted small">ที่มา: '+esc(q.source||'แบบฝึกหัด')+(q.url&&/^https?:\/\//.test(q.url)?' • <a href="'+esc(q.url)+'" target="_blank" rel="noopener noreferrer">ดูต้นฉบับ</a>':'')+'</p></div></div>');addFooter(footer(reviewIndex+1,ids.length,'reviewJump('+(reviewIndex-1)+')','reviewJump('+(reviewIndex+1)+')',reviewIndex===0,reviewIndex===ids.length-1));}
 function filteredHistory(){let h=myHist(),now=new Date(),start=null;if(historyPeriod==='วันนี้'){start=new Date(now);start.setHours(0,0,0,0)}else if(historyPeriod==='สัปดาห์นี้'){start=new Date(now);start.setDate(now.getDate()-((now.getDay()+6)%7));start.setHours(0,0,0,0)}else if(historyPeriod==='เดือนนี้'){start=new Date(now.getFullYear(),now.getMonth(),1)}return h.filter(r=>(!start||new Date(r.date)>=start)&&(histGrade==='ทั้งหมด'||r.grade===histGrade)&&(histSubject==='ทั้งหมด'||r.subject===histSubject)&&(histLevel==='ทั้งหมด'||String(r.level)===histLevel))}

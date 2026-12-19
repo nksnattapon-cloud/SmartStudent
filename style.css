@@ -149,3 +149,5 @@ button.v22-object{cursor:pointer;touch-action:manipulation}
 
 /* Hold-to-speak: suppress the long-press menu and scrolling on the microphone only. */
 .micball{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;cursor:pointer}.micball.processing{background:#827e9d;cursor:wait;animation:none}.micball:focus-visible{outline:3px solid var(--purple2);outline-offset:4px}
+
+.micball.opening{background:#bd8435;animation:pulse 1s infinite alternate}#app [id^="readlive"]{min-height:1.4em;overflow-wrap:anywhere}
