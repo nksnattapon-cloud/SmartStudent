@@ -1,0 +1,109 @@
+/* Smart Student V2.7. Theme art is a 4 by 3 atlas of square illustrations.
+   Styles are intentionally layered after the existing app styles. */
+body {--ss-accent:#1555b5;--ss-soft:#e7f2ff;--ss-bg:#f4f8ff;--ss-deep:#0b3174;--ss-gold:#fbc954;}
+body[data-theme="สว่าง"] {
+ --bg:var(--ss-bg);--ink:#162f48;--sub:#4b6278;--purple:var(--ss-accent);--purple2:var(--ss-accent);
+ --white:#fff;--surface2:var(--ss-soft);--line:#d8e5ee;--footer:#fffffffa;--shadow:0 7px 20px #20487911;
+ background:radial-gradient(ellipse at top,var(--ss-soft),transparent 540px),var(--bg);
+}
+body[data-theme="มืด"] {--bg:#121e2c;--white:#1e2c3e;--surface2:#2b3c51;--ink:#f1f6ff;--sub:#b6c8dd;--line:#364c64;--footer:#152231f5;--purple:#a8d2ff;--purple2:#8bb8ff;--paper:#26364a;--paper-border:#42566c;}
+body[data-theme="มืด"] .room-summary25>div{background:var(--white)}
+body[data-theme="มืด"] .room-summary25 b{color:#d4eaff}
+body .head{max-width:980px}body header{background:linear-gradient(120deg,var(--ss-deep),var(--ss-accent));box-shadow:0 5px 17px #0a25402e;border-bottom:1px solid #ffffff3b;padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:10px;color:white}
+body header .brand{color:white;font-size:clamp(16px,4.4vw,23px);line-height:1.12;letter-spacing:-.35px;text-shadow:0 1px 3px #031b3b66}
+body header .subbrand{color:#fffde0;font-weight:650;letter-spacing:.1px;font-size:12px;margin-top:4px}
+body header .logo.brand-logo{border:1.5px solid var(--ss-gold);box-shadow:0 2px 6px #081f3d66;flex:0 0 46px;width:46px;height:46px;border-radius:14px}
+body .profile-button24{border:1px solid #fff7;background:#ffffff18;color:#fff;padding:6px 10px 6px 6px}
+body .profile-button24 .avatar24{box-shadow:0 0 0 1px var(--ss-gold)}
+body main{max-width:980px;padding-top:16px}
+body .nav{border-top:1px solid var(--line);box-shadow:0 -5px 20px #153e6615;gap:3px}
+body .nav button{min-height:50px;border-radius:14px;font-weight:750;padding:7px 2px;line-height:1.1}
+body .nav .active{background:var(--ss-soft);color:var(--ss-deep);box-shadow:inset 0 0 0 1px #abc6e566}
+body[data-theme="มืด"] .nav .active{background:#314967;color:#e1f0ff}
+body .nav button span{font-size:24px}
+body .panel,body .grade-group,body .stat,body .gamecard{border-radius:20px;box-shadow:var(--shadow);border:1px solid var(--line)}
+body .grade-group{padding:16px;background:var(--white);margin:12px 0;}
+body .grade-group>strong{font-size:16px}
+body .grade-btn{border-radius:13px;min-height:49px;color:var(--ink);border-color:var(--line);box-shadow:0 2px 0 #1e446b12;}
+body .grade-btn.active{background:linear-gradient(145deg,var(--ss-accent),var(--ss-deep));color:#fff;border-color:var(--ss-deep);}
+body .grade-btn:not(.active):hover,body .tile:hover{border-color:var(--ss-accent)}
+body .primary,body .entrance-action261:not(.secondary),body .account-primary24{
+ background:linear-gradient(180deg,var(--ss-accent),var(--ss-deep));color:white;border:1px solid #ffffff28;box-shadow:inset 0 1px 0 #ffffff56,0 3px 6px #23406b28;
+ }
+body .primary:not(:disabled):hover{filter:brightness(1.07)}
+body .secondary{border:1px solid var(--line)}
+body .hero:not(.v21-season-hero){background:linear-gradient(138deg,var(--ss-soft),var(--white));border:1px solid var(--line);color:var(--ink)}
+body .hero:not(.v21-season-hero) .kicker,body .hero:not(.v21-season-hero) p{color:var(--sub)}
+body .section-title{scroll-margin-top:86px}
+body .bighead{letter-spacing:-.25px}
+body .stat b{color:var(--ss-accent)}
+body[data-theme="มืด"] .stat b{color:#cde4ff}
+body .stat{padding:13px 6px;}
+body .stats{margin:16px 0 17px;gap:8px}
+body .paper{border-radius:15px;box-shadow:0 4px 0 -1px #7e9db733,0 9px 22px #17395b16}
+body .choice,body .v22-choice{border-radius:14px}
+body .choice.picked{border-color:var(--ss-accent);background:var(--ss-soft);color:#172e47}
+body .room-entry25:not(.tutor-entry26){background:linear-gradient(135deg,var(--white),var(--ss-soft));border-color:var(--line);color:#1a3450;box-shadow:0 5px 15px #17395b16}
+body[data-theme="มืด"] .room-entry25{background:#24374a;color:#e9f3ff}
+body[data-theme="มืด"] .room-entry25 small,body[data-theme="มืด"] .room-entry25 strong{color:#b9d4ef}
+body .room-entry25 strong{color:var(--ss-accent)}
+body .room-entry25 small{color:#506a7f}
+.festival-hero27{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;max-width:980px;border:2px solid #ffdd91;border-radius:26px;box-shadow:0 8px 26px #14233c33,0 0 0 2px #ffffff85 inset;background:linear-gradient(140deg,var(--ss-deep),var(--ss-accent));color:#fff}
+.fest-art27{background-image:var(--scene-image);background-size:400% 300%;background-position:var(--scene-x) var(--scene-y);background-repeat:no-repeat;display:block;aspect-ratio:1;flex-shrink:0;width:100%;background-color:var(--ss-soft)}
+.fest-hero-scene27{position:relative;border-radius:22px 22px 0 0}
+.fest-hero-scene27::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--ss-deep) 0%,transparent 35%);pointer-events:none}
+.festival-caption27{position:relative;z-index:1;padding:0 18px 12px;margin-top:-38px;min-width:0;text-shadow:0 1px 4px #101f4588}
+.festival-kicker27{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}
+.festival-kicker27>span{display:inline-flex;align-items:center;max-width:68%;font-size:12px;font-weight:850;color:#fff1ba;letter-spacing:.15px}
+.fest-theme-link27{flex-shrink:0;border:1px solid #fff9;padding:8px 10px;border-radius:100px;color:white;background:#15294395;font-weight:750;font-size:12px;text-shadow:none;min-height:36px}
+.festival-caption27 h1{font-size:clamp(24px,6.4vw,34px);line-height:1.24;margin:0 0 6px;color:#fff;font-weight:900;overflow-wrap:anywhere;text-shadow:0 2px 4px #10254191;letter-spacing:-.5px}
+.festival-caption27 p{font-size:13px;line-height:1.5;color:#fff;margin:0;max-width:540px}
+.fest-actions27{display:grid;gap:10px;z-index:2;position:relative;padding:0 15px 18px}
+.fest-main27{width:100%;position:relative;display:flex;align-items:center;text-align:left;gap:11px;padding:10px 14px 10px 10px;min-height:72px;overflow:hidden;border:1.5px solid #fff1ce;border-radius:23px;box-shadow:inset 0 2px 0 #ffffffd9,inset 0 -4px 0 #0003,0 5px 0 #09152b7a,0 7px 13px #14204c50;color:white;isolation:isolate}
+.fest-main27:before{content:"";position:absolute;z-index:-1;inset:3px 5px auto;height:31%;background:linear-gradient(180deg,#ffffff76,transparent);border-radius:21px 21px 55% 55%}
+.fest-main27.exercise27{background:linear-gradient(180deg,#39ccff 0%,#157de5 44%,#084fc2 75%,#073494 100%);}
+.fest-main27.tutor27{background:linear-gradient(180deg,#ff86bd 0%,#eb347f 42%,#ca165c 75%,#a30848 100%);}
+.fest-main27 .fest-btn-icon27{display:grid;place-items:center;flex:0 0 47px;width:47px;height:47px;font-size:32px;line-height:1;filter:drop-shadow(0 3px 3px #06163350)}
+.fest-main27>span:nth-child(2){flex:1;min-width:0}
+.fest-main27 b{display:block;font-size:clamp(19px,5.1vw,25px);font-weight:900;line-height:1.15;text-shadow:0 2px #0a244869}
+.fest-main27 small{display:block;font-size:clamp(10px,2.75vw,13px);line-height:1.4;font-weight:700;margin-top:4px;color:#fffde9;text-shadow:0 1px 3px #14244d5e}
+.fest-main27 strong{font-size:30px;color:#fff6cc;line-height:1;}
+.fest-main27:active{transform:translateY(2px);box-shadow:inset 0 2px 0 #ffffffa9,0 2px 3px #14204c50}
+.fest-main27:focus-visible,.fest-theme-link27:focus-visible{outline:3px solid #fff6aa;outline-offset:2px}
+.fest-settings27{margin:8px 0;}
+.fest-prefs27{display:grid;gap:8px}
+.fest-filter27{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:8px;margin:15px 0}
+.fest-grid27{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fest-card27{padding:0;overflow:hidden;text-align:left;background:var(--white);color:var(--ink);border:1px solid var(--line);border-radius:17px;box-shadow:0 5px 12px #122d5319;position:relative;display:flex;flex-direction:column}
+.fest-card27.selected27{box-shadow:0 0 0 2px var(--ss-accent),0 5px 12px #122d5319}
+.fest-card-copy27{padding:10px;display:flex;flex-direction:column;gap:5px;flex:1;line-height:1.43}
+.fest-card-copy27 b{font-size:14px;overflow-wrap:anywhere}
+.fest-card-copy27 small{font-size:11px;color:var(--sub)}
+.fest-current27{font-size:11px;font-weight:700;color:var(--ss-accent);background:var(--ss-soft);padding:3px 7px;border-radius:20px;align-self:flex-start;margin-top:auto}
+body .account-banner24,body .account-mini-banner24{position:relative;isolation:isolate;overflow:hidden;background:var(--ss-deep)}
+body .account-banner24::before,body .account-mini-banner24::before{content:"";position:absolute;width:100%;aspect-ratio:1;top:50%;left:0;transform:translateY(-40%);background-image:var(--scene-image);background-position:var(--scene-x) var(--scene-y);background-size:400% 300%;z-index:-1}
+body #nicknameDialog22 .account-banner24{min-height:180px}
+body #nicknameDialog22 .account-mini-banner24{min-height:100px}
+body #nicknameDialog22 .account-close24,body #nicknameDialog22 .welcome-festival24{z-index:2}
+body[data-theme="มืด"] .entrance-page261 .entrance-note261{color:#c3d0e1}
+body .entrance-page261>h1{color:var(--ink)}
+body .entrance-page261 .entrance-room261,body .entrance-page261 .entrance-item261,body .entrance-page261 .entrance-quiz261{border-radius:20px}
+body[data-theme="มืด"] .hero:not(.v21-season-hero){background:#26374f;color:#edf6ff}
+@media(min-width:700px){
+ .festival-hero27{display:grid;grid-template-columns:43% 1fr;grid-template-rows:auto 1fr;align-items:stretch;min-height:370px;}
+ .fest-hero-scene27{grid-row:1/3;grid-column:1;align-self:center;border-radius:22px 0 0 22px;}
+ .fest-hero-scene27::after{background:linear-gradient(90deg,transparent 70%,var(--ss-deep) 100%)}
+ .festival-caption27{grid-column:2;grid-row:1;margin-top:0;padding:27px 26px 13px;}
+ .fest-actions27{grid-row:2;grid-column:2;padding:0 25px 24px;align-content:center;gap:14px}
+ .fest-main27{min-height:77px}
+ .fest-main27 .fest-btn-icon27{flex-basis:53px;width:53px;height:53px;font-size:35px}
+ .fest-grid27{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .fest-filter27{grid-template-columns:2fr 1fr}
+}
+@media(max-width:699px){
+ .festival-caption27{margin-top:-24px}
+ body[data-view27="home"] main{max-width:510px}
+ .festival-hero27{border-radius:23px}
+}
+@media(max-width:350px){.fest-main27{gap:7px;padding:9px;min-height:65px}.fest-main27 .fest-btn-icon27{flex-basis:38px;width:38px;height:38px;font-size:27px}.fest-actions27{padding:0 11px 15px}.fest-theme-link27{font-size:11px}.festival-caption27{padding:0 12px 12px}.fest-grid27{gap:8px}}
+@media(prefers-reduced-motion:reduce){.fest-main27,.fest-card27{transition:none;animation:none}}
