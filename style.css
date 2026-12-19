@@ -151,3 +151,18 @@ button.v22-object{cursor:pointer;touch-action:manipulation}
 .micball{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;cursor:pointer}.micball.processing{background:#827e9d;cursor:wait;animation:none}.micball:focus-visible{outline:3px solid var(--purple2);outline-offset:4px}
 
 .micball.opening{background:#bd8435;animation:pulse 1s infinite alternate}#app [id^="readlive"]{min-height:1.4em;overflow-wrap:anywhere}
+
+
+/* Unscored listen-and-repeat learning cards */
+.practice-cover{margin-top:12px}
+.practice-paper{padding-bottom:22px}
+.practice-content{text-align:center;padding:14px 2px 8px}
+.practice-picture{font-size:clamp(76px,22vw,132px);line-height:1.3;margin:8px auto 12px}
+.practice-word{font-weight:800;font-size:clamp(42px,11vw,76px);line-height:1.25;margin:16px auto;overflow-wrap:anywhere;max-width:100%}
+.practice-word.practice-sentence{font-size:clamp(25px,6vw,39px);line-height:1.5}
+.practice-help{color:var(--sub);font-size:clamp(16px,4.5vw,22px);line-height:1.6;overflow-wrap:anywhere;white-space:pre-line;margin-bottom:12px}
+.practice-help[hidden]{display:none}
+.practice-check{display:flex;justify-content:center;margin:14px 0}
+.practice-play{font-size:clamp(18px,5vw,23px);min-height:58px;margin:14px 0 4px}
+.practice-status{min-height:44px;line-height:1.5;margin-top:8px}
+.practice-note{margin:12px 0}
