@@ -209,7 +209,17 @@ function v21CancelVoice(){
  try{if(window.speechSynthesis&&(speechSynthesis.speaking||speechSynthesis.pending))speechSynthesis.cancel()}catch(e){}
  v21Speech=null;v21SpeechStarted=false;v21SpeechId='';v21SpeechText='';
 }
-stopMedia=function(){clearTimeout(memoryTimer);if(activeMedia){try{activeMedia.pause()}catch(e){}activeMedia=null}v21CancelVoice();if(speechEngine){speechToken++;try{speechEngine.abort()}catch(e){}speechEngine=null}};
+stopMedia=function(){
+ clearTimeout(memoryTimer);
+ if(exam?.memSeen)for(const i of Object.keys(exam.memSeen))if(exam.memSeen[i]==='show')exam.memSeen[i]='done';
+ if(activeMedia){try{activeMedia.pause()}catch(e){}activeMedia=null}
+ v21CancelVoice();
+ if(speechEngine){const r=speechEngine;speechToken++;speechEngine=null;
+  if(exam?.readDraft)for(const i of Object.keys(exam.readDraft))if(exam.readDraft[i]?.recording)exam.readDraft[i]={status:'หยุดบันทึกเสียงแล้ว กดไมโครโฟนเพื่ออ่านใหม่',manual:true};
+  if(teacherVoiceEngine===r)teacherVoiceEngine=null;
+  try{r.abort()}catch(e){}
+ }
+};
 speak=function(text,code='th-TH',statusId='',after=null){
  const say=String(text||'').trim();
  if(!say||!window.speechSynthesis||typeof SpeechSynthesisUtterance==='undefined'){v21SetVoiceStatus(statusId,'อุปกรณ์นี้ไม่รองรับเสียงอ่าน');return false}
@@ -431,13 +441,13 @@ function teacherDictate(){
  if(!SR){$('#teacher-mic-status').textContent='เบราว์เซอร์นี้ไม่รองรับการถอดเสียง กรุณาพิมพ์คำถาม';return}
  if(!confirm('การรู้จำเสียงอาจส่งเสียงไปยังบริการของเบราว์เซอร์ ควรมีผู้ปกครองดูแล ห้ามพูดข้อมูลส่วนตัว อนุญาตให้ใช้ไมโครโฟนหรือไม่?'))return;
  try{
-  teacherVoiceEngine?.abort();const r=new SR();teacherVoiceEngine=r;speechEngine=r;r.lang=$('#teacher-lang').value;r.interimResults=false;r.maxAlternatives=1;
+  stopMedia();const r=new SR();teacherVoiceEngine=r;speechEngine=r;r.lang=$('#teacher-lang').value;r.interimResults=false;r.maxAlternatives=1;
   $('#teacher-mic-status').textContent='กำลังฟัง… พูดคำถามได้เลย';
-  r.onresult=e=>{if(view!=='teacher')return;let v=e.results[0][0].transcript;$('#teacher-input').value=v.slice(0,300);$('#teacher-mic-status').textContent='ตรวจคำที่ได้ยิน แล้วกดส่ง'};
-  r.onerror=()=>{if(view==='teacher')$('#teacher-mic-status').textContent='รับเสียงไม่สำเร็จ กรุณาตรวจสิทธิ์ไมโครโฟนหรือพิมพ์คำถาม'};
-  r.onend=()=>{if(teacherVoiceEngine===r)teacherVoiceEngine=null;if(speechEngine===r)speechEngine=null};
+  r.onresult=e=>{if(view!=='teacher'||teacherVoiceEngine!==r)return;let v=e.results[0][0].transcript;$('#teacher-input').value=v.slice(0,300);$('#teacher-mic-status').textContent='ตรวจคำที่ได้ยิน แล้วกดส่ง'};
+  r.onerror=()=>{if(view==='teacher'&&teacherVoiceEngine===r)$('#teacher-mic-status').textContent='รับเสียงไม่สำเร็จ กรุณาตรวจสิทธิ์ไมโครโฟนหรือพิมพ์คำถาม'};
+  r.onend=()=>{if(teacherVoiceEngine===r){teacherVoiceEngine=null;let el=$('#teacher-mic-status');if(el&&el.textContent.startsWith('กำลังฟัง'))el.textContent='ไม่พบคำพูด ลองใหม่หรือพิมพ์คำถาม'}if(speechEngine===r)speechEngine=null};
   r.start();
- }catch(e){$('#teacher-mic-status').textContent='เปิดไมโครโฟนไม่สำเร็จ'}
+ }catch(e){teacherVoiceEngine=null;speechEngine=null;$('#teacher-mic-status').textContent='เปิดไมโครโฟนไม่สำเร็จ'}
 }
 function teacherPage(){
  if(teacherProfile!==profile().id){teacherProfile=profile().id;teacherLog=[];}
