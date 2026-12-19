@@ -107,3 +107,125 @@ body[data-theme="มืด"] .hero:not(.v21-season-hero){background:#26374f;colo
 }
 @media(max-width:350px){.fest-main27{gap:7px;padding:9px;min-height:65px}.fest-main27 .fest-btn-icon27{flex-basis:38px;width:38px;height:38px;font-size:27px}.fest-actions27{padding:0 11px 15px}.fest-theme-link27{font-size:11px}.festival-caption27{padding:0 12px 12px}.fest-grid27{gap:8px}}
 @media(prefers-reduced-motion:reduce){.fest-main27,.fest-card27{transition:none;animation:none}}
+
+/* V2.8 — each event gets an independent portrait illustration. To keep GitHub
+   uploads small the backgrounds live in 5 precisely tiled 4x2 image atlases. */
+body {position:relative;isolation:isolate;min-height:100vh;}
+.festival-backdrop28{
+ position:fixed;inset:0;overflow:hidden;isolation:isolate;z-index:-1;
+ background:var(--ss-deep,#152641);pointer-events:none;
+}
+.festival-backdrop28::before{
+ content:"";position:absolute;left:50%;top:50%;
+ width:max(100vw,66.6667vh);height:max(100vh,150vw);
+ transform:translate(-50%,-50%);
+ background-image:var(--scene-image);background-size:400% 200%;
+ background-position:var(--scene-x) var(--scene-y);background-repeat:no-repeat;
+}
+@supports(height:100dvh){
+ .festival-backdrop28::before{width:max(100vw,66.6667dvh);height:max(100dvh,150vw)}
+}
+.festival-backdrop28::after{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(180deg,#13274365 0%,#1125403d 35%,#11254066 100%);
+}
+body[data-view27="home"] .festival-backdrop28::after{
+ background:linear-gradient(180deg,#081e3b40 0%,transparent 23%,#091b3740 40%,#0a1a329e 67%,#091928ba 100%);
+}
+body[data-theme="มืด"] .festival-backdrop28::after{
+ background:#0715239e;
+}
+body[data-theme="มืด"][data-view27="home"] .festival-backdrop28::after{
+ background:linear-gradient(180deg,#07152354 0%,#07152329 25%,#07152395 52%,#071523d0 100%);
+}
+/* The actual illustrated backdrop extends edge-to-edge. No second copy in the hero. */
+body header{
+ background:linear-gradient(115deg,#102447e6,#1a3c62b8);
+ border-bottom:1px solid #ffffff55;
+ backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);
+}
+body .nav{
+ background:#fffffff3;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+}
+body[data-theme="มืด"] .nav{background:#152231f5}
+body[data-view27="home"] main{max-width:720px;padding-top:0;}
+body .festival-hero27{
+ display:flex;flex-direction:column;align-items:stretch;
+ border:0;border-radius:0;box-shadow:none;overflow:visible;
+ background:transparent;min-height:0;max-width:none;
+}
+body .festival-hero-spacer28{height:clamp(168px,28vh,300px);flex-shrink:0}
+body .festival-caption27{
+ grid-row:auto;grid-column:auto;margin:0;padding:12px 14px 12px;
+ align-self:stretch;border-radius:21px 21px 0 0;
+ background:linear-gradient(180deg,#112842d7,#112842c4);
+ box-shadow:0 -6px 18px #07182d1c;text-shadow:0 2px 4px #08142e99;
+}
+body .festival-kicker27>span{color:#ffefb0;max-width:67%;font-size:13px}
+body .festival-caption27 h1{font-size:clamp(23px,5.7vw,34px);color:#fff;text-shadow:0 2px 3px #08172aab}
+body .festival-caption27 p{color:#fff;font-weight:650}
+body .fest-actions27{
+ grid-row:auto;grid-column:auto;display:grid;align-content:start;padding:0 13px 14px;
+ background:linear-gradient(180deg,#112842c4,#112842df);border-radius:0 0 22px 22px;
+}
+body .festival-hero27 .fest-main27{min-height:70px;}
+body[data-view27="home"] .section-title{color:white;text-shadow:0 1px 4px #071523}
+body[data-view27="home"] .section-title .back{color:#ffefb0;text-shadow:0 1px 4px #071523}
+body[data-view27="home"] .grade-group,
+body[data-view27="home"] .stat,
+body[data-view27="home"] .gamecard,
+body[data-view27="home"] .tile{
+ background:#fffffff2;color:#162f48;
+ backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+body[data-theme="มืด"][data-view27="home"] .grade-group,
+body[data-theme="มืด"][data-view27="home"] .stat,
+body[data-theme="มืด"][data-view27="home"] .gamecard,
+body[data-theme="มืด"][data-view27="home"] .tile{background:#1e2c3eee;color:#edf5ff}
+body[data-view27="home"] .notice{background:#fff5dced;}
+/* Learning pages keep a high-contrast, mostly opaque reading surface,
+   with the same scene visibly surrounding and behind it throughout. */
+body[data-view27]:not([data-view27="home"]) #app{
+ background:#ffffffdf;border:1px solid #ffffff75;border-radius:24px;
+ box-shadow:0 6px 24px #071b3440;padding:16px;
+}
+body[data-theme="มืด"][data-view27]:not([data-view27="home"]) #app{
+ background:#14243cea;border-color:#516987a1;color:#f1f6ff;
+}
+body[data-view27="exam"] #app,body[data-view27="review"] #app,body[data-view27="practice"] #app{background:#fffffff0}
+body[data-theme="มืด"][data-view27="exam"] #app,body[data-theme="มืด"][data-view27="review"] #app,body[data-theme="มืด"][data-view27="practice"] #app{background:#14243cf5}
+body .fest-art27{aspect-ratio:2/3;background-size:400% 200%;}
+body #nicknameDialog22 .account-banner24::before,body #nicknameDialog22 .account-mini-banner24::before{
+ background-size:400% 200%;aspect-ratio:2/3;transform:translateY(-38%);
+}
+body .fest-card27 .fest-art27{border-bottom:1px solid #ffffff83}
+body .fest-card27:hover{border-color:var(--ss-accent)}
+body .fest-card-copy27 b{font-weight:850}
+body[data-view27="festival27"] #app .fest-grid27{gap:12px}
+@media(min-width:700px){
+ body .festival-hero-spacer28{height:clamp(210px,37vh,390px)}
+ body .festival-caption27{padding:17px 23px 13px}
+ body .fest-actions27{padding:0 20px 18px;grid-template-columns:1fr 1fr;gap:12px}
+ body .festival-hero27 .fest-main27{min-height:74px;}
+ body .festival-hero27 .fest-btn-icon27{flex-basis:38px;width:38px;height:38px;font-size:28px}
+ body[data-view27]:not([data-view27="home"]) #app{padding:20px}
+}
+@media(max-width:420px){
+ body[data-view27]:not([data-view27="home"]) main{padding:8px}
+ body[data-view27]:not([data-view27="home"]) #app{border-radius:18px;padding:11px}
+ body .fest-filter27{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+ body .fest-card-copy27{padding:8px}
+ body .fest-card-copy27 b{font-size:13px}
+}
+@media(max-width:350px){
+ body .festival-caption27{padding:9px 11px 10px}
+ body .fest-actions27{padding:0 10px 12px}
+ body .festival-hero-spacer28{height:clamp(140px,24vh,220px)}
+}
+body .festival-hero-spacer28{height:clamp(220px,40vh,360px)}
+body header{background:linear-gradient(115deg,color-mix(in srgb,var(--ss-deep) 90%,transparent),color-mix(in srgb,var(--ss-accent) 69%,transparent));}
+body .festival-caption27{background:linear-gradient(180deg,color-mix(in srgb,var(--ss-deep) 87%,transparent),color-mix(in srgb,var(--ss-deep) 77%,transparent));}
+body .fest-actions27{background:linear-gradient(180deg,color-mix(in srgb,var(--ss-deep) 77%,transparent),color-mix(in srgb,var(--ss-deep) 91%,transparent));}
+@media(min-width:700px){body .festival-hero-spacer28{height:clamp(210px,43vh,390px)}}
+@media(max-width:350px){body .festival-hero-spacer28{height:clamp(180px,34vh,260px)}}
+@media(max-height:600px){body .festival-hero-spacer28{height:clamp(130px,29vh,190px)}}

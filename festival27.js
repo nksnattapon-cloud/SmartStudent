@@ -1,5 +1,8 @@
 "use strict";
-/* Smart Student V2.7 — festival visuals, deliberately isolated from learning and scoring. */
+/* Smart Student V2.8 — unique full-screen artwork for every approved festival. Learning and scoring stay independent. */
+const artDays28=["ธีมห้องเรียน", "ปีใหม่", "วันเด็กแห่งชาติ", "วันครู", "วันการศึกษาสากล", "ตรุษจีน", "วันวาเลนไทน์", "วันมาฆบูชา", "วันภาษาแม่สากล", "วันสตรีและเด็กหญิงในวิทยาศาสตร์สากล", "วันช้างไทย", "วันคณิตศาสตร์สากล", "วันจักรี", "วันสงกรานต์", "วันครอบครัว", "วันฉัตรมงคล", "วันพืชมงคล", "วันวิสาขบูชา", "วันแรงงานแห่งชาติ", "วันเฉลิมพระชนมพรรษาสมเด็จพระนางเจ้าฯ พระบรมราชินี", "วันสิ่งแวดล้อมโลก", "วันสุนทรภู่", "วันสถาปนาลูกเสือแห่งชาติ", "วันอาสาฬหบูชา", "วันเข้าพรรษา", "วันเฉลิมพระชนมพรรษาพระบาทสมเด็จพระเจ้าอยู่หัว", "วันภาษาไทยแห่งชาติ", "วันแม่แห่งชาติ", "วันวิทยาศาสตร์แห่งชาติ", "วันมหิดล", "วันพระราชทานธงชาติไทย", "วันนวมินทรมหาราช", "วันออกพรรษา", "วันปิยมหาราช", "ฮาโลวีน", "วันลอยกระทง", "วันพ่อแห่งชาติ", "วันรัฐธรรมนูญ", "คริสต์มาส", "วันสิ้นปี"];
+const artIndex28=new Map(artDays28.map((name,i)=>[name,i]));
+const accents28=[["#1555b5", "#0b3174"], ["#1958a8", "#182c73"], ["#7249c1", "#4f2586"], ["#9b5528", "#673616"], ["#2976a4", "#1e4d79"], ["#b92838", "#85182e"], ["#c63176", "#9c235c"], ["#94592e", "#583923"], ["#416c9e", "#274b73"], ["#6a4ab8", "#362a89"], ["#378052", "#22563c"], ["#0f8d9b", "#13556e"], ["#886523", "#594319"], ["#027fae", "#005e91"], ["#c45a53", "#7a3d43"], ["#9b7227", "#735014"], ["#4b832e", "#30521d"], ["#7660a8", "#473c72"], ["#ae5428", "#77371b"], ["#8151b2", "#512777"], ["#21764b", "#1b5f40"], ["#186ca6", "#174a83"], ["#73662b", "#453f21"], ["#b76532", "#79401f"], ["#b36b19", "#75401b"], ["#9b7115", "#6b4b17"], ["#aa6545", "#79452a"], ["#287ab0", "#215f94"], ["#2858b9", "#203685"], ["#536d85", "#32495b"], ["#1a509b", "#1f326b"], ["#515c72", "#2e394d"], ["#a26845", "#6f4b3b"], ["#716879", "#453d50"], ["#7b3e9d", "#43215f"], ["#7643a8", "#37216d"], ["#91651b", "#785018"], ["#2f6a9c", "#244970"], ["#17694e", "#133f42"], ["#5c44b2", "#2c236d"]];
 const palette27={
  ordinary:['#1555b5','#e7f2ff','#f4f8ff','#0b3174','#fbc954','0:0'],
  newyear:['#1958a8','#e6effd','#f5f8ff','#162d78','#ffd26a','0:1'],
@@ -63,58 +66,24 @@ const extraFixed27=[
  [12,11,'วันภูเขาสากล','ภูเขาและธรรมชาติ','ดูแลป่าและแหล่งน้ำ','nature',0,0],
  [12,31,'วันสิ้นปี','ส่งท้ายปีเก่า','ทบทวนสิ่งที่เรียนรู้และตั้งเป้าหมายใหม่','newyear',0,0]
 ];
-const regional27=[
- ['วันอัฏฐมีบูชา','วันอัฏฐมีบูชา','เรียนรู้ความสำคัญของวันทางพระพุทธศาสนา','buddhist','จันทรคติไทย • เลือกแสดงเองจนกว่าจะมีวันที่ยืนยัน'],
- ['ประเพณีแห่เทียนพรรษา','สร้างสรรค์เทียนพรรษา','เรียนรู้ศิลปะท้องถิ่นและความหมายของการถวายเทียน','candle','ช่วงเข้าพรรษา • วันจัดงานขึ้นอยู่กับจังหวัด'],
- ['ประเพณีบุญบั้งไฟ','บุญบั้งไฟ','ศึกษาเรื่องวัฒนธรรมอีสานและความเชื่อเรื่องฝน','candle','วันจัดงานขึ้นอยู่กับชุมชน'],
- ['ประเพณีผีตาโขน','ผีตาโขน','รู้จักหน้ากากและการละเล่นพื้นบ้านเมืองเลย','phi','วันจัดงานประกาศในแต่ละปี'],
- ['ประเพณียี่เป็ง','คืนยี่เป็ง','เรียนรู้ประเพณีล้านนาและดูแลความปลอดภัย','loy','ช่วงวันเพ็ญเดือนยี่ตามปฏิทินล้านนา'],
- ['ประเพณีตักบาตรเทโว','ตักบาตรเทโว','เรียนรู้ประเพณีทำบุญหลังออกพรรษา','buddhist','หนึ่งวันหลังออกพรรษาในหลายพื้นที่'],
- ['ประเพณีทอดกฐิน','ร่วมสืบสานกฐิน','เรียนรู้การทำบุญและการมีน้ำใจ','buddhist','ช่วงหนึ่งเดือนหลังออกพรรษา'],
- ['ประเพณีชักพระ','สืบสานชักพระ','รู้จักประเพณีท้องถิ่นภาคใต้หลังออกพรรษา','buddhist','วันจัดงานขึ้นอยู่กับพื้นที่'],
- ['ประเพณีไหลเรือไฟ','แสงไฟริมแม่น้ำโขง','เรียนรู้ภูมิปัญญาการประดับไฟริมน้ำ','loy','ช่วงออกพรรษา • ตรวจสอบกำหนดการจังหวัด'],
- ['ประเพณีแห่ปราสาทผึ้ง','ปราสาทผึ้ง','เรียนรู้ศิลปะจากขี้ผึ้งและความร่วมมือของชุมชน','candle','ช่วงออกพรรษา • วันจัดงานขึ้นอยู่กับพื้นที่'],
- ['ประเพณีรับบัว','ดอกบัวแห่งศรัทธา','เรียนรู้ประเพณีท้องถิ่นบางพลี','buddhist','ช่วงก่อนออกพรรษา • วันจัดงานอาจเปลี่ยน'],
- ['ประเพณีวิ่งควาย','ภูมิปัญญาชาวนา','เรียนรู้ประเพณีชลบุรี','nature','ช่วงก่อนออกพรรษา • ตรวจสอบกำหนดการ'],
- ['ประเพณีสารทไทย','ระลึกถึงบรรพบุรุษ','เรียนรู้ความกตัญญูและขนมพื้นบ้าน','buddhist','จันทรคติไทย • เลือกแสดงเองจนกว่าจะมีวันที่ยืนยัน'],
- ['ประเพณีสารทเดือนสิบ','สืบสานสารทเดือนสิบ','เรียนรู้ประเพณีทำบุญของภาคใต้','buddhist','จันทรคติไทย • วันจัดงานขึ้นอยู่กับพื้นที่'],
- ['วันอีดิ้ลฟิตริ','สุขสันต์วันอีด','เรียนรู้ความเมตตาและการแบ่งปัน','eid','ขึ้นอยู่กับประกาศดูดวงจันทร์ในประเทศ'],
- ['วันอีดิ้ลอัฎฮา','วันแห่งการแบ่งปัน','เรียนรู้ความสำคัญของการเสียสละ','eid','ขึ้นอยู่กับประกาศดูดวงจันทร์ในประเทศ'],
- ['เดือนรอมฎอน','เดือนรอมฎอน','เรียนรู้ความอดทนและการให้','eid','ขึ้นอยู่กับประกาศดูดวงจันทร์ในประเทศ'],
- ['ประเพณีไหว้ครู','ขอบคุณคุณครู','เรียนรู้ความเคารพต่อครู','teacher','สถานศึกษากำหนดวันจัดพิธี'],
- ['งานประเพณีแข่งเรือยาว','เรือยาวพื้นบ้าน','เรียนรู้กีฬาและความสามัคคีของชุมชน','culture','วันจัดงานขึ้นอยู่กับพื้นที่'],
- ['ประเพณีปอยส่างลอง','ปอยส่างลอง','รู้จักประเพณีทางวัฒนธรรมของชาวไทใหญ่','buddhist','วันจัดงานขึ้นอยู่กับพื้นที่'],
- ['ประเพณีแห่ผ้าขึ้นธาตุ','แห่ผ้าขึ้นธาตุ','เรียนรู้ประเพณีและศรัทธาในท้องถิ่นภาคใต้','buddhist','วันจัดงานขึ้นอยู่กับพื้นที่'],
- ['เทศกาลดีปาวลี','เทศกาลแห่งแสงสว่าง','เรียนรู้วัฒนธรรมฮินดูและความหมายของแสงแห่งความดี','culture','ใช้ปฏิทินฮินดู • เลือกแสดงเอง'],
- ['ฤดูฝน','เรียนรู้อย่างสดชื่น','ดูแลตนเองและสังเกตธรรมชาติในฤดูฝน','rain','ธีมฤดูกาล • เลือกแสดงเอง'],
- ['วันเช็งเม้ง','ระลึกถึงบรรพบุรุษ','เรียนรู้ความกตัญญูของครอบครัวไทยเชื้อสายจีน','chinese','วันที่อาจแตกต่างตามปฏิทินและครอบครัว']
-].map(([label,title,msg,palette,note])=>({label,title,msg,palette,note}));
 const lunarExtra27={
  2026:{end:[10,26],plow:[5,13]},
  2027:{end:[10,15],plow:[5,10]}
 };
-function chineseDate27(year,month,day){
- try{const fmt=new Intl.DateTimeFormat('en-u-ca-chinese',{timeZone:'UTC',month:'numeric',day:'numeric'});
-  for(let i=0;i<366;i++){const d=new Date(Date.UTC(year,0,1+i));if(d.getUTCFullYear()!==year)break;const p=Object.fromEntries(fmt.formatToParts(d).map(a=>[a.type,a.value]));if(p.month===String(month)&&p.day===String(day))return [d.getUTCMonth()+1,d.getUTCDate()]}
- }catch{}return null;
-}
+const chineseConfirmed28={2026:[2,17],2027:[2,6],2028:[1,26],2029:[2,13],2030:[2,3]};
 const baseEvents27=yearEvents;
 yearEvents=function(y){
- const events=baseEvents27(y);
+ const events=baseEvents27(y).filter(e=>e.label!=='ตรุษจีน');
  const push=(r)=>{const [m,d,label,title,msg,palette,before,after,art]=r;events.push({m,d,label,title,msg,palette,before,after,art,date:Date.UTC(y,m-1,d),year:y})};
- extraFixed27.forEach(push);
- const cEvents=[
- [1,15,'เทศกาลโคมไฟจีน','เทศกาลโคมไฟ','เรียนรู้ประเพณีโคมไฟและการอยู่พร้อมหน้าของครอบครัว','chinese',0,0],
- [5,5,'เทศกาลไหว้บ๊ะจ่าง','เทศกาลไหว้บ๊ะจ่าง','เรียนรู้เรื่องอาหารและวัฒนธรรมจีน','chinese',0,0],
- [7,15,'วันสารทจีน','ระลึกถึงบรรพบุรุษ','เรียนรู้ความสำคัญของครอบครัว','chinese',0,0],
- [8,15,'เทศกาลไหว้พระจันทร์','คืนพระจันทร์เต็มดวง','รู้จักขนมไหว้พระจันทร์และการอยู่ร่วมกันของครอบครัว','loy',2,0],
- [9,1,'เทศกาลกินเจ','สืบสานประเพณีกินเจ','เรียนรู้ความเมตตาและวัฒนธรรมอาหาร','vegetarian',0,8]
- ];
- cEvents.forEach(([m,d,...rest])=>{const dt=chineseDate27(y,m,d);if(dt)push([...dt,...rest])});
- const lunar=lunarExtra27[y];if(lunar){push([...lunar.end,'วันออกพรรษา','วันออกพรรษา','เรียนรู้วัฒนธรรมการทำบุญและการตั้งใจทำความดี','buddhist',0,0]);
- push([...lunar.plow,'วันพืชมงคล','คุณค่าของเกษตรกรรม','เรียนรู้เรื่องข้าวและภูมิปัญญาชาวนา','thai',0,0])}
- for(const e of events){if(e.label==='วันเข้าพรรษา')e.palette='candle';if(e.label==='วันตรุษจีน')e.palette='chinese'}
- return events;
+ extraFixed27.filter(r=>artIndex28.has(r[2])).forEach(push);
+ const cn=chineseConfirmed28[y];
+ if(cn)push([...cn,'ตรุษจีน','ซินเจียยู่อี่','ขอให้มีความสุขและเรียนรู้เก่ง ๆ','chinese',7,2]);
+ const lunar=lunarExtra27[y];if(lunar){
+  push([...lunar.end,'วันออกพรรษา','วันออกพรรษา','เรียนรู้วัฒนธรรมการทำบุญและการตั้งใจทำความดี','buddhist',0,0]);
+  push([...lunar.plow,'วันพืชมงคล','คุณค่าของเกษตรกรรม','เรียนรู้เรื่องข้าวและภูมิปัญญาชาวนา','thai',0,0]);
+ }
+ for(const e of events)if(e.label==='วันเข้าพรรษา')e.palette='candle';
+ return events.filter(e=>artIndex28.has(e.label)&&e.label!=='ธีมห้องเรียน');
 };
 // Priority for overlapping dates: official/remembrance observances first, then exact days, then festival periods.
 const eventCache27=new Map();
@@ -130,23 +99,25 @@ activeSeason=function(date=new Date()){
 const ordinary27={label:'ธีมห้องเรียน',title:'เรียนสนุกทุกวัน',msg:'เลือกวิชาที่ชอบ แล้วเริ่มผจญภัยกับการเรียนรู้',palette:'ordinary'};
 function galleryEntries27(){
  const y=thaiToday().year,all=eventsFor27(y).slice().sort((a,b)=>a.date-b.date);
- if(!thaiLunarDates[y]){for(const e of eventsFor27(2027))if(/วันมาฆบูชา|วันวิสาขบูชา|วันอาสาฬหบูชา|วันเข้าพรรษา|วันออกพรรษา|วันลอยกระทง|วันพืชมงคล/.test(e.label))all.push({...e,date:null,note:'วันที่ของปีนี้ยังไม่ได้ระบุ เลือกธีมเองได้'})}
- // A label is the stable preference, independent of year.
- return [ordinary27,...all,...regional27].filter((e,i,a)=>a.findIndex(x=>x.label===e.label)===i);
+ // Events without verified dates remain manually selectable, never guessed.
+ for(const e of eventsFor27(2027))if(!all.some(x=>x.label===e.label))all.push({...e,date:null,note:'วันที่ของปีนี้ยังไม่ได้ระบุ เลือกธีมเองได้'});
+ return [ordinary27,...all].filter((e,i,a)=>a.findIndex(x=>x.label===e.label)===i);
 }
 function selectedTheme27(){
  const s=settings();if(s.festival===false)return ordinary27;
- if(s.festivalChoice27&&s.festivalChoice27!=='auto')return galleryEntries27().find(e=>e.label===s.festivalChoice27)||ordinary27;
+ if(s.festivalChoice27&&s.festivalChoice27!=='auto'){const e=galleryEntries27().find(e=>e.label===s.festivalChoice27);if(e)return e;s.festivalChoice27='auto';persist()}
  return activeSeason()||ordinary27;
 }
-function sceneStyle27(e){const p=palette27[resolvePalette27(e.palette)],n=p[5].split(':').map(Number),x=n[1]%4,y=Math.floor(n[1]/4);return '--scene-image:url(festival-atlas-'+(n[0]+1)+'.webp);--scene-x:'+(100*x/3)+'%;--scene-y:'+(y*50)+'%;'}
+function artCoord28(e){const i=artIndex28.get(e.label)??0;return {sheet:Math.floor(i/8)+1,tile:i%8}}
+function sceneStyle27(e){const n=artCoord28(e),x=n.tile%4,y=Math.floor(n.tile/4);return '--scene-image:url(festival28-atlas-'+n.sheet+'.webp);--scene-x:'+(100*x/3)+'%;--scene-y:'+(y*100)+'%;'}
 function sceneMarkup27(e,cl=''){return '<span class="fest-art27 '+cl+'" style="'+sceneStyle27(e)+'" aria-hidden="true"></span>'}
 let currentFest27;
 function paintFestival27(){
- const e=selectedTheme27(),p=palette27[resolvePalette27(e.palette)],b=document.body;
+ const e=selectedTheme27(),p=[...palette27[resolvePalette27(e.palette)]],b=document.body;
+ const accent=accents28[artIndex28.get(e.label)??0];p[0]=accent[0];p[3]=accent[1];
  currentFest27=e;b.classList.remove('v21-festival');b.dataset.festival27=resolvePalette27(e.palette);
  for(const [i,k] of ['accent','soft','bg','deep','gold'].entries())b.style.setProperty('--ss-'+k,p[i]);
- const n=p[5].split(':').map(Number);b.style.setProperty('--scene-image','url(festival-atlas-'+(n[0]+1)+'.webp)');b.style.setProperty('--scene-x',(100*(n[1]%4)/3)+'%');b.style.setProperty('--scene-y',(Math.floor(n[1]/4)*50)+'%');
+ const n=artCoord28(e);b.style.setProperty('--scene-image','url(festival28-atlas-'+n.sheet+'.webp)');b.style.setProperty('--scene-x',(100*(n.tile%4)/3)+'%');b.style.setProperty('--scene-y',(Math.floor(n.tile/4)*100)+'%');b.dataset.scene28=String(artIndex28.get(e.label)??0);
  document.querySelector('meta[name=theme-color]')?.setAttribute('content',b.dataset.theme==='มืด'?'#172333':p[3]);
 }
 const priorPrefs27=applyPrefs;
@@ -156,7 +127,7 @@ home=function(){
  priorHome27();paintFestival27();
  const el=$('#app'),oldHero=el.querySelector('.hero'),e=currentFest27;
  if(!oldHero)return;
- oldHero.outerHTML='<section class="festival-hero27">'+sceneMarkup27(e,'fest-hero-scene27')+'<div class="festival-caption27"><div class="festival-kicker27"><span>'+esc(e.label)+'</span><button onclick="go(\'festival27\')" class="fest-theme-link27" aria-label="เลือกธีมและวันสำคัญ">◈ เปลี่ยนธีม</button></div><h1>'+esc(e.title)+'</h1><p>'+esc(e.msg)+'</p></div><div class="fest-actions27"><button class="fest-main27 exercise27" onclick="startPractice27()"><span class="fest-btn-icon27">📚</span><span><b>แบบฝึกหัด</b><small>เลือกชั้นเรียน • ฝึกทักษะรายวิชา</small></span><strong>›</strong></button><button class="fest-main27 tutor27" onclick="go(\'tutor\')"><span class="fest-btn-icon27">🎓</span><span><b>ติวสอบเข้า</b><small>ม.1 / ม.4 / มหาวิทยาลัย</small></span><strong>›</strong></button></div></section>';
+ oldHero.outerHTML='<section class="festival-hero27"><div class="festival-hero-spacer28" aria-hidden="true"></div><div class="festival-caption27"><div class="festival-kicker27"><span>'+esc(e.label)+'</span><button onclick="go(\'festival27\')" class="fest-theme-link27" aria-label="เลือกธีมและวันสำคัญ">◈ เปลี่ยนธีม</button></div><h1>'+esc(e.title)+'</h1><p>'+esc(e.msg)+'</p></div><div class="fest-actions27"><button class="fest-main27 exercise27" onclick="startPractice27()"><span class="fest-btn-icon27">📚</span><span><b>แบบฝึกหัด</b><small>เลือกชั้นเรียน • ฝึกทักษะรายวิชา</small></span><strong>›</strong></button><button class="fest-main27 tutor27" onclick="go(\'tutor\')"><span class="fest-btn-icon27">🎓</span><span><b>ติวสอบเข้า</b><small>ม.1 / ม.4 / มหาวิทยาลัย</small></span><strong>›</strong></button></div></section>';
  el.querySelector('.tutor-entry26')?.remove();
  const title=Array.from(el.querySelectorAll('.section-title')).find(x=>x.textContent.includes('เลือกระดับชั้น'));
  if(title)title.id='choose-class27';
@@ -170,7 +141,7 @@ function disableFestival27(){settings().festival=false;settings().festivalChoice
 let gallerySearch27='',galleryMonth27='all';
 function festivalGallery27(){
  paintFestival27();const list=galleryEntries27(),monthNames=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
- $('#app').innerHTML='<div class="row"><button class="back" onclick="go(\'home\')">‹ หน้าหลัก</button><button class="back" onclick="go(\'calendar\')">ปฏิทินวันสำคัญ ›</button></div><h1 class="bighead">ธีมเทศกาลตลอดปี</h1><p class="muted">เปลี่ยนตามวันจริงหรือเลือกธีมโปรดได้ทุกเวลา</p><div class="panel fest-prefs27"><button class="primary wide" onclick="chooseFestival27(\'auto\')">ใช้ธีมอัตโนมัติตามปฏิทิน'+((settings().festival!==false&&(!settings().festivalChoice27||settings().festivalChoice27==='auto'))?' ✓':'')+'</button><button class="secondary wide" onclick="disableFestival27()">ปิดธีมเทศกาล'+(settings().festival===false?' ✓':'')+'</button></div><div class="fest-filter27"><input id="festSearch27" type="search" placeholder="ค้นหาวันสำคัญหรือประเพณี" aria-label="ค้นหาธีม"><select id="festMonth27" aria-label="กรองธีมตามเดือน"><option value="all">ทั้งหมด</option>'+monthNames.map((name,i)=>'<option value="'+(i+1)+'">'+name+'</option>').join('')+'<option value="local">ประเพณีและธีมเลือกเอง</option></select></div><div id="festList27" class="fest-grid27"></div><p class="muted">วันจันทรคติไทยที่ระบุอัตโนมัติรองรับ พ.ศ. 2569–2570; วันจัดงานท้องถิ่นและวันตามจันทรคติอิสลามต้องอิงประกาศจริง จึงเลือกแสดงเองได้</p>';
+ $('#app').innerHTML='<div class="row"><button class="back" onclick="go(\'home\')">‹ หน้าหลัก</button><button class="back" onclick="go(\'calendar\')">ปฏิทินวันสำคัญ ›</button></div><h1 class="bighead">ธีมเทศกาลตลอดปี</h1><p class="muted">40 ภาพพื้นหลังไม่ซ้ำกัน • เลือกอัตโนมัติหรือเลือกธีมโปรด</p><div class="panel fest-prefs27"><button class="primary wide" onclick="chooseFestival27(\'auto\')">ใช้ธีมอัตโนมัติตามปฏิทิน'+((settings().festival!==false&&(!settings().festivalChoice27||settings().festivalChoice27==='auto'))?' ✓':'')+'</button><button class="secondary wide" onclick="disableFestival27()">ปิดธีมเทศกาล'+(settings().festival===false?' ✓':'')+'</button></div><div class="fest-filter27"><input id="festSearch27" type="search" placeholder="ค้นหาวันสำคัญ" aria-label="ค้นหาธีม"><select id="festMonth27" aria-label="กรองธีมตามเดือน"><option value="all">ทั้งหมด</option>'+monthNames.map((name,i)=>'<option value="'+(i+1)+'">'+name+'</option>').join('')+'<option value="local">ยังไม่ระบุวันที่</option></select></div><div id="festList27" class="fest-grid27"></div><p class="muted">วันจันทรคติไทยอัตโนมัติรองรับ พ.ศ. 2569–2570 และตรุษจีนถึง พ.ศ. 2573 • เลือกภาพของวันสำคัญได้เองทุกปี</p>';
  const input=$('#festSearch27'),select=$('#festMonth27');input.value=gallerySearch27;select.value=galleryMonth27;
  input.addEventListener('input',()=>{gallerySearch27=input.value;showFestList27()});select.addEventListener('change',()=>{galleryMonth27=select.value;showFestList27()});showFestList27();
 }
@@ -185,20 +156,27 @@ render=function(){
  priorRender27();paintFestival27();
  if(view==='festival27')festivalGallery27();
  if(['festival27','calendar','guide','caution','changelog'].includes(view))Array.from($('#nav').querySelectorAll('button')).find(b=>b.textContent.includes('ตั้งค่า'))?.classList.add('active');
- if(view==='home'||view==='settings'){for(const e of $('#app').querySelectorAll('p,span,b,.kicker'))if(!e.childElementCount&&e.textContent.includes('Smart Student V2.6.1'))e.textContent=e.textContent.replace('V2.6.1','V2.7');}
+ if(view==='home'||view==='settings'){for(const e of $('#app').querySelectorAll('p,span,b,.kicker'))if(!e.childElementCount&&e.textContent.includes('Smart Student V2.6.1'))e.textContent=e.textContent.replace('V2.6.1','V2.8');}
  document.body.dataset.view27=view;
 };
 const priorSettings27=settingsPage;
 settingsPage=function(){
  priorSettings27();let p=Array.from($('#app').querySelectorAll('.panel')).find(x=>x.textContent.includes('การแสดงผล'));
  if(p){const labels=p.querySelectorAll('label');for(const label of labels){if(label.textContent.includes('เปลี่ยนธีมเทศกาลอัตโนมัติบนหน้าหลัก'))label.remove()}
- p.insertAdjacentHTML('beforeend','<button class="primary wide fest-settings27" onclick="go(\'festival27\')">เลือกธีมเทศกาลและประเพณี ›</button><p class="muted">ธีมปัจจุบัน: '+esc(selectedTheme27().label)+'</p>')}
+ p.insertAdjacentHTML('beforeend','<button class="primary wide fest-settings27" onclick="go(\'festival27\')">เลือกธีมและวันสำคัญ ›</button><p class="muted">ธีมปัจจุบัน: '+esc(selectedTheme27().label)+'</p>')}
 };
 const priorChange27=changelogPage;
 changelogPage=function(){
  priorChange27();let a=$('#app');for(const el of a.querySelectorAll('.badge-good'))if(el.textContent==='เวอร์ชันนี้')el.textContent='เวอร์ชันก่อน';
- a.querySelector('.changelog-topic')?.insertAdjacentHTML('beforebegin','<details class="panel changelog-topic topic-fold" name="changelog-topic"><summary><b>Smart Student V2.7 — โลกแห่งเทศกาล</b><span class="badge-good">เวอร์ชันนี้</span></summary><div class="topic-content"><ul><li>ธีมภาพประกอบ 3 มิติ แยกแบบฝึกหัดและติวสอบเข้าชัดเจน</li><li>ปฏิทินวันสำคัญไทยและสากล พร้อมตัวเลือกธีมประเพณีท้องถิ่น</li><li>เลือกธีมอัตโนมัติหรือกำหนดเอง รองรับโหมดมืด</li><li>คงคลังข้อสอบ โปรไฟล์ ประวัติและคะแนนเดิม</li></ul></div></details>');
+ a.querySelector('.changelog-topic')?.insertAdjacentHTML('beforebegin','<details class="panel changelog-topic topic-fold" name="changelog-topic"><summary><b>Smart Student V2.8 — พื้นหลังเต็มหน้าจอ</b><span class="badge-good">เวอร์ชันนี้</span></summary><div class="topic-content"><ul><li>40 ฉากภาพประกอบ 3 มิติ ภาพไม่ซ้ำกันสำหรับ 39 วันสำคัญและธีมปกติ</li><li>ปฏิทินเฉพาะรายการที่เลือก พร้อมพื้นหลังเต็มหน้าจอทุกหน้า</li><li>เลือกธีมอัตโนมัติหรือกำหนดเอง รองรับโหมดมืด</li><li>คงคลังข้อสอบ โปรไฟล์ ประวัติและคะแนนเดิม</li></ul></div></details>');
  oneTopicAtATime(a,'.changelog-topic');
+};
+const priorGuide28=guidePage;
+guidePage=function(){
+ priorGuide28();
+ for(const el of $('#app').querySelectorAll('li,p,small,span')){
+  if(!el.childElementCount&&el.textContent.includes('ธีมเปลี่ยนเฉพาะหน้าหลักตามเวลาไทย'))el.textContent=el.textContent.replace('ธีมเปลี่ยนเฉพาะหน้าหลักตามเวลาไทย','เปลี่ยนภาพพื้นหลังเต็มหน้าจอทุกหน้าตามเวลาไทย');
+ }
 };
 const priorCalendar27=calendarPage;
 calendarPage=function(){
