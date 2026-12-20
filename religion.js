@@ -175,7 +175,7 @@ chooseSet=function(g,s,d,cat,mode,count=30){
  if(s!=='social'||cat!==religionTopic22||grades.indexOf(g)<3||mode==='custom')return religionPriorChoose22(g,s,d,cat,mode,count);
  const gi=grades.indexOf(g),stage=gi<6?0:gi<9?1:gi<12?2:3;
  const quota=[[[24,6,0],[15,15,0],[6,24,0]],[[20,10,0],[6,20,4],[0,16,14]],[[0,24,6],[0,18,12],[0,8,22]],[[0,22,8],[0,12,18],[0,5,25]]][stage][d];
- const custom=mode==='original'?[]:db.custom.filter(q=>q.grade===g&&q.subject===s&&q.level===d&&q.topic===cat);
+ const custom=mode==='original'?[]:practiceImports291().filter(q=>q.grade===g&&q.subject===s&&q.level===d&&q.topic===cat);
  const pool=[...new Map([...custom,...religionPool22(g,d)].map(q=>[questionID(q),q])).values()];
  const sk=stableKey(g,s,d,cat,'',mode),seen=new Set(db.seen[sk]||[]),recent=new Set();
  const histories=(db.history||[]).filter(h=>h.profile===profile().id&&h.grade===g&&h.subject===s&&h.level===d&&h.category===cat);

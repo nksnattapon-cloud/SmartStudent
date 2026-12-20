@@ -210,7 +210,7 @@ const v22PriorChoose=chooseSet;
 chooseSet=function(g,s,d,cat,mode,count=30){
  let gi=grades.indexOf(g);
  if(mode==='custom'||(gi<3&&!['read','listen','iq'].includes(s)))return v22PriorChoose(g,s,d,cat,mode,count);
- let custom=mode==='original'?[]:db.custom.filter(q=>q.grade===g&&q.subject===s&&q.level===d&&(cat==='ทั้งหมด'||q.topic===cat));
+ let custom=mode==='original'?[]:practiceImports291().filter(q=>q.grade===g&&q.subject===s&&q.level===d&&(cat==='ทั้งหมด'||q.topic===cat));
  let pool=[...new Map([...custom,...buildPool(g,s,d,cat)].map(q=>[questionID(q),q])).values()];
  let sk=stableKey(g,s,d,cat,s==='read'||s==='listen'?language:'',s==='iq'?iqType:s==='listen'?listenType:mode),seen=new Set(db.seen[sk]||[]),recent=new Set();
  let histories=(db.history||[]).filter(h=>h.profile===profile().id&&h.grade===g&&h.subject===s&&h.level===d&&h.category===cat&&(!['read','listen'].includes(s)||h.lang===language));

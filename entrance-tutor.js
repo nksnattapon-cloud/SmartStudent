@@ -69,7 +69,7 @@ function tutorDraw26(){
  if(entranceState261.pid!==profile().id)entranceReset261();
  document.body.classList.remove('kindergarten23','bookmode');
  const s=entranceState261,app=$('#app'),back='<button class="entrance-back261" onclick="entranceBack261()">‹ '+(s.screen==='landing'?'หน้าหลัก':'ย้อนกลับ')+'</button>';
- const note='<p class="entrance-note261">แนวโจทย์แต่งใหม่สำหรับฝึกซ้อม • ไม่ใช่ข้อสอบจริง • ไม่รวมคะแนนห้องเรียนและผลการเรียนปกติ</p>';
+ const note='<p class="entrance-note261">แนวโจทย์ Smart Student แต่งขึ้นเพื่อฝึกซ้อม • ไม่ใช่ข้อสอบจริงของสนามสอบ • ไม่รวมคะแนนห้องเรียนและผลการเรียนปกติ</p>';
  const folder=entranceFolders261[s.screen],group=entranceGroups261[s.screen];
  let html='';
  if(s.screen==='landing'){

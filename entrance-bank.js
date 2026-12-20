@@ -1,12 +1,13 @@
 "use strict";
 // Original practice questions, independent of the normal curriculum bank.
+// V2.9.1: 60 new contextual items in language, reading and reasoning groups; no actual examination papers used.
 // Each row: prompt | correct answer | three distractors | explanation.
 const entranceBanks261=Object.create(null);
 function entranceAdd261(id,rows){
  entranceBanks261[id]=(entranceBanks261[id]||[]).concat(rows.map(r=>{
   if(typeof r==='string')r=r.split('|');
   const [prompt,right,a,b,c,explain]=r;
-  return {prompt,options:[right,a,b,c].map(String),answer:0,explain};
+  return {prompt,options:[right,a,b,c].map(String),answer:0,explain,source:"แนวโจทย์ฝึกซ้อม Smart Student (ไม่ใช่ข้อสอบจริง)"};
  }));
 }
 function entranceNumber261(prompt,answer,wrong,explain){let opts=[...new Set([answer,...wrong,answer+1,answer-1,answer+2])].slice(1,4);return [prompt,String(answer),...opts.map(String),explain]}
@@ -65,48 +66,48 @@ entranceAdd261('m4_sci',[
 'ถ้าประชากรผู้ล่าลดฮวบโดยปัจจัยอื่นคงเดิม ผลระยะแรกที่คาดได้คืออะไร|เหยื่อมีแนวโน้มเพิ่ม|เหยื่อสูญพันธุ์ทันที|ผู้ผลิตหายไปทันที|ทุกชนิดคงจำนวนเดิม|แรงกดดันจากการถูกล่าลดลง'
 ]);
 entranceAdd261('m1_eng',[
-'Choose the correct sentence.|My sister goes to school by bus.|My sister go to school by bus.|My sister going to school by bus.|My sister gone to school by bus.|ประธานเอกพจน์ใน present simple ใช้ goes',
-'The library is ___ the bank and the post office.|between|under|behind of|through|between ใช้เมื่ออยู่ระหว่างสองสิ่ง',
-'Which question asks about frequency?|How often do you swim?|How tall are you?|How much is it?|What time is it?|How often ถามว่าทำบ่อยเพียงใด',
-'I have two ___ in my bag.|books|book|bookes|booking|จำนวนสองต้องใช้คำนามพหูพจน์ books',
-'It is raining. You should take ___.|an umbrella|a spoon|a pillow|a ruler|umbrella คือร่ม เหมาะกับฝนตก',
-'Yesterday we ___ our grandmother.|visited|visit|visits|visiting|yesterday บอกเหตุการณ์ในอดีต ใช้ visited',
-'Read: Mali bought bread at 7 a.m. Then she went to class. What did Mali do first?|She bought bread.|She went to class.|She went home.|She ate lunch.|ข้อความบอกว่าซื้อขนมปังก่อน',
-'Which word is the opposite of expensive?|cheap|large|heavy|early|cheap แปลว่าราคาถูก',
-'There ___ three apples on the table.|are|is|am|be|ประธานพหูพจน์ใช้ are',
-'Could you help me, please? Which reply is polite?|Of course.|Go away.|Never speak.|No, you must.|Of course เป็นการตอบรับอย่างสุภาพ'
+"Choose the sentence about Niran's morning routine.|Niran feeds his fish before breakfast.|Niran feed his fish before breakfast.|Niran feeding his fish before breakfast.|Niran fed his fish before breakfast every tomorrow.|กิจวัตรของประธานเอกพจน์ใน present simple ใช้ feeds",
+"The blue folder is ___ the two green folders on the shelf.|between|during|inside of both|across from both|between แสดงตำแหน่งที่อยู่ระหว่างสิ่งสองสิ่ง",
+"Which question asks how frequently Dao waters her plant?|How often do you water it?|How heavy is the pot?|Where is the plant?|What color is the leaf?|How often ใช้ถามความถี่",
+"On Monday, our class planted three ___.|trees|tree|treeing|treed|three ต้องตามด้วยคำนามนับได้พหูพจน์ trees",
+"Ploy wants to see the small words on a page more clearly. What should she use?|A magnifying glass.|A lunch box.|A soccer ball.|A paint tray.|แว่นขยายช่วยให้ตัวอักษรเล็กดูใหญ่ขึ้น",
+"Last night, Rin ___ a picture of the moon.|drew|draws|draw|drawing|Last night ระบุอดีต ใช้ drew ซึ่งเป็นอดีตของ draw",
+"Read: On Saturday, Beam filled a bottle with water. After that, he packed his bag for the park. What did he do first?|He filled his bottle.|He packed his bag.|He bought a ticket.|He played in the park.|ข้อความระบุว่าเติมน้ำก่อนจัดกระเป๋า",
+"Which word has the opposite meaning of empty?|full|quiet|round|thin|empty คือว่าง ส่วน full คือเต็ม",
+"There ___ four clean cups next to the sink.|are|is|am|be|four cups เป็นพหูพจน์ จึงใช้ there are",
+"Your friend asks, Can I borrow your ruler for a minute? You agree. What do you say?|Sure, here you are.|I cannot find the classroom.|The ruler is twelve.|Please leave the school.|เป็นการอนุญาตและส่งของให้ด้วยความสุภาพ"
 ]);
 entranceAdd261('m4_eng',[
-'If I ___ enough time, I would join the club.|had|have|will have|having|Second conditional ใช้ if + past simple, would + verb',
-'The report ___ by the students last Friday.|was written|writes|is writing|has write|Passive voice ในอดีตใช้ was/were + past participle',
-'She has studied English ___ 2022.|since|for|during|until to|since ใช้กับจุดเริ่มต้นเวลา',
-'Neither the coach nor the players ___ ready.|are|is|was|be|กริยาสอดคล้องกับประธานที่อยู่ใกล้คือ players',
-'The movie was so ___ that we watched it twice.|interesting|interested|interest|interests|interesting บรรยายสิ่งที่ทำให้สนใจ',
-'Although the bus was late, Tom arrived on time. What can we infer?|Tom still managed to arrive on time.|Tom missed the bus.|The bus arrived early.|Tom did not travel.|although แสดงความขัดแย้ง แต่ผลคือมาทัน',
-'Which sentence uses the relative clause correctly?|The girl who won is my friend.|The girl which won is my friend.|The girl where won is my friend.|The girl when won is my friend.|who ใช้กับคนที่เป็นประธานของอนุประโยค',
-'I look forward to ___ from you.|hearing|hear|heard|hears|look forward to + คำนามหรือ gerund',
-'The teacher asked me ___ I had finished the task.|whether|because|unless|despite|whether ใช้ในคำถาม indirect yes/no',
-'Choose the best synonym for reliable.|dependable|careless|unknown|temporary|reliable หมายถึงพึ่งพาได้'
+"If our school ___ a larger garden, we would grow more vegetables.|had|has|will have|having|เงื่อนไขสมมติในปัจจุบันใช้ if + past simple คู่กับ would",
+"The old noticeboard ___ by volunteers yesterday.|was repaired|repairs|is repairing|has repair|ประธานได้รับการกระทำในอดีต ใช้ was repaired",
+"Suda has kept a birdwatching journal ___ March.|since|for|during|until to|March เป็นจุดเริ่มต้นเวลา จึงใช้ since",
+"Neither the guide nor the visitors ___ carrying umbrellas now.|are|is|am|be|กริยาสอดคล้องกับ visitors ประธานพหูพจน์ที่อยู่ใกล้ที่สุด",
+"The directions were ___, so we asked the librarian to explain the route again.|confusing|confusedly|confuse|confusion|confusing เป็นคุณศัพท์บอกว่าคำแนะนำทำให้สับสน",
+"Read: Ken planned to finish a model boat outdoors, but the wind grew strong. He moved indoors and completed it. What changed?|The place where he worked.|The final model became a kite.|His plan to finish was cancelled.|He stopped working permanently.|เคนย้ายสถานที่จากด้านนอกเข้าไปด้านใน แต่ยังทำเสร็จ",
+"Which sentence correctly uses a relative clause about a person?|The student who found the key returned it.|The student where found the key returned it.|The student which found the key returned it.|The student when found the key returned it.|who เชื่อมอนุประโยคที่ขยายบุคคล",
+"We look forward to ___ the photographs from your trip.|seeing|see|saw|seen|หลัง look forward to ใช้คำนามหรือกริยาเติม ing",
+"Mina asked ___ the gate would be open at six.|whether|although|beside|therefore|whether ใช้เชื่อมคำถามทางอ้อมแบบใช่หรือไม่",
+"Which word is closest in meaning to cautious?|careful|reckless|noisy|narrow|cautious หมายถึงระมัดระวัง"
 ]);
 entranceAdd261('m1_thai',[
-'ข้อใดเป็นประโยคคำถาม|เธอจะไปไหน|วันนี้อากาศดี|ฉันกินข้าวแล้ว|กรุณาปิดประตู|คำว่าไปไหนใช้ถามสถานที่',
-'คำใดสะกดถูกต้อง|อนุญาต|อนุญาติ|อนุยาต|อนุญาด|คำที่ถูกต้องคืออนุญาต ไม่มีสระอิท้าย',
-'คำว่า หยาดเหงื่อ ในประโยคเขาทำงานด้วยหยาดเหงื่อของตน สื่อถึงอะไร|ความพยายาม|ความสะอาด|ความหนาว|ความกลัว|หยาดเหงื่อใช้แทนความเหน็ดเหนื่อยจากการทำงาน',
-'ข้อใดเป็นคำกริยา|เดิน|โต๊ะ|หนังสือ|พ่อ|เดินแสดงการกระทำ',
-'ข้อใดใช้คำเชื่อมแสดงเหตุและผล|เพราะฝนตกจึงไปช้า|ฉันกินและดื่ม|หรือเธอจะพัก|แต่เขามาแล้ว|เพราะ...จึง... เชื่อมเหตุและผล',
-'สำนวน น้ำขึ้นให้รีบตัก หมายถึงอะไร|มีโอกาสดีควรรีบใช้|ต้องตักน้ำทุกวัน|อย่าออกไปนอกบ้าน|อย่าใช้จ่ายเลย|สอนให้ฉวยโอกาสที่เหมาะสม',
-'ประโยค ใบไม้ปลิวตามลม คำใดเป็นประธาน|ใบไม้|ปลิว|ตาม|ลม|ใบไม้เป็นสิ่งที่ทำกริยาปลิว',
-'ข้อใดเป็นข้อคิดเห็น|สวนนี้สวยที่สุด|โลกหมุนรอบตัวเอง|วันนี้มี 24 ชั่วโมง|สัปดาห์มี 7 วัน|ความสวยที่สุดเป็นความเห็นส่วนบุคคล'
+"ประโยคใดเป็นคำถามที่ต้องการทราบเวลา|รถรับส่งจะมาถึงกี่โมง|ฉันเตรียมกระเป๋าแล้ว|โปรดวางกระเป๋าบนชั้น|รถสีเหลืองจอดอยู่ข้างรั้ว|คำว่า กี่โมง ใช้ถามเวลา",
+"คำใดเขียนได้ถูกต้องเมื่อหมายถึงสิ่งที่เป็นประโยชน์|ประโยชน์|ประโยช|ประโยชณ|ประโยดน์|คำว่า ประโยชน์ มี น์ เป็นตัวท้าย",
+"ฟ้าพูดว่า วันนี้ฉันเบาใจแล้ว หลังรู้ว่าน้องกลับบ้านปลอดภัย คำว่า เบาใจ สื่อถึงอะไร|คลายความกังวล|น้ำหนักลดลง|ไม่มีความสนใจ|รู้สึกหิว|คำว่า เบาใจ สื่อถึงความสบายใจขึ้น",
+"ในประโยค ป้าจัดผลไม้ลงตะกร้า คำใดบอกการกระทำ|จัด|ป้า|ผลไม้|ตะกร้า|จัด เป็นคำกริยาที่แสดงสิ่งที่ป้าทำ",
+"ประโยคใดเชื่อมเหตุและผลได้ชัดเจน|เพราะกระดาษเปียก เอกจึงนำไปผึ่ง|เอกมีทั้งดินสอและไม้บรรทัด|เอกอยากอ่านหรือวาดรูป|เอกจะกลับแต่เมย์ยังอยู่|เพราะ ระบุสาเหตุ และ จึง นำผลที่เกิดขึ้น",
+"ครูบอกว่า อย่าผัดวันประกันพรุ่ง ก่อนถึงกำหนดส่งงาน ครูต้องการให้นักเรียนทำอย่างไร|ลงมือทำงานตามเวลาที่วางไว้|เลื่อนงานออกไปเรื่อย ๆ|เปลี่ยนวิชาเรียน|ขอให้เพื่อนทำแทน|สำนวนนี้เตือนว่าไม่ควรเลื่อนสิ่งที่ควรทำ",
+"ในประโยค ผีเสื้อเกาะดอกเข็ม สิ่งใดเป็นประธาน|ผีเสื้อ|เกาะ|ดอก|ดอกเข็ม|ผีเสื้อเป็นผู้ทำกริยาเกาะ",
+"ข้อใดเป็นความเห็นส่วนตัว|ภาพวาดใบนี้น่ารักที่สุดในห้อง|หนึ่งชั่วโมงมี 60 นาที|หนึ่งเมตรมี 100 เซนติเมตร|รูปสามเหลี่ยมมีสามด้าน|ความน่ารักเป็นการประเมินของผู้พูด"
 ]);
 entranceAdd261('m4_thai',[
-'ข้อความ นักเรียนดุจต้นกล้าที่ต้องได้รับการดูแล ใช้ภาพพจน์ใด|อุปมา|อติพจน์|บุคคลวัต|นามนัย|ดุจเป็นคำแสดงการเปรียบเทียบอุปมา',
-'ประโยคใดใช้ภาษาเหมาะกับรายงานวิชาการ|ผลการทดลองแสดงว่าอุณหภูมิสูงขึ้น|ผลมันเจ๋งมาก|คือแบบว่าร้อนสุด ๆ|งานนี้ปังแน่|รายงานต้องใช้ภาษาชัดเจนและเป็นทางการ',
-'ข้อใดเป็นการอนุมานจากข้อความว่า ถนนเปียกและทุกคนถือร่ม|อาจมีฝนตก|ฝนตกแน่นอนตลอดวัน|ทุกคนขับรถ|ถนนถูกปิด|อนุมานจากหลักฐานได้ แต่ไม่ยืนยันเกินข้อมูล',
-'คำประพันธ์ที่เปรียบเวลาเป็นธารน้ำ สื่อสารแนวคิดใดเด่นที่สุด|เวลาไหลผ่านไม่หยุด|น้ำมีอุณหภูมิต่ำ|เราควรดื่มน้ำ|ควรสร้างเขื่อน|การเปรียบเทียบเน้นการผ่านไปของเวลา',
-'ข้อใดเป็นอวัจนภาษา|พยักหน้า|อ่านข้อความ|เขียนจดหมาย|พูดโทรศัพท์|อวัจนภาษาสื่อโดยไม่ใช้ถ้อยคำ',
-'ข้อใดเป็นการเขียนสรุปใจความที่เหมาะสม|ย่อสาระหลักโดยไม่บิดความหมาย|คัดทุกคำ|เพิ่มความเห็นส่วนตัวมาก ๆ|เปลี่ยนข้อเท็จจริง|การสรุปต้องรักษาสาระสำคัญ',
-'ข้อใดเป็นเหตุผลสนับสนุนข้อเสนอให้เพิ่มพื้นที่สีเขียวที่ตรวจสอบได้|พื้นที่ร่มช่วยลดอุณหภูมิพื้นผิวได้|ต้นไม้ทุกต้นงดงามที่สุด|ใครไม่เห็นด้วยผิดเสมอ|สีเขียวโชคดีที่สุด|เหตุผลที่ดีตรวจสอบด้วยข้อมูลได้',
-'ข้อใดใช้ระดับภาษาสุภาพเหมาะแก่จดหมายถึงครู|ขออนุญาตส่งงานล่าช้าค่ะ|ส่งงานช้าหน่อยนะ|เอางานไปแล้วกัน|ครูรอก่อนดิ|ควรแจ้งอย่างสุภาพและชัดเจน'
+"ข้อความ กระดาษเปล่าสีขาวราวกับลานหิมะ ใช้ภาพพจน์ใด|อุปมา|อุปลักษณ์|อติพจน์|สัทพจน์|คำว่า ราวกับ เชื่อมสิ่งที่เปรียบเทียบอย่างชัดเจน",
+"ข้อใดเหมาะเป็นข้อความในรายงานสำรวจแปลงผักของโรงเรียน|แปลงที่ได้รับแสงมากมีจำนวนใบเฉลี่ยสูงกว่า|ผักแปลงนั้นโคตรดีเลย|ก็แบบว่ามันโตอะนะ|เจ๋งสุด ๆ ไม่มีใครเทียบ|ข้อความรายงานควรกระชับ ชัด และไม่ใช้คำสแลง",
+"ที่ประตูห้องดนตรีมีป้ายให้ปิดเสียงโทรศัพท์และมีคนถือเครื่องดนตรีรออยู่ ข้อใดเป็นการอนุมานที่สมเหตุผล|อาจกำลังเตรียมซ้อมหรือแสดงดนตรี|ทุกคนเล่นไวโอลินแน่นอน|ห้องนี้ปิดตลอดเดือน|ผู้ถือเครื่องดนตรีทุกคนเป็นครู|สัญญาณทั้งสองสนับสนุนข้อสันนิษฐาน แต่ไม่ได้ยืนยันรายละเอียดทั้งหมด",
+"อ่านประโยคใหม่: ความหวังเป็นตะเกียงดวงเล็กบนทางที่มืด ผู้เขียนต้องการสื่ออะไร|ความหวังช่วยให้ก้าวต่อไปเมื่อพบความยากลำบาก|ตะเกียงมีราคาแพง|คนเดินทางต้องมีไฟฟ้าตลอดเวลา|ทางมืดไม่มีทางออกเสมอ|ตะเกียงทำหน้าที่แทนความหวังที่ช่วยชี้ทาง",
+"ขณะเพื่อนกำลังพูด พิมยกนิ้วโป้งขึ้นเพื่อแสดงความเห็นด้วย สิ่งนี้เป็นการสื่อสารแบบใด|อวัจนภาษา|การเขียนเชิงอธิบาย|การอ่านจับใจความ|การอภิปรายด้วยถ้อยคำ|ใช้ท่าทางแทนข้อความ",
+"อ่านข้อความ: ห้องสมุดเพิ่มมุมอ่านหนังสือเงียบและจัดเก้าอี้ให้ห่างกันเพื่อให้นักเรียนมีสมาธิ สรุปข้อใดตรงประเด็น|ห้องสมุดปรับพื้นที่เพื่อเอื้อต่อการอ่านอย่างมีสมาธิ|ห้องสมุดห้ามนักเรียนทุกคนคุย|เก้าอี้ทุกตัวต้องเป็นสีเดียวกัน|นักเรียนหยุดยืมหนังสือตลอดเทอม|สรุปครอบคลุมการปรับพื้นที่และวัตถุประสงค์โดยไม่เพิ่มข้อมูล",
+"ข้อใดเป็นหลักฐานที่ตรวจสอบได้ว่าการแยกขยะในโรงเรียนได้ผล|น้ำหนักขยะปนกันลดลงจาก 24 เหลือ 15 กก. ในสัปดาห์ที่เก็บข้อมูล|ถังขยะใหม่สวยที่สุด|นักเรียนทุกคนต้องชอบนโยบายแน่นอน|คนคัดค้านคงไม่รักโรงเรียน|น้ำหนักก่อนและหลังเป็นข้อมูลวัดได้ แม้ควรดูเงื่อนไขการเก็บข้อมูลประกอบ",
+"หากต้องขอใช้ห้องประชุมกับฝ่ายอาคาร ควรเลือกข้อความใด|ขออนุญาตใช้ห้องประชุมในวันพุธ เวลา 13.00 น. ครับ|เอาห้องมาให้หน่อยดิ|อย่าจองซ้ำของฉันนะ|ฉันจะเข้าแล้วไม่ต้องถาม|คำขอสุภาพและมีรายละเอียด วัน เวลา ชัดเจน"
 ]);
 entranceAdd261('m1_social',[
 'เมื่อพบขยะบนทางเดินโรงเรียน ควรทำอย่างไร|ทิ้งลงถังที่เหมาะสม|เตะออกไป|ปล่อยไว้|โยนลงแม่น้ำ|ดูแลพื้นที่ส่วนรวมและคัดแยกให้เหมาะสม',
@@ -125,16 +126,16 @@ entranceAdd261('m4_social',[
 'เมื่อพบข่าวที่ยังไม่ยืนยัน ควรทำอะไร|ตรวจจากหลายแหล่งน่าเชื่อถือก่อนแชร์|แชร์ทันที|เติมรายละเอียดเอง|เชื่อตามยอดไลก์|ตรวจสอบแหล่งที่มาและหลักฐาน'
 ]);
 entranceAdd261('tgat_eng',[
-'At a ticket counter: “Is there a student discount?” Which response answers the question?|Yes, show your student ID.|The train is blue.|I live far away.|It was raining.|ตอบตรงคำถามเรื่องส่วนลดและเงื่อนไข',
-'Your colleague says, “I appreciate your help.” What is the most natural reply?|You are welcome.|I am expensive.|How old are you?|Not at all yesterday.|You are welcome ตอบรับคำขอบคุณ',
-'Notice: “Applications received after Friday will not be considered.” What does this mean?|Friday is the deadline.|Only Saturday applications are accepted.|All applications are accepted.|Friday is a holiday.|หลังวันศุกร์จะไม่ได้รับการพิจารณา',
-'“Would you mind turning down the music?” What is the speaker requesting?|Lower the volume.|Turn on brighter lights.|Choose another song.|Buy new headphones.|turn down the music คือเบาเสียงลง',
-'Email: “Could we reschedule our meeting to Monday?” What is the sender asking?|To change the meeting time.|To cancel all meetings forever.|To send money.|To change the office location.|reschedule หมายถึงเปลี่ยนกำหนดการ',
-'Which sentence is suitable for a formal email?|I am writing to request further information.|Hey, tell me stuff now.|Give me it ASAP!!!|Info pls.|การร้องขอข้อมูลอย่างเป็นทางการควรสุภาพชัดเจน',
-'“The deadline has been extended.” What does this imply?|There is more time to submit.|The deadline was removed forever.|The task is finished.|Submission is prohibited.|extended หมายถึงขยายเวลา',
-'Which connector fits? The project was difficult; ___, we completed it on time.|nevertheless|because|such as|unless|nevertheless แสดงความขัดแย้ง',
-'“The plan is feasible.” What does feasible mean?|Possible to carry out.|Impossible to explain.|Very costly by definition.|Already completed.|feasible หมายถึงเป็นไปได้ในทางปฏิบัติ',
-'Which reply politely declines an invitation?|Thank you, but I have another commitment.|No, your event is terrible.|I refuse to answer.|You must change it.|ขอบคุณและบอกเหตุผลอย่างสุภาพ'
+"At a museum desk, a visitor asks, Is the photography room included in this ticket? Which reply answers the question?|Yes, you can enter that room with this ticket.|The entrance is painted white.|I usually visit on Sundays.|The camera is on the shelf.|คำตอบยืนยันสิทธิ์เข้าห้องตามที่ถาม",
+"A teammate says, Thanks for checking the figures before our presentation. What is a natural response?|Happy to help.|The figures are on Tuesday.|I forgot your age.|Please become a number.|Happy to help ตอบรับคำขอบคุณได้เป็นธรรมชาติ",
+"Notice written for a practice scenario: The craft studio accepts registrations until noon on Wednesday. What does this tell visitors?|They should register by noon on Wednesday.|They may register only on Thursday.|The studio opens at midnight.|Nobody needs to register.|until noon กำหนดเส้นตายเที่ยงวันพุธ",
+"During a meeting someone says, Could you speak a little more slowly? What are they requesting?|A slower speaking pace.|A larger room.|A shorter lunch break.|A different language teacher.|slowly กล่าวถึงความเร็วในการพูด",
+"Message: The delivery is delayed, so can we move the workshop to Thursday afternoon? What does the sender want?|To change the workshop schedule.|To cancel every future workshop.|To buy new equipment.|To increase the delivery price.|move the workshop ระบุการเปลี่ยนเวลา",
+"Which email opening politely asks for the application instructions?|Could you please send me the application instructions?|Tell me what to do now!|Instructions. Send. Fast.|I do not want any information.|ใช้คำขอพร้อมระบุข้อมูลที่ต้องการอย่างสุภาพ",
+"A club announces that its entry fee has been waived for students this week. What does waived mean here?|Students do not have to pay that fee.|Students must pay twice.|Students can never join.|The fee is due two weeks earlier.|waive a fee หมายถึงยกเว้นค่าธรรมเนียม",
+"The path was longer than expected; ___, the hikers reached the shelter before sunset.|nevertheless|unless|for instance|because of|nevertheless เชื่อมผลที่ต่างจากความคาดหมาย",
+"A coordinator calls a hall accessible to wheelchair users. Which feature supports that claim?|A step-free entrance and a suitable route inside.|A locked staircase.|A very narrow turnstile.|A sign with no entrance.|เส้นทางไม่มีขั้นและกว้างเหมาะสมสนับสนุนการเข้าถึง",
+"You cannot attend a book swap because you have an appointment. Which reply is polite?|Thank you for inviting me. I have an appointment that day.|Your event is pointless.|Cancel it for everyone.|I will take all the books now.|ตอบขอบคุณและแจ้งเหตุผลที่ไม่สะดวกอย่างสุภาพ"
 ]);
 entranceAdd261('tgat_work',[
 'สมาชิกสองคนมีความเห็นต่างกัน ควรเริ่มต้นอย่างไร|ฟังเหตุผลทั้งสองฝ่ายและหาข้อตกลงร่วม|เลือกฝ่ายที่สนิททันที|หยุดทำงานทั้งหมด|ให้คนหนึ่งลาออก|การรับฟังช่วยแก้ปัญหาโดยไม่ทำลายทีม',
@@ -205,14 +206,14 @@ entranceAdd261('alevel_bio',[
 'เอนไซม์ส่วนใหญ่เสียสภาพเมื่อร้อนเกินไปเพราะอะไร|โครงสร้างสามมิติเปลี่ยน|กลายเป็น DNA|มีมวลเพิ่มเป็นสิบเท่า|หยุดตามกฎโน้มถ่วง|การเสียรูปของโปรตีนกระทบบริเวณเร่งปฏิกิริยา'
 ]);
 entranceAdd261('alevel_eng',[
-'If the researchers had collected more data, they ___ a stronger conclusion.|could have drawn|will draw|can draws|are drawing|Third conditional ใช้ had + past participle และ could have + past participle',
-'The findings, ___ consistent with previous studies, require further verification.|although|because of|in order to|despite of|although ใช้แสดงความขัดแย้งใน reduced clause',
-'“The intervention yielded modest improvements.” Which paraphrase is closest?|The intervention produced small improvements.|The intervention failed completely.|The intervention guaranteed success.|There was no intervention.|modest หมายถึงในระดับไม่มาก',
-'Which text is a claim rather than evidence?|The policy is the best solution.|The survey included 500 participants.|The test lasted 20 minutes.|The temperature measured 25°C.|claim เป็นข้อความเสนอข้อสรุปที่ต้องมีหลักฐานสนับสนุน',
-'Choose the clearest transition: The sample was small; ___, the results should be interpreted cautiously.|therefore|similarly|meanwhile|for example|therefore แสดงผลที่ตามมา',
-'Which sentence maintains parallel structure?|She enjoys reading, writing, and drawing.|She enjoys reading, to write, and drawing.|She enjoys to read, writing, and drew.|She enjoys reads, writing, and to draw.|ใช้ gerund สามคำในโครงสร้างเดียวกัน',
-'The new regulation is intended to curb waste. What does curb mean?|Reduce or control.|Increase rapidly.|Describe in detail.|Ignore completely.|curb หมายถึงควบคุมหรือลด',
-'Passage: Some students improved after tutoring, but there was no comparison group. Which conclusion is warranted?|Improvement was observed, but causation is uncertain.|Tutoring necessarily caused all improvement.|No student improved.|The study proves tutoring cannot work.|ไม่มีกลุ่มเปรียบเทียบจึงสรุปเหตุและผลไม่ได้แน่ชัด'
+"If the team had stored a backup before the power cut, it ___ the missing records.|could have recovered|will recover|recovers|is recovering|third conditional ใช้ had + past participle และ could have + past participle",
+"The design, ___ inexpensive to produce, still needs safety testing.|although|because of|in order to|despite of|although เชื่อมคุณสมบัติที่ขัดกับข้อจำกัด",
+"The new timetable reduced waiting times only marginally. Which meaning is closest?|Waiting times became slightly shorter.|Waiting times disappeared entirely.|Waiting times doubled.|The timetable had no scheduled times.|marginally หมายถึงเพียงเล็กน้อย",
+"Which statement is an opinion rather than a recorded measurement?|This layout is the most attractive of all.|The bench is 120 cm long.|The class counted 18 chairs.|The lamp remained on for 30 minutes.|ความสวยเป็นการประเมิน ส่วนตัวเลือกอื่นวัดหรือนับได้",
+"The survey covered only one classroom; ___, the findings should not be generalized to every school.|therefore|likewise|meanwhile|for example|therefore แสดงข้อสรุปที่สืบเนื่องจากขอบเขตจำกัด",
+"Which sentence uses parallel grammatical forms?|The team plans to measure, record, and compare the results.|The team plans to measure, recording, and compared the results.|The team plans measuring, record, and to compared the results.|The team plans measure, recorded, and compares the results.|measure record compare ใช้รูปกริยาสอดคล้องหลัง to",
+"The school introduced a trial program to alleviate crowding at the gate. What does alleviate mean?|Make the problem less severe.|Prevent all students from entering.|Describe its history.|Increase the crowd deliberately.|alleviate หมายถึงบรรเทา",
+"Passage: A shop moved its display and lowered prices during the same week. Sales rose by twelve percent. No separate tests were carried out. Which conclusion follows?|Sales rose, but the effect of each change is uncertain.|The display alone caused the entire increase.|The price change could not affect sales.|Sales actually fell by twelve percent.|สองปัจจัยเปลี่ยนพร้อมกัน จึงยังแยกผลของแต่ละปัจจัยไม่ได้"
 ]);
 entranceAdd261('career_police',[
 'พบประชาชนสองฝ่ายมีข้อขัดแย้ง ควรทำอย่างไร|รับฟังอย่างเป็นกลางและดำเนินตามกฎหมาย|เข้าข้างผู้ที่รู้จัก|เผยแพร่ข้อมูลส่วนบุคคล|ตัดสินโดยข่าวลือ|หลักความเป็นกลางและกระบวนการที่เป็นธรรมสำคัญ',
@@ -247,12 +248,12 @@ entranceAdd261('career_vocation',[
 'มีงบ 600 บาท ซื้อวัสดุสามรายการ 125, 240, 180 บาท เหลือเท่าไร|55 บาท|65 บาท|45 บาท|75 บาท|600−125−240−180 = 55'
 ]);
 entranceAdd261('skill_read',[
-'ประกาศ: ห้องสมุดปิดปรับปรุงวันจันทร์ถึงพุธ และเปิดอีกครั้งวันพฤหัสบดี นักเรียนยืมหนังสือได้วันใด|วันพฤหัสบดี|วันจันทร์|วันอังคาร|วันพุธ|ประกาศระบุเปิดอีกครั้งวันพฤหัสบดี',
-'ข้อความ: ยอดขายเพิ่มขึ้นหลังปรับเวลาเปิดร้าน แต่ช่วงเดียวกันเป็นเทศกาล ข้อสรุปที่เหมาะสมคืออะไร|ยังแยกผลของสองปัจจัยไม่ได้|เวลาเปิดเป็นเหตุเดียวแน่นอน|เทศกาลไม่มีผล|ยอดขายลดลง|ปัจจัยเกิดในช่วงเดียวกันจึงยังสรุปเหตุไม่ได้',
-'บทความเสนอว่าควรปลูกต้นไม้เพราะให้ร่มเงา ใจความหลักคืออะไร|สนับสนุนการปลูกต้นไม้|ชวนตัดต้นไม้|อธิบายวิธีทำอาหาร|ชวนสร้างถนน|ใจความคือข้อเสนอให้ปลูกต้นไม้',
-'ข้อมูลจากคน 10 คนใช้แทนประชากรทั้งหมดได้แน่ชัดหรือไม่|ไม่ได้ ต้องดูความเป็นตัวแทน|ได้เสมอ|ได้ถ้าทุกคนเห็นเหมือนกัน|ไม่ต้องตรวจข้อมูล|ขนาดกลุ่มและการสุ่มมีผลต่อความน่าเชื่อถือ',
-'โฆษณาอ้างว่าสินค้าดีที่สุด แต่ไม่แสดงผลทดสอบ ควรทำอย่างไร|ค้นหลักฐานเพิ่มเติม|เชื่อทันที|แชร์โดยไม่ตรวจ|ซื้อเพราะตัวอักษรใหญ่|ข้ออ้างต้องมีหลักฐานตรวจสอบได้',
-'ข่าวสองฉบับให้ข้อมูลต่างกัน ควรดูอะไร|แหล่งข้อมูลและหลักฐานต้นทาง|ภาพประกอบเท่านั้น|ความยาวพาดหัว|สีตัวอักษร|ตรวจแหล่งที่มาช่วยประเมินความน่าเชื่อถือ'
+"อ่านข้อความสมมติ: ชมรมหุ่นยนต์ย้ายการประชุมวันอังคารไปเป็นวันพฤหัสบดี เวลา 15.30 น. หากจะเข้าประชุมต้องมาเมื่อใด|พฤหัสบดี เวลา 15.30 น.|อังคาร เวลา 15.30 น.|พฤหัสบดี เวลา 08.00 น.|ศุกร์ เวลา 15.30 น.|ข้อความให้วันและเวลาใหม่ไว้โดยตรง",
+"ตลาดนัดเริ่มใช้ป้ายบอกราคาและเพิ่มที่จอดรถในเดือนเดียวกัน ยอดผู้มาใช้บริการสูงขึ้น สรุปได้เพียงใด|จำนวนผู้มาใช้เพิ่มขึ้นแต่ยังแยกผลของสองการเปลี่ยนแปลงไม่ได้|ป้ายราคาเป็นสาเหตุเดียวแน่นอน|ลานจอดรถไม่มีประโยชน์แน่นอน|ผู้มาใช้บริการลดลง|ทั้งสองมาตรการเกิดพร้อมกัน จึงยังแยกผลไม่ได้",
+"ข้อความ: ชมรมเสนอให้ตั้งจุดเติมน้ำดื่มเพื่อให้นักเรียนนำขวดกลับมาใช้และลดขยะพลาสติก ใจความสำคัญคืออะไร|เสนอจุดเติมน้ำเพื่อลดขยะจากขวดใช้ครั้งเดียว|แนะนำให้ซื้อขวดใหม่ทุกวัน|ขอปิดจุดดื่มน้ำ|ขอให้หยุดกิจกรรมชมรม|ใจความรวมข้อเสนอและเหตุผลไว้ครบ",
+"ผลสำรวจความชอบกีฬาเก็บข้อมูลจากนักเรียนชมรมฟุตบอล 12 คน จะใช้เป็นตัวแทนของนักเรียนทั้งโรงเรียนทันทีได้หรือไม่|ไม่ได้ เพราะกลุ่มที่เลือกอาจไม่เป็นตัวแทน|ได้ เพราะทั้ง 12 คนอยู่โรงเรียนเดียวกัน|ได้ ถ้าทุกคนตอบเหมือนกัน|ได้ ถ้าถามเพียงหนึ่งคำถาม|การเลือกเฉพาะชมรมหนึ่งอาจเอนเอียงไปตามความสนใจของสมาชิก",
+"ป้ายร้านเขียนว่ากระบอกน้ำเก็บความเย็นได้นานที่สุด แต่ไม่ได้บอกเงื่อนไขการทดสอบ ควรตรวจอะไรเพิ่ม|ผลทดสอบที่ระบุเวลาและเงื่อนไขเปรียบเทียบ|ความใหญ่ของข้อความบนป้าย|สีที่เจ้าของร้านชอบ|จำนวนตัวอักษรของชื่อร้าน|ผลทดลองที่เปรียบเทียบได้ช่วยประเมินคำกล่าวอ้าง",
+"รายงานสองฉบับระบุจำนวนต้นไม้ในสวนต่างกัน ควรตรวจอะไรเป็นอันดับแรก|วันที่สำรวจ ขอบเขตพื้นที่ และวิธีนับของทั้งสองฉบับ|สีหน้าปกรายงาน|ความยาวชื่อผู้พิมพ์|ขนาดกระดาษ|ข้อมูลต่างกันอาจเกิดจากเวลา ขอบเขต หรือวิธีเก็บข้อมูล"
 ]);
 entranceAdd261('skill_plan',[
 'ต้องส่งงานพรุ่งนี้และมีงานยาวอีกสองงานครบกำหนดเดือนหน้า ควรเริ่มที่ใด|งานพรุ่งนี้และวางแผนงานที่เหลือ|งานเดือนหน้าทั้งหมดก่อน|ไม่ทำอะไร|เลือกตามอารมณ์อย่างเดียว|จัดลำดับจากกำหนดและความสำคัญ',

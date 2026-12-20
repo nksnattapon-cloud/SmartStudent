@@ -191,7 +191,7 @@ function diversityPick(pool,count,seen,isVehicle=false,cat='ทั้งหม�
 const v21OldChoose=chooseSet;
 chooseSet=function(g,s,d,cat,mode,count=30){
  if(grades.indexOf(g)>=3||['read','listen','iq'].includes(s)||mode==='custom')return v21OldChoose(g,s,d,cat,mode,count);
- let custom=mode==='original'?[]:db.custom.filter(q=>q.grade===g&&q.subject===s&&q.level===d&&(cat==='ทั้งหมด'||q.topic===cat));
+ let custom=mode==='original'?[]:practiceImports291().filter(q=>q.grade===g&&q.subject===s&&q.level===d&&(cat==='ทั้งหมด'||q.topic===cat));
  const pool=[...new Map([...custom,...buildPool(g,s,d,cat)].map(q=>[questionID(q),q])).values()];
  const sk=stableKey(g,s,d,cat,'',mode),seen=new Set(db.seen[sk]||[]);
  // Reuse historical question IDs too so an immediate repeat after an update is less likely.
