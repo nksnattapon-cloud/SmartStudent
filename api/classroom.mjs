@@ -38,7 +38,7 @@ async function rpc(name,args){
  const v=await r.json();
  if(!r.ok){
   const m=String(v.message||'');
-  if(['PGRST202','42883','42703','42P01'].includes(v.code))throw fail('ฐานข้อมูลห้องเรียนยังไม่ได้อัปเดต กรุณาให้ผู้ดูแลรัน SQL V2.8.3',503);
+  if(['PGRST202','42883','42703','42P01'].includes(v.code))throw fail(name==='ss_rank_board286'?'Ranking ยังไม่ได้เปิดใช้ กรุณาให้ผู้ดูแลรัน SQL V2.8.6':'ฐานข้อมูลห้องเรียนยังไม่ได้อัปเดต กรุณาให้ผู้ดูแลรัน SQL V2.8.3',503);
   if(m.includes('not_joined')||m.includes('account_hidden'))throw fail('บัญชีนี้ยังไม่ได้เข้าร่วมห้องเรียน หรือถูกซ่อนโดยผู้ดูแล',403);
   if(m.includes('rate_limit'))throw fail('เริ่มข้อสอบเร็วเกินไป หรือครบ 50 ชุดในวันนี้แล้ว กรุณาลองใหม่ภายหลัง',429);
   if(m.includes('attempt_expired')||m.includes('attempt_missing'))throw fail('ชุดข้อสอบออนไลน์หมดอายุหรือไม่พบชุดนี้',410);
@@ -54,6 +54,13 @@ export default async function handler(req,res){
   const b=typeof req.body==='string'?JSON.parse(req.body):req.body;
   if(!b||JSON.stringify(b).length>32000)throw fail('ข้อมูลไม่ถูกต้อง');
   const h=tokenOK(b.token)?hash(b.token):null,a=b.action,v26=Number(b.version)>=26;
+  if(a==='rank'){
+   const period=['all','week','month'].includes(b.period)?b.period:'all';
+   const grade=['อ.1','อ.2','อ.3','ป.1','ป.2','ป.3','ป.4','ป.5','ป.6','ม.1','ม.2','ม.3','ม.4','ม.5','ม.6'].includes(b.grade)?b.grade:null;
+   const subject=['math','thai','eng','sci','social','hist','chinese','tech','health','art','work','general','listen','iq'].includes(b.subject)?b.subject:null;
+   const offset=Math.min(2147483600,Math.max(0,Number.isInteger(b.offset)?b.offset:0));
+   return res.status(200).json(await rpc('ss_rank_board286',{p_hash:h,p_period:period,p_grade:grade,p_subject:subject,p_offset:offset}));
+  }
   if(a==='board'){
    const tier=Number.isInteger(b.tier)&&b.tier>=0&&b.tier<=5?b.tier:null;
    return res.status(200).json(await rpc('ss_board26',{p_hash:h,p_tier:tier,p_offset:Math.min(100000,Math.max(0,Number.isInteger(b.offset)?b.offset:0))}));
