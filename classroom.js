@@ -79,7 +79,7 @@ startExam=async function(){
  const pid=profile().id,token=roomToken25(pid);
  if(!token||subject==='read'||sourceMode==='custom')return roomPriorStart25();
  if(roomStarting25)return;roomStarting25=true;
- const snapshot={g:grade,s:subject,d:level,cat:category,lang:language,iq:iqType,listen:listenType,pictureVersion:285,pictureAvoid:grades.indexOf(grade)<3?kgRecentPictures285(grade,subject,level,category):[]},title=titleFor(),nickname=profile().name,limit=settings().limit||0,prev=view;
+ const snapshot={g:grade,s:subject,d:level,cat:category,lang:language,iq:iqType,listen:listenType,pictureVersion:288,pictureAvoid:grades.indexOf(grade)<3?kgRecentPictures285(grade,subject,level,category):[]},title=titleFor(),nickname=profile().name,limit=settings().limit||0,prev=view;
  const button=[...$('#app').querySelectorAll('button')].find(x=>x.getAttribute('onclick')==='startExam()');if(button){button.disabled=true;button.textContent='กำลังโหลดข้อสอบออนไลน์…'}
  try{
   const v=await roomCall25('begin',{params:snapshot},token);

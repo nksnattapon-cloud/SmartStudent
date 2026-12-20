@@ -1,0 +1,60 @@
+.kg-art.kids-sprite288{aspect-ratio:var(--kidratio,1);background-color:#fff9ee}
+.kids-entry288{display:flex;align-items:center;gap:12px;width:100%;text-align:left!important;border:2px solid #d2ebd8;background:linear-gradient(115deg,#fffef1,#e9fbef);color:#174838;border-radius:22px;margin:14px 0;padding:14px;box-shadow:0 5px 0 #b6dbc4;min-height:118px}
+.kids-entry288>.kg-art{max-width:94px;width:26%;border-radius:18px}
+.kids-entry288 strong{display:block;font-size:clamp(19px,5vw,25px);color:#174838;line-height:1.35}
+.kids-entry288 small{display:block;color:#3e6959;font-size:14px;margin-top:5px}
+.kids-entry288 .kids-arrow288{margin-left:auto;font-weight:900;font-size:27px}
+body.smartkids-mode288{background:#e4f7ef!important}
+body.smartkids-mode288 .festival-backdrop28{display:none}
+body.smartkids-mode288 #app{max-width:780px;color:#254a3e;padding-bottom:98px}
+body.smartkids-mode288 .nav{display:none}
+.kids-room288{--green:#26765b;--deep:#184b3a;--gold:#f0ad26;--paper:#fffdf3;color:var(--deep);font-family:inherit}
+.kids-top288{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 15px}
+.kids-back288,.kids-audio288,.kids-secondary288{border:2px solid #bdded0;background:white;color:#225f49;border-radius:16px;padding:12px 15px;min-height:48px;font-weight:800;font-size:16px;box-shadow:0 3px 0 #b9d9cc}
+.kids-primary288{display:block;width:100%;border:0;color:#fff;background:linear-gradient(#3f9b71,#236951);padding:16px 14px;border-radius:18px;box-shadow:0 5px 0 #164834;min-height:55px;font-weight:850;font-size:20px}
+.kids-hero288{text-align:center;background:linear-gradient(155deg,#fffde8,#e6f5fd 60%,#f4e6ff);border:3px solid #fff;border-radius:29px;padding:19px 13px 23px;box-shadow:0 9px 21px #30594125;overflow:hidden}
+.kids-hero288 h1{font-size:clamp(27px,7vw,36px);margin:0;color:#245b46;line-height:1.25;font-weight:900}
+.kids-hero288 p{font-size:16px;color:#516854;margin:9px 0 13px;font-weight:600}
+.kids-hero-art288{display:flex;align-items:end;justify-content:center;gap:7px}
+.kids-hero-art288 .kg-art{width:30%;max-width:145px;border:3px solid #fff5;border-radius:26px;box-shadow:0 6px 0 #70978b16}
+.kids-hero-art288 .kg-art:nth-child(2){transform:translateY(-6px)}
+.kids-lang288,.kids-tabs288{display:flex;gap:8px;margin:16px 0}
+.kids-lang288 button,.kids-tabs288 button{flex:1;min-height:48px;border:2px solid #b5d7c5;background:#fff;color:#3b6c57;border-radius:14px;font-size:17px;font-weight:800}
+.kids-lang288 button[aria-pressed=true],.kids-tabs288 button[aria-pressed=true]{background:#2d795c;border-color:#2d795c;color:white}
+.kids-grid288{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.kids-category288{border:2px solid #e1e3c9;background:linear-gradient(#ffffff,#fffaf0);color:#204b3d;box-shadow:0 4px 0 #c9dfcb;border-radius:20px;padding:10px 4px 13px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0}
+.kids-category288:nth-child(3n+2){background:linear-gradient(#fff,#edf5ff)}
+.kids-category288:nth-child(3n){background:linear-gradient(#fff,#fff0f6)}
+.kids-category288 .kg-art{width:90%;max-width:145px;border-radius:16px}
+.kids-category288 strong{font-size:clamp(17px,4.3vw,21px);color:#214b3c;line-height:1.35;margin:7px 0 0}
+.kids-category288 small{font-size:12px;color:#4e6a60}
+.kids-card288{background:#fffdf7;border:3px solid #fff;border-radius:27px;box-shadow:0 6px 20px #315b4020;text-align:center;padding:16px 12px;margin:10px 0}
+.kids-card288 h2{font-size:clamp(22px,5.5vw,30px);line-height:1.4;margin:8px 0}
+.kids-large288{display:flex;align-items:center;justify-content:center;min-height:182px}
+.kids-large288 .kg-art{width:min(100%,270px);max-width:270px;border-radius:24px}
+.kids-word288{font-size:clamp(29px,8vw,42px);line-height:1.35;font-weight:900;color:#246749;overflow-wrap:anywhere}
+.kids-translation288{font-size:20px;color:#687c70;margin-bottom:10px}
+.kids-row288{display:flex;align-items:center;gap:10px;margin:12px 0}
+.kids-row288>*{flex:1}
+.kids-glyph288{display:grid;place-items:center;background:linear-gradient(140deg,#fff7cd,#e2f9ff);width:100%;max-width:160px;aspect-ratio:1;border-radius:23px;font-size:clamp(55px,18vw,100px);line-height:1.05;font-weight:950;color:#2f87cc;text-shadow:0 2px #185f9a,0 4px #185f9a,0 7px #214f79,0 10px 10px #356c7c50}
+.kids-large288 .kids-glyph288{max-width:240px;font-size:130px}
+.kids-category288 .kids-glyph288{max-width:145px}
+.kids-progress288{height:11px;background:#cbe8d6;border-radius:100px;overflow:hidden;margin-bottom:12px}
+.kids-progress288 i{display:block;background:linear-gradient(90deg,#44aa77,#7cd5a8);height:100%;transition:width .25s}
+.kids-optiongrid288{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kids-opt288{border:3px solid #d8e7d3;background:#fffef8;border-radius:20px;color:#224c3f;min-height:95px;display:flex;align-items:center;justify-content:center;padding:8px;box-shadow:0 4px 0 #cadcc6;overflow-wrap:anywhere;font-size:clamp(22px,5vw,29px);font-weight:800}
+.kids-opt288 .kg-art{max-width:154px;width:100%}
+.kids-opt288:disabled{opacity:1;cursor:default}
+.kids-opt288.right{border-color:#36a670;background:#dcf7e5;box-shadow:0 4px 0 #84ca9e}
+.kids-opt288.wrong{border-color:#df7469;background:#fff0ed;box-shadow:0 4px 0 #e6b1a6}
+.kids-feedback288{padding:13px 8px;border-radius:15px;background:#e0f5e6;color:#1e5b40;margin:13px 0;font-size:20px;font-weight:800}
+.kids-feedback288.wrong{background:#fff0df;color:#8c5526}
+.kids-stars288{display:flex;justify-content:center;gap:5px;align-items:center;margin:18px 0}
+.kids-star288{display:block;width:17%;max-width:76px;aspect-ratio:1;clip-path:polygon(50% 1%,64% 34%,100% 39%,73% 64%,80% 99%,50% 81%,20% 99%,27% 64%,0 39%,36% 34%);background:#d2d9d5}
+.kids-star288.earned{background:linear-gradient(135deg,#fff8bb 10%,#ffdc61 30%,#f3a719 65%,#d9830e 90%);filter:drop-shadow(0 4px 2px #b7843a)}
+.kids-result288 .kids-stars288 .earned{animation:kids-pop288 .55s cubic-bezier(.2,1.4,.6,1) backwards;animation-delay:calc(var(--i)*130ms)}
+@keyframes kids-pop288{from{transform:scale(.2) rotate(-30deg);opacity:0}to{transform:scale(1);opacity:1}}
+.kids-note288{color:#5b7468;font-size:14px;line-height:1.55;text-align:center}
+.kids-status288{font-size:14px;min-height:1.2em;color:#795821;margin:8px 0}
+@media(min-width:620px){.kids-grid288{grid-template-columns:repeat(3,minmax(0,1fr))}.kids-card288{padding:24px}.kids-optiongrid288{max-width:510px;margin:auto}}
+@media(prefers-reduced-motion:reduce){.kids-result288 .kids-stars288 .earned{animation:none}}
