@@ -84,7 +84,7 @@ render=function(){
  document.body.classList.toggle('reward-mode284',view==='result' && !!result);
  previousRender();
  if(view==='home'||view==='settings') for(const el of $('#app').querySelectorAll('p,span,b,.kicker')){
-  if(!el.childElementCount)el.textContent=el.textContent.replace(/Smart Student V2\.8(?!\.\d)/g,'Smart Student V2.8.4');
+  if(!el.childElementCount)el.textContent=el.textContent.replace(/Smart Student V2\.8(?!\.\d)/g,'Smart Student V2.8.5');
  }
 };
 const previousSettings=settingsPage;
@@ -105,6 +105,9 @@ changelogPage=function(){
  const first=app.querySelector('.changelog-topic');
  if(first)first.insertAdjacentHTML('beforebegin',entry);
  else app.insertAdjacentHTML('beforeend',entry);
+ app.querySelectorAll('.badge-good').forEach(el=>{if(el.textContent==='เวอร์ชันนี้')el.textContent='เวอร์ชันก่อน'});
+ const fix='<details class="panel changelog-topic topic-fold" name="changelog-topic"><summary><b>Smart Student V2.8.5 — ปรับการโยงเส้นและเพิ่มภาพอนุบาล</b><span class="badge-good">เวอร์ชันนี้</span></summary><div class="topic-content"><ul><li>ตรวจการโยงจากซ้ายไปขวาตามคู่จริง ข้อละ 1 คะแนนเมื่อตรงทุกคู่ พร้อมแจ้งคู่ที่ถูกและผิดในเฉลย</li><li>วาดเส้นให้ตรงจุดเชื่อมและจัดตำแหน่งใหม่เมื่อหน้าจอเปลี่ยน</li><li>เพิ่มภาพการ์ตูน 50 แบบ และสุ่มลดภาพซ้ำในชุดคำถาม</li><li>รักษาประวัติ คะแนนห้องเรียน ธีมเทศกาล และรางวัลเดิม</li></ul></div></details>';
+ const latest=app.querySelector('.changelog-topic');if(latest)latest.insertAdjacentHTML('beforebegin',fix);else app.insertAdjacentHTML('beforeend',fix);
  oneTopicAtATime(app,'.changelog-topic');
 };
 })();

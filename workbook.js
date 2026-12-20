@@ -35,18 +35,58 @@ function heading22(q,i,interactive){let ls=String(q.question).split('\n'),images
  return '<h3 class="visual">'+esc(lines.join('\n'))+'</h3><div class="v22-picture-board '+(cols>=4?'dense':'')+'" style="--cols:'+cols+'">'+images.map((g,j)=>{let b=count&&interactive;return '<'+(b?'button':'div')+' class="v22-object '+(marks.includes(j)?'marked':'')+'" '+(b?'onclick="markCount22('+i+','+j+',this)" aria-pressed="'+marks.includes(j)+'" aria-label="ทำเครื่องหมายภาพที่ '+(j+1)+'"':'')+'>'+ill22(g)+(b?'<span class="v22-tick" aria-hidden="true">✓</span>':'')+'</'+(b?'button':'div')+'>'}).join('')+'</div>'+(count&&interactive?'<div class="v22-counter-help"><span>แตะภาพที่นับแล้วเพื่อทำเครื่องหมาย ✓</span><button class="back small-btn" onclick="clearCount22('+i+')">เริ่มนับใหม่</button></div>':'')
 }
 const wire22=['#c96891','#6488d2','#cd933b','#37957e','#9a78c9','#c16c4e'];
-function matchBoard22(q,i,map,sel,readonly=false,correct=false){let n=q.left.length;map=Array.isArray(map)?map:[];let m=map.map(x=>Number.isInteger(x)?x:null);
- const card=(v,j,side)=>{let left=side==='left',k=left?j:m.indexOf(j),linked=k>=0&&Number.isInteger(m[k]),color=linked?(readonly&&!correct&&q.map[k]!==m[k]?'#c86b73':wire22[k%wire22.length]):'#b9b3ca',tag=readonly?'div':'button';return '<'+tag+' class="v22-match-card '+(linked?'linked22 ':'')+(left&&sel===j?'active22':'')+'" style="--wire:'+color+'" data-'+side+'="'+j+'" '+(!readonly?'onclick="'+(left?'selectMatchLeft':'selectMatchRight')+'('+i+','+j+')"':'')+'>'+choiceVisual22(v)+'<small>'+(left?letters[j]:j+1)+(linked?(left?' → '+(m[k]+1):' · '+letters[k]):'')+'</small><span class="v22-port"></span></'+tag+'>'};
- return '<div class="v22-match '+(readonly?'v22-match-review':'')+'" data-map="'+esc(JSON.stringify(Array.from({length:n},(_,j)=>m[j]??null)))+'"><div class="v22-match-side v22-match-left">'+q.left.map((v,j)=>card(v,j,'left')).join('')+'</div><div class="v22-match-side v22-match-right">'+q.right.map((v,j)=>card(v,j,'right')).join('')+'</div><div class="v22-match-connector"></div></div>'
+function matchBoard22(q,i,map,sel,readonly=false,correct=false){
+ const m=matchDraft285(q,map),expected=readonly?matchDraft285(q,q.map):[];
+ const card=(v,j,side)=>{
+  const left=side==='left',k=left?j:m.indexOf(j),linked=k>=0&&m[k]!==null;
+  const wrong=readonly&&!correct&&linked&&expected[k]!==m[k];
+  const color=linked?(wrong?'#d34a55':wire22[k%wire22.length]):'#b9b3ca',tag=readonly?'div':'button';
+  const note=readonly&&left&&!correct?(linked?(wrong?' <b class="match-wrong285">✗</b>':' <b class="match-right285">✓</b>'):' <span class="match-unanswered285">ยังไม่เชื่อม</span>'):'';
+  return '<'+tag+' class="v22-match-card '+(linked?'linked22 ':'')+(wrong?'match-wrong-card285 ':'')+(left&&sel===j?'active22':'')+'" style="--wire:'+color+'" data-'+side+'="'+j+'" '+(!readonly?'type="button" onclick="'+(left?'selectMatchLeft':'selectMatchRight')+'('+i+','+j+')" aria-pressed="'+(left?sel===j:linked)+'"':'')+'>'+choiceVisual22(v)+'<small>'+(left?letters[j]:j+1)+(linked?(left?' → '+(m[k]+1):' · '+letters[k]):'')+note+'</small><span class="v22-port"></span></'+tag+'>';
+ };
+ return '<div class="v22-match '+(readonly?'v22-match-review':'')+'" data-map="'+esc(JSON.stringify(m))+'" data-wrong="'+esc(JSON.stringify(readonly&&!correct?m.map((v,j)=>v!==null&&v!==expected[j]):[]))+'"><div class="v22-match-side v22-match-left">'+q.left.map((v,j)=>card(v,j,'left')).join('')+'</div><div class="v22-match-side v22-match-right">'+q.right.map((v,j)=>card(v,j,'right')).join('')+'</div><svg class="v22-match-connector" aria-hidden="true" preserveAspectRatio="none"></svg></div>';
 }
-matchQuestionHTML=function(q,i){return '<div class="center muted">แตะด้านซ้าย แล้วแตะคู่ทางขวา</div>'+matchBoard22(q,i,exam.matchDraft[i],exam.matchLeft[i])+'<button class="secondary wide" onclick="clearMatch('+i+')">จับคู่ใหม่</button>'}
+matchQuestionHTML=function(q,i){
+ const draft=matchDraft285(q,exam.matchDraft[i]??exam.answers[i]),done=draft.filter(v=>v!==null).length;
+ return '<div class="center muted">แตะด้านซ้าย แล้วแตะคู่ทางขวา • เชื่อมแล้ว '+done+'/'+draft.length+' คู่</div>'+matchBoard22(q,i,draft,exam.matchLeft[i])+'<button class="secondary wide" onclick="clearMatch('+i+')">จับคู่ใหม่</button>';
+}
 const examQuestion22=examQuestion;
 examQuestion=function(q,i,kg){let h=examQuestion22(q,i,kg);if(kg&&q.kind!=='read'){let hd=heading22(q,i,true);if(hd)h=h.replace(/<h3 class="[^"]*">[\s\S]*?<\/h3>/,hd)}return h}
 const reviewAnswer22=reviewAnswer;
-reviewAnswer=function(q,a){if(q.kind==='match')return '<b>คู่ที่เลือก</b>'+matchBoard22(q,-1,a,-1,true,false)+'<b>คู่ที่ถูกต้อง</b>'+matchBoard22(q,-1,q.map,-1,true,true);if(q.kind!=='read'&&grades.indexOf(result.grade)<3){return '<div class="v22-choice-grid">'+q.options.map((o,j)=>'<div class="v22-choice '+(j===q.answer?'good':j===a?'bad':'')+'"><span class="letter">'+letters[j]+'</span>'+choiceVisual22(o)+'<small>'+(j===q.answer?'✓ ถูกต้อง':j===a?'✗ เลือกข้อนี้':'')+'</small></div>').join('')+'</div><p>คำตอบที่ถูกต้อง: <b>'+esc(q.options[q.answer])+'</b></p>'}return reviewAnswer22(q,a)}
-let resize22;
-function redraw22(){document.querySelectorAll('.v22-match').forEach(board=>{let layer=board.querySelector('.v22-match-connector');if(!layer)return;let br=board.getBoundingClientRect(),map=JSON.parse(board.dataset.map);layer.replaceChildren();map.forEach((r,l)=>{if(!Number.isInteger(r))return;let a=board.querySelector('[data-left="'+l+'"] .v22-port'),b=board.querySelector('[data-right="'+r+'"] .v22-port');if(!a||!b)return;let x=a.getBoundingClientRect(),y=b.getBoundingClientRect(),x1=x.left+x.width/2-br.left,y1=x.top+x.height/2-br.top,x2=y.left+y.width/2-br.left,y2=y.top+y.height/2-br.top,dx=x2-x1,dy=y2-y1,line=document.createElement('span');line.className='v22-match-line';line.style.cssText='left:'+x1+'px;top:'+(y1-2)+'px;width:'+Math.hypot(dx,dy)+'px;transform:rotate('+Math.atan2(dy,dx)+'rad);background:'+getComputedStyle(a).backgroundColor;layer.appendChild(line)})})}
-function decorate22(){document.querySelectorAll('canvas[data-fruit]').forEach(c=>{if(!c.dataset.painted){drawFruit22(c,c.dataset.fruit);c.dataset.painted='1'}});if(resize22)resize22.disconnect();const b=[...document.querySelectorAll('.v22-match')];if(b.length){redraw22();if(typeof ResizeObserver==='function'){resize22=new ResizeObserver(redraw22);b.forEach(x=>resize22.observe(x))}}}
+reviewAnswer=function(q,a){if(q.kind==='match'){
+ const selected=matchDraft285(q,a),expected=matchDraft285(q,q.map),n=selected.filter((x,j)=>x!==null&&x===expected[j]).length,ok=correctAnswer(q,a);
+ return '<div class="match-feedback285 '+(ok?'all-right285':'not-all-right285')+'"><b>'+(ok?'✓ ถูกต้องทุกคู่ — ได้ 1 คะแนน':'✗ ยังไม่ถูกทุกคู่ — ได้ 0 คะแนน')+'</b><span>เชื่อมถูก '+n+' / '+q.left.length+' คู่</span></div><b>คู่ที่เลือก</b>'+matchBoard22(q,-1,selected,-1,true,false)+(ok?'':'<b>คู่ที่ถูกต้อง</b>'+matchBoard22(q,-1,expected,-1,true,true));
+ }if(q.kind!=='read'&&grades.indexOf(result.grade)<3){return '<div class="v22-choice-grid">'+q.options.map((o,j)=>'<div class="v22-choice '+(j===q.answer?'good':j===a?'bad':'')+'"><span class="letter">'+letters[j]+'</span>'+choiceVisual22(o)+'<small>'+(j===q.answer?'✓ ถูกต้อง':j===a?'✗ เลือกข้อนี้':'')+'</small></div>').join('')+'</div><p>คำตอบที่ถูกต้อง: <b>'+esc(q.options[q.answer])+'</b></p>'}return reviewAnswer22(q,a)}
+let resize22,matchFrame285=0;
+function redraw22(){
+ document.querySelectorAll('.v22-match').forEach(board=>{
+  const layer=board.querySelector('.v22-match-connector');if(!layer)return;
+  const br=layer.getBoundingClientRect();if(!br.width||!br.height)return;
+  let map,wrong;try{map=JSON.parse(board.dataset.map);wrong=JSON.parse(board.dataset.wrong||'[]')}catch{return}
+  layer.setAttribute('viewBox','0 0 '+br.width+' '+br.height);
+  layer.replaceChildren();
+  map.forEach((right,left)=>{
+   if(!Number.isInteger(right)||right<0)return;
+   const a=board.querySelector('[data-left="'+left+'"] .v22-port'),b=board.querySelector('[data-right="'+right+'"] .v22-port');if(!a||!b)return;
+   const x=a.getBoundingClientRect(),y=b.getBoundingClientRect(),line=document.createElementNS('http://www.w3.org/2000/svg','line');
+   const coords={x1:x.left+x.width/2-br.left,y1:x.top+x.height/2-br.top,x2:y.left+y.width/2-br.left,y2:y.top+y.height/2-br.top};
+   for(const [key,value] of Object.entries(coords))line.setAttribute(key,String(value));
+   line.setAttribute('stroke',getComputedStyle(a).backgroundColor);line.setAttribute('stroke-width','4');line.setAttribute('stroke-linecap','round');line.setAttribute('vector-effect','non-scaling-stroke');
+   if(wrong[left])line.setAttribute('stroke-dasharray','6 4');
+   layer.appendChild(line);
+  });
+ });
+}
+function scheduleMatch285(){if(matchFrame285)return;matchFrame285=requestAnimationFrame(()=>{matchFrame285=0;redraw22()})}
+function decorate22(){
+ document.querySelectorAll('canvas[data-fruit]').forEach(c=>{if(!c.dataset.painted){drawFruit22(c,c.dataset.fruit);c.dataset.painted='1'}});
+ if(resize22)resize22.disconnect();
+ const b=[...document.querySelectorAll('.v22-match')];if(!b.length)return;
+ redraw22();scheduleMatch285();
+ if(typeof ResizeObserver==='function'){resize22=new ResizeObserver(scheduleMatch285);b.forEach(x=>{resize22.observe(x);x.querySelectorAll('.v22-match-card,.v22-port').forEach(c=>resize22.observe(c))})}
+ if(document.fonts?.ready)document.fonts.ready.then(scheduleMatch285);
+}
+window.addEventListener('resize',scheduleMatch285);window.visualViewport?.addEventListener('resize',scheduleMatch285);
 const examPage22=examPage;
 examPage=function(){examPage22();decorate22()};
 const reviewPage22=reviewPage;

@@ -10,6 +10,16 @@ const kgInfo={
 const kgEmojiMap={
  '🐶':'dog','🐱':'cat','🐰':'rabbit','🐘':'elephant','🐮':'cow','🐷':'pig','🐔':'chicken','🦆':'duck','🐟':'fish','🐢':'turtle','🦋':'butterfly','🐝':'bee','🍎':'apple','🍌':'banana','🍊':'orange','🍇':'grape','🍉':'watermelon','🥭':'mango','🍓':'strawberry','🍍':'pineapple','🍒':'cherry','🥕':'carrot','🌻':'sunflower','🌳':'tree','✏️':'pencil','✏':'pencil','📚':'book','📖':'book','🪥':'toothbrush','🥄':'spoon','☂️':'umbrella','☂':'umbrella','🎒':'backpack','🧢':'hat','👟':'shoes','⏰':'clock','🪑':'chair','🔑':'key','🚗':'car','🚌':'bus','🚂':'train','✈️':'airplane','✈':'airplane','🚁':'helicopter','🚲':'bicycle','🚑':'ambulance','🚒':'firetruck','🚓':'police','🚕':'taxi','🏍️':'motorcycle','🏍':'motorcycle','🚚':'truck','⛵':'sailboat','🚀':'rocket','🚤':'motorboat','🧸':'teddy','⚽':'ball','🏠':'house','🏫':'school','🏥':'hospital','👂':'ear','👁️':'eye','👁':'eye','👃':'nose','✋':'hand','🦷':'tooth'};
 const kgAnimals='dog cat rabbit elephant cow pig chicken duck fish turtle butterfly bee'.split(' '),kgFruits='apple banana orange grape watermelon mango strawberry pineapple cherry'.split(' '),kgObjects='pencil book toothbrush spoon umbrella backpack waterbottle hat shoes clock chair key teddy ball'.split(' '),kgVehicles='car bus train airplane helicopter bicycle ambulance firetruck police taxi motorcycle truck sailboat rocket motorboat'.split(' '),kgBody='ear eye nose hand tooth'.split(' '),kgPlaces=['house','school','hospital'],kgActions='wash brush sleep read eat drink tidy litter cross runroad playroad betweencars helmet seatbelt sidewalk busline'.split(' ');
+
+const kgExtraRows285=[["horse","ม้า","horse","马","🐴"],["sheep","แกะ","sheep","羊","🐑"],["monkey","ลิง","monkey","猴子","🐵"],["lion","สิงโต","lion","狮子","🦁"],["tiger","เสือ","tiger","老虎","🐯"],["giraffe","ยีราฟ","giraffe","长颈鹿","🦒"],["frog","กบ","frog","青蛙","🐸"],["penguin","เพนกวิน","penguin","企鹅","🐧"],["panda","แพนด้า","panda","熊猫","🐼"],["crocodile","จระเข้","crocodile","鳄鱼","🐊"],["zebra","ม้าลาย","zebra","斑马","🦓"],["dolphin","โลมา","dolphin","海豚","🐬"],["pear","ลูกแพร์","pear","梨","🍐"],["kiwi","กีวี","kiwi","猕猴桃","🥝"],["peach","ลูกพีช","peach","桃子","🍑"],["dragonfruit","แก้วมังกร","dragon fruit","火龙果",""],["papaya","มะละกอ","papaya","木瓜",""],["mangosteen","มังคุด","mangosteen","山竹",""],["rambutan","เงาะ","rambutan","红毛丹",""],["coconut","มะพร้าว","coconut","椰子","🥥"],["guava","ฝรั่ง","guava","番石榴",""],["corn","ข้าวโพด","corn","玉米","🌽"],["pumpkin","ฟักทอง","pumpkin","南瓜","🎃"],["broccoli","บรอกโคลี","broccoli","西兰花","🥦"],["cabbage","กะหล่ำปลี","cabbage","卷心菜",""],["scissors","กรรไกร","scissors","剪刀","✂️"],["telephone","โทรศัพท์","telephone","电话","☎️"],["plate","จาน","plate","盘子","🍽️"],["broom","ไม้กวาด","broom","扫帚","🧹"],["gloves","ถุงมือ","gloves","手套","🧤"],["socks","ถุงเท้า","socks","袜子","🧦"],["cup","แก้วน้ำมีหูจับ","cup","杯子","☕"],["fork","ส้อม","fork","叉子",""],["bowl","ชาม","bowl","碗","🥣"],["comb","หวี","comb","梳子",""],["bed","เตียง","bed","床","🛏️"],["lamp","โคมไฟ","lamp","台灯",""],["glasses","แว่นตา","glasses","眼镜","👓"],["eraser","ยางลบ","eraser","橡皮",""],["ruler","ไม้บรรทัด","ruler","尺子","📏"],["notebook","สมุด","notebook","笔记本","📓"],["paintbrush","พู่กัน","paintbrush","画笔","🖌️"],["kite","ว่าว","kite","风筝","🪁"],["drum","กลอง","drum","鼓","🥁"],["whistle","นกหวีด","whistle","哨子",""],["tractor","รถแทรกเตอร์","tractor","拖拉机","🚜"],["scooter","สกูตเตอร์ใช้เท้าไถ","kick scooter","滑板车","🛴"],["van","รถตู้","van","面包车","🚐"],["pickup","รถกระบะ","pickup truck","皮卡","🛻"],["bulldozer","รถตีนตะขาบดันดิน","bulldozer","推土机",""]];
+kgRegister('kg-art-d285.webp',5,'horse sheep monkey lion tiger giraffe frog penguin panda crocodile zebra dolphin pear kiwi peach dragonfruit papaya mangosteen rambutan coconut guava corn pumpkin broccoli cabbage');
+kgRegister('kg-art-e285.webp',5,'scissors telephone plate broom gloves socks cup fork bowl comb bed lamp glasses eraser ruler notebook paintbrush kite drum whistle tractor scooter van pickup bulldozer');
+for(const [key,th,en,zh,icon] of kgExtraRows285){kgInfo[key]=th;if(icon)kgEmojiMap[icon]=key;}
+kgAnimals.push("horse","sheep","monkey","lion","tiger","giraffe","frog","penguin","panda","crocodile","zebra","dolphin");
+kgFruits.push("pear","kiwi","peach","dragonfruit","papaya","mangosteen","rambutan","coconut","guava");
+const kgVegetables285=["carrot","corn","pumpkin","broccoli","cabbage"];
+kgObjects.push("scissors","telephone","plate","broom","gloves","socks","cup","fork","bowl","comb","bed","lamp","glasses","eraser","ruler","notebook","paintbrush","kite","drum","whistle");
+kgVehicles.push("tractor","scooter","van","pickup","bulldozer");
 const kgDays=['จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์','อาทิตย์'],kgMonths=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
 const kgColors=[['red','สีแดง','#f04d56'],['blue','สีน้ำเงิน','#3d79dd'],['green','สีเขียว','#58b85d'],['yellow','สีเหลือง','#ffc928'],['orange','สีส้ม','#ff9634'],['purple','สีม่วง','#9c72d8'],['white','สีขาว','#fff9eb'],['black','สีดำ','#3a3b46'],['brown','สีน้ำตาล','#a66e45'],['pink','สีชมพู','#ee91ba'],['gray','สีเทา','#a4a5ae'],['sky','สีฟ้า','#75c9ed']];
 const kgShapes=[['circle','วงกลม'],['triangle','สามเหลี่ยม'],['square','สี่เหลี่ยมจัตุรัส'],['rectangle','สี่เหลี่ยมผืนผ้า'],['oval','วงรี'],['star','ดาว'],['heart','หัวใจ'],['diamond','สี่เหลี่ยมข้าวหลามตัด'],['pentagon','ห้าเหลี่ยม'],['hexagon','หกเหลี่ยม'],['semicircle','ครึ่งวงกลม'],['sphere','ทรงกลม'],['cube','ลูกบาศก์'],['cone','ทรงกรวย'],['cylinder','ทรงกระบอก']];
@@ -58,7 +68,7 @@ function kgBuilder(gi,d,topic){
   ids.add(code);out.push({question,options:choices,answer:0,explain,topic,kgConcept:code,family:format,kgTarget:extra.target||kgLabelAll(ans),source:'แบบฝึกปฐมวัยที่จัดทำขึ้นใหม่',pic:true,...extra})
  }
  function match(concept,pairs,prompt='จับคู่ภาพที่เหมือนกัน',family='match'){
-  if(pairs.length<2)return;const code=topic+'|match|'+pairs.map(r=>String(r[0])+'='+r[1]).sort().join('|');if(ids.has(code)||new Set(pairs.map(r=>r[1])).size!==pairs.length)return;ids.add(code);let q=mkMatch(pairs,topic,prompt);
+  if(pairs.length<2)return;const code=topic+'|match|'+pairs.map(r=>String(r[0])+'='+r[1]).sort().join('|');if(ids.has(code)||new Set(pairs.map(r=>r[0])).size!==pairs.length||new Set(pairs.map(r=>r[1])).size!==pairs.length)return;ids.add(code);let q=mkMatch(pairs,topic,prompt);
   out.push({...q,kgConcept:code,family,kgTarget:pairs.map(r=>kgLabelAll(r[0])).join('|'),explain:pairs.map(r=>kgLabelAll(r[0])+' ตรงกับ '+kgLabelAll(r[1])).join('\n')})
  }
  const picture=(k,list)=>list.filter(a=>a!==k).map(kgTok);
@@ -81,8 +91,9 @@ function kgBuilder(gi,d,topic){
 }
 const kgUses={
  pencil:'ใช้เขียนหรือวาดรูป',book:'ใช้อ่านหรือดูภาพ',toothbrush:'ใช้แปรงฟัน',spoon:'ใช้ตักอาหาร',umbrella:'ใช้กันฝน',backpack:'ใช้ใส่อุปกรณ์ไปโรงเรียน',waterbottle:'ใช้ใส่น้ำดื่ม',hat:'ใช้สวมศีรษะ',shoes:'ใช้สวมเท้า',clock:'ใช้ดูเวลา',chair:'ใช้สำหรับนั่ง',key:'ใช้ไขกุญแจ',teddy:'เป็นตุ๊กตาไว้กอด',ball:'ใช้เล่นกลิ้งหรือเตะ',ear:'ใช้ฟังเสียง',eye:'ใช้มองเห็น',nose:'ใช้ดมกลิ่น',hand:'ใช้หยิบจับสิ่งของ',tooth:'ใช้กัดและบดอาหาร',house:'ที่พักอาศัยของครอบครัว',school:'สถานที่ไปเรียนกับคุณครู',hospital:'สถานที่ที่มีบุคลากรดูแลผู้ป่วย',car:'นั่งเดินทางกับครอบครัว',bus:'รับส่งผู้โดยสารหลายคน',train:'วิ่งไปตามราง',airplane:'มีปีกบินบนท้องฟ้า',helicopter:'มีใบพัดด้านบนและบินขึ้นได้',bicycle:'มีสองล้อและใช้เท้าถีบ',ambulance:'รับส่งผู้ป่วย',firetruck:'ใช้ช่วยดับไฟ',police:'ตำรวจใช้เดินทางปฏิบัติหน้าที่',taxi:'รถรับส่งผู้โดยสารคิดค่าโดยสาร',motorcycle:'ยานพาหนะสองล้อใช้เครื่องยนต์',truck:'ใช้บรรทุกสินค้า',sailboat:'แล่นในน้ำโดยใช้ใบเรือ',rocket:'เดินทางขึ้นสู่อวกาศ',motorboat:'แล่นในน้ำโดยใช้เครื่องยนต์'};
+Object.assign(kgUses,{"scissors":"ใช้ตัดกระดาษ","telephone":"ใช้โทรคุยกับคนที่อยู่ไกล","broom":"ใช้กวาดพื้น","comb":"ใช้หวีผม","bed":"ใช้สำหรับนอน","lamp":"ใช้ให้แสงสว่างบนโต๊ะ","glasses":"ใช้ช่วยให้มองเห็นชัดเจน","eraser":"ใช้ลบรอยดินสอ","ruler":"ใช้วัดความยาวและขีดเส้นตรง","paintbrush":"ใช้ระบายสีน้ำ","kite":"ของเล่นที่ลอยบนฟ้าเมื่อมีลมและมีเชือก","drum":"ใช้ตีให้เกิดเสียงดนตรี","whistle":"ใช้เป่าให้เกิดเสียงสัญญาณ","tractor":"ใช้ลากเครื่องมือทำไร่ไถนา","scooter":"มีล้อเล็กและใช้เท้าไถพื้นให้เคลื่อนที่","van":"รถลักษณะทรงตู้มีที่นั่งหลายแถว","pickup":"มีพื้นที่กระบะเปิดโล่งด้านหลัง","bulldozer":"มีแผ่นดันดินขนาดใหญ่ด้านหน้า"});
 const kgWords=Object.entries(kgEmojiMap).map(([icon,key])=>{let row=pictures.find(r=>r.icon===icon);return row?[key,row.th,row.en,row.zh]:null}).filter(Boolean);
-const kgLangRows=[...new Map(kgWords.map(x=>[x[0],x])).values()];
+const kgLangRows=[...new Map([...kgWords,...kgExtraRows285.map(r=>r.slice(0,4))].map(x=>[x[0],x])).values()];
 const kgInitials={dog:'ส',cat:'ม',rabbit:'ก',elephant:'ช',cow:'ว',pig:'ห',chicken:'ก',duck:'ป',fish:'ป',turtle:'ต',butterfly:'ผ',bee:'ผ',apple:'อ',banana:'ก',orange:'ส',grape:'อ',watermelon:'ต',mango:'ม',strawberry:'ส',pineapple:'ส',cherry:'ช',carrot:'ค',sunflower:'ด',tree:'ต',pencil:'ด',book:'ห',toothbrush:'ป',spoon:'ช',umbrella:'ร',backpack:'ก',hat:'ห',shoes:'ร',clock:'น',chair:'ก',key:'ก',car:'ร',bus:'ร',train:'ร',airplane:'ค',bicycle:'จ',ambulance:'ร',firetruck:'ร',taxi:'ท',rocket:'จ',teddy:'ต',ball:'ล',house:'บ',school:'ร',hospital:'ร',ear:'ห',eye:'ต',nose:'จ',hand:'ม',tooth:'ฟ'};
 function kgLanguage(b,s,gi,d){
  let ix=s==='eng'?2:s==='chinese'?3:1,words=kgLangRows.filter(r=>r[ix]&&kgAtlas[r[0]]),lang=s==='eng'?'en-US':s==='chinese'?'zh-CN':'th-TH';
@@ -176,7 +187,7 @@ function kgCalendarPool(b,gi,d){
  for(let i=0;i<35;i++){let set=shuffle(gi===2&&i%2===0?months:days).slice(0,b.sz);b.match('calendar',set.map(x=>[x[1],gi===0?x[1]:x[0]]),gi===0?'จับคู่ปฏิทินที่เหมือนกัน':'จับคู่ปฏิทินกับชื่อ','match')}
 }
 function kgMath(b,gi,d){
- let cap=gi===0?5:gi===1?8:10+d*2,objs=kgFruits.concat(kgAnimals);
+ let cap=gi===0?5:gi===1?8:10+d*2,objs=kgFruits.concat(kgAnimals,kgVegetables285,kgObjects);
  let group=(k,n)=>Array(n).fill(kgTok(k)).join(' ');
  for(let n=1;n<=cap;n++){
   const k=pick(objs);
@@ -218,13 +229,14 @@ function kgLearnObjects(b,keys,gi,d){
  for(const k of keys){if(!kgUses[k])continue;const label=kgInfo[k],clue=kgUses[k];b.add('function','use|'+k,'สิ่งใด'+clue+'?',kgTok(k),keys.filter(x=>x!==k).map(kgTok),label+' '+clue,{target:k});}
 }
 function kgNature(b,gi,d){
- const keys=kgAnimals.concat(kgFruits,['carrot','sunflower','tree']); b.objects(keys);
+ const keys=kgAnimals.concat(kgFruits,kgVegetables285,['sunflower','tree']); b.objects(keys);
  const domains={dog:'สัตว์',cat:'สัตว์',rabbit:'สัตว์',elephant:'สัตว์',cow:'สัตว์',pig:'สัตว์',chicken:'สัตว์',duck:'สัตว์',fish:'สัตว์',turtle:'สัตว์',butterfly:'แมลง',bee:'แมลง',apple:'ผลไม้',banana:'ผลไม้',orange:'ผลไม้',grape:'ผลไม้',watermelon:'ผลไม้',mango:'ผลไม้',strawberry:'ผลไม้',pineapple:'ผลไม้',cherry:'ผลไม้',carrot:'ผัก',sunflower:'พืช',tree:'พืช'};
- for(const k of keys){const cat=domains[k];b.add('category','group|'+cat,cat==='พืช'?'ภาพใดเป็นต้นไม้หรือดอกไม้?':'ภาพใดเป็น'+cat+'?',kgTok(k),keys.filter(x=>domains[x]!==cat&&!(cat==='สัตว์'&&domains[x]==='แมลง')).map(kgTok),kgInfo[k]+' อยู่ในกลุ่ม '+cat,{target:k})}
+ for(const k of kgAnimals)if(!domains[k])domains[k]='สัตว์'; for(const k of kgFruits)domains[k]='ผลไม้'; for(const k of kgVegetables285)domains[k]='ผัก';
+ for(const k of shuffle(keys)){const cat=domains[k];b.add('category','group|'+cat,cat==='พืช'?'ภาพใดเป็นต้นไม้หรือดอกไม้?':'ภาพใดเป็น'+cat+'?',kgTok(k),keys.filter(x=>domains[x]!==cat&&!(cat==='สัตว์'&&domains[x]==='แมลง')).map(kgTok),kgInfo[k]+' อยู่ในกลุ่ม '+cat,{target:k})}
  for(let [k,prompt,why,wrong] of [['fish','สัตว์ใดอาศัยอยู่ในน้ำ?','ปลาอาศัยอยู่ในน้ำ',['cat','chicken','rabbit']],['bee','สัตว์ใดบินไปหาน้ำหวานจากดอกไม้?','ผึ้งบินหาอาหารจากดอกไม้',['cow','pig','fish']],['elephant','สัตว์ใดมีงวง?','ช้างมีงวงยาว',['dog','pig','duck']],['rabbit','สัตว์ใดมีหูยาวและชอบกระโดด?','กระต่ายมีหูยาว',['fish','cat','cow']],['sunflower','ภาพใดคือดอกไม้?','ดอกทานตะวันเป็นดอกไม้',['carrot','dog','apple']]])b.scene('clue|'+k,prompt,k,wrong,why,'feature');
 }
 function kgGames(b,gi,d){
- const groups=[kgAnimals,kgFruits,kgObjects,kgVehicles],keys=groups.flat();
+ const groups=[kgAnimals,kgFruits,kgVegetables285,kgObjects,kgVehicles],keys=groups.flat();
  for(let z=0;z<60;z++){let group=pick(groups),rs=shuffle(group).slice(0,b.sz);
   b.match('same',rs.map(k=>[kgTok(k),kgTok(k)]),'จับคู่ภาพที่เหมือนกัน','match-picture');
   if(gi>0)b.match('name',rs.map(k=>[kgTok(k),kgInfo[k]]),'จับคู่ภาพกับชื่อ','match-word');
@@ -251,9 +263,9 @@ function kgPool(g,s,d,cat){
  else if(s==='health')kgHealth(b,topic==='จราจรและความปลอดภัย',gi,d);
  else if(topic==='วันและเดือน')kgCalendarPool(b,gi,d);
  else if(topic==='ยานพาหนะ')kgLearnObjects(b,kgVehicles,gi,d);
- else if(topic==='ตัวเราและครอบครัว'){kgLearnObjects(b,kgBody.concat(kgPlaces,kgActions.slice(0,8),['shoes','hat','backpack','chair']),gi,d);for(let [i,r] of kgLifeJudges.slice(0,12).entries())b.yes('social|'+i,r[0],r[1]==='ทำได้',r[2]);}
+ else if(topic==='ตัวเราและครอบครัว'){kgLearnObjects(b,kgBody.concat(kgPlaces,kgActions.slice(0,8),['shoes','hat','backpack','chair','bed','lamp','comb','glasses','socks','gloves','cup','bowl']),gi,d);for(let [i,r] of kgLifeJudges.slice(0,12).entries())b.yes('social|'+i,r[0],r[1]==='ทำได้',r[2]);}
  else if(topic==='เกมการศึกษา')kgGames(b,gi,d);
- else kgLearnObjects(b,kgObjects.concat(kgPlaces,kgFruits),gi,d);
+ else kgLearnObjects(b,kgObjects.concat(kgPlaces,kgFruits,kgVegetables285),gi,d);
  return b.out;
 }
 function kgListenPool(g,d,typ=listenType,lang=language){
@@ -274,28 +286,51 @@ const kgOldBuild=buildPool,kgOldChoose=chooseSet;
 function kgApplicable(g,s){return grades.indexOf(g)>=0&&grades.indexOf(g)<3&&!['read','listen'].includes(s)}
 buildPool=function(g,s,d,cat,opts={}){return grades.indexOf(g)<3&&s==='listen'?kgListenPool(g,d,opts.listen||listenType,opts.lang||language):kgApplicable(g,s)?kgPool(g,s,d,cat):kgOldBuild(g,s,d,cat,opts)};
 function kgNumeric(q){return q.numericValue??(q.numeric&&/^\d+$/.test(q.options[q.answer])?+q.options[q.answer]:q.numeric&&/^เลข \d+$/.test(q.kgTarget)?+q.kgTarget.slice(4):null)}
-function kgBalanced(pool,count,seen){
- let remain=shuffle(pool),result=[],families=new Map(),targets=new Map(),numbers=new Map(),positions=new Map();
+let kgPriorPictures285=[];
+function kgQuestionPictures285(q){
+ const keys=values=>[...new Set(values.flatMap(v=>typeof v==='string'?Array.from(v.matchAll(/@([a-z0-9-]+)/g),m=>m[1]).filter(k=>kgAtlas[k]):[]))];
+ const focus=keys([q.question,...(q.left||[]),q.options?.[q.answer]]);
+ const all=keys([q.question,...(q.left||[]),...(q.right||[]),...(q.options||[])]);
+ return {focus,all};
+}
+function kgRecentPictures285(g,s,d,cat){
+ // Only fixed picture IDs, never names, answers or other personal content.
+ const recent=db.history.filter(h=>h.profile===profile().id&&h.grade===g&&h.subject===s&&h.category===cat&&h.level===d).slice(0,2);
+ const ids=recent.flatMap(h=>(h.qs||[]).flatMap(q=>kgQuestionPictures285(q).focus));
+ return [...new Set(ids)].slice(0,70);
+}
+function kgBalanced(pool,count,seen,prior=[]){
+ let remain=shuffle(pool),result=[],families=new Map(),targets=new Map(),numbers=new Map(),positions=new Map(),images=new Map(),focuses=new Map();
+ const features=new Map(remain.map(q=>[q,kgQuestionPictures285(q)]));
+ const previous=new Set([...prior,...kgPriorPictures285].filter(k=>typeof k==='string'&&Object.hasOwn(kgAtlas,k)));
  while(remain.length&&result.length<count){
-  let recent=result.slice(-3),last=recent.at(-1),eligible=remain.filter(q=>q.family!==last?.family||!remain.some(x=>x.family!==last?.family));
-  // Avoid adjacent identical numerical answers, preferably keep three questions between repeats.
+  let recent=result.slice(-3),last=recent.at(-1),eligible=remain.filter(q=>q.family!==last?.family);
+  if(!eligible.length)eligible=remain;
   let spaced=eligible.filter(q=>kgNumeric(q)===null||!recent.some(x=>kgNumeric(x)===kgNumeric(q)));
   if(spaced.length)eligible=spaced;
-  const score=q=>{let num=kgNumeric(q),f=q.family,t=q.kgTarget;return (seen.has(questionID(q))?1000:0)+(families.get(f)||0)*12+(targets.get(t)||0)*7+(num===null?0:(numbers.get(num)||0)*16)+recent.reduce((sum,x,i)=>sum+(x.kgTarget===t?20+5*i:0),0)};
+  const recentAll=new Set(recent.flatMap(x=>kgQuestionPictures285(x).all)),recentFocus=new Set(recent.slice(-2).flatMap(x=>kgQuestionPictures285(x).focus));
+  const score=q=>{
+   const num=kgNumeric(q),f=q.family,t=q.kgTarget,{focus,all}=features.get(q);
+   const variety=all.reduce((n,k)=>n+(images.get(k)||0)*3+(recentAll.has(k)?6:0),0)+focus.reduce((n,k)=>n+(focuses.get(k)||0)*8+(recentFocus.has(k)?24:0)+(previous.has(k)?6:0),0);
+   return (seen.has(questionID(q))?1000:0)+(families.get(f)||0)*9+(targets.get(t)||0)*7+(num===null?0:(numbers.get(num)||0)*16)+variety+recent.reduce((sum,x,i)=>sum+(x.kgTarget===t?20+5*i:0),0);
+  };
   const q=eligible.reduce((a,x)=>score(x)<score(a)?x:a);remain=remain.filter(x=>questionID(x)!==questionID(q));
-  families.set(q.family,(families.get(q.family)||0)+1);targets.set(q.kgTarget,(targets.get(q.kgTarget)||0)+1);let num=kgNumeric(q);if(num!==null)numbers.set(num,(numbers.get(num)||0)+1);
+  families.set(q.family,(families.get(q.family)||0)+1);targets.set(q.kgTarget,(targets.get(q.kgTarget)||0)+1);
+  let num=kgNumeric(q);if(num!==null)numbers.set(num,(numbers.get(num)||0)+1);
+  for(const k of features.get(q).all)images.set(k,(images.get(k)||0)+1);
+  for(const k of features.get(q).focus)focuses.set(k,(focuses.get(k)||0)+1);
   if(q.kind==='match'){result.push(q);continue}
   let options=shuffle(q.options),correct=q.options[q.answer],len=options.length,arr=positions.get(len)||Array(len).fill(0),pos=shuffle([...arr.keys()]).sort((a,b)=>arr[a]-arr[b])[0];arr[pos]++;positions.set(len,arr);options=options.filter(x=>x!==correct);options.splice(pos,0,correct);result.push({...q,options,answer:pos})
  }
  return result;
 }
 chooseSet=function(g,s,d,cat,mode,count=30){
- if(grades.indexOf(g)<3&&s==='listen'&&mode!=='custom'){let pool=kgListenPool(g,d),sk=stableKey(g,s,d,cat,language,'kg23|'+listenType),seen=new Set(db.seen[sk]||[]),real=pool.filter(q=>q.soundId),words=pool.filter(q=>!q.soundId),chosen=kgBalanced(words.filter(q=>!real.some(r=>r.kgTarget===q.kgTarget)),Math.max(0,count-real.length),seen);if(chosen.length<count-real.length)chosen=kgBalanced(words,Math.max(0,count-real.length),seen);return {qs:shuffle([...kgBalanced(real,Math.min(count,real.length),seen),...chosen]),seenKey:sk,available:pool.length}}
+ if(grades.indexOf(g)<3&&s==='listen'&&mode!=='custom'){let pool=kgListenPool(g,d),sk=stableKey(g,s,d,cat,language,'kg23|'+listenType),seen=new Set(db.seen[sk]||[]),real=pool.filter(q=>q.soundId),words=pool.filter(q=>!q.soundId),chosen=kgBalanced(words.filter(q=>!real.some(r=>r.kgTarget===q.kgTarget)),Math.max(0,count-real.length),seen,kgRecentPictures285(g,s,d,cat));if(chosen.length<count-real.length)chosen=kgBalanced(words,Math.max(0,count-real.length),seen,kgRecentPictures285(g,s,d,cat));return {qs:shuffle([...kgBalanced(real,Math.min(count,real.length),seen),...chosen]),seenKey:sk,available:pool.length}}
  if(!kgApplicable(g,s)||mode==='custom')return kgOldChoose(g,s,d,cat,mode,count);
  let pool=kgPool(g,s,d,cat),sk=stableKey(g,s,d,cat,'','kg23'),seen=new Set(db.seen[sk]||[]);
  let fresh=pool.filter(q=>!seen.has(questionID(q)));
  if(fresh.length<count){let h=db.history.find(h=>h.profile===profile().id&&h.grade===g&&h.subject===s&&h.category===cat&&h.level===d);seen=new Set((h?.qs||[]).map(questionID))}
- return {qs:kgBalanced(pool,count,seen),seenKey:sk,available:pool.length};
+ return {qs:kgBalanced(pool,count,seen,kgRecentPictures285(g,s,d,cat)),seenKey:sk,available:pool.length};
 };
 const kgMenu=[
  ['thai','book','ภาษาไทย','ทั้งหมด','#ffe8dc'],['eng','pencil','ภาษาอังกฤษ','ทั้งหมด','#dff1ff'],['chinese','sunflower','ภาษาจีน (เสริม)','ทั้งหมด','#ffe2e4'],['math','ball','คณิตศาสตร์พื้นฐาน','ทั้งหมด','#e5eeff'],['sci','elephant','ธรรมชาติรอบตัว','ทั้งหมด','#e0f4e7'],['general','backpack','สิ่งต่าง ๆ รอบตัว','สิ่งต่าง ๆ รอบตัว','#e5f4ee'],['general','house','ตัวเราและครอบครัว','ตัวเราและครอบครัว','#fff1d2'],['art','teddy','ศิลปะ สีและรูปทรง','สีและรูปทรง','#ffe6e9'],['health','wash','ทักษะชีวิตและความปลอดภัย','ทักษะชีวิต','#dbf4eb'],['general','cat','เกมการศึกษา','เกมการศึกษา','#eee4ff'],['read','apple','ฝึกพูดตาม','ทั้งหมด','#e9e1fd'],['listen','duck','ฝึกฟังเสียง','ทั้งหมด','#dff5ea']];

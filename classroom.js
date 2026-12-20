@@ -78,7 +78,7 @@ startExam=async function(){
  const pid=profile().id,token=roomToken25(pid);
  if(!token||subject==='read'||sourceMode==='custom')return roomPriorStart25();
  if(roomStarting25)return;roomStarting25=true;
- const snapshot={g:grade,s:subject,d:level,cat:category,lang:language,iq:iqType,listen:listenType},title=titleFor(),nickname=profile().name,limit=settings().limit||0,prev=view;
+ const snapshot={g:grade,s:subject,d:level,cat:category,lang:language,iq:iqType,listen:listenType,pictureVersion:285,pictureAvoid:grades.indexOf(grade)<3?kgRecentPictures285(grade,subject,level,category):[]},title=titleFor(),nickname=profile().name,limit=settings().limit||0,prev=view;
  const button=[...$('#app').querySelectorAll('button')].find(x=>x.getAttribute('onclick')==='startExam()');if(button){button.disabled=true;button.textContent='กำลังโหลดข้อสอบออนไลน์…'}
  try{
   const v=await roomCall25('begin',{params:snapshot},token);
@@ -93,7 +93,7 @@ markAnswer=function(i,a){if(exam?.online25?.locked)return;roomPriorMark25(i,a)};
 function roomSubmitNotice25(message,retry){document.getElementById('roomSubmitNotice25')?.remove();$('#app').insertAdjacentHTML('afterbegin','<div id="roomSubmitNotice25" class="notice" role="status">'+esc(message)+(retry?'<button class="secondary wide" onclick="finishExam()">ลองส่งคำตอบอีกครั้ง</button>':'')+'</div>');document.getElementById('roomSubmitNotice25').scrollIntoView({block:'start'})}
 finishExam=async function(timedOut=false){
  const e=exam,on=e?.online25;if(!on)return roomPriorFinish25(timedOut);
- if(on.pending)return;on.pending=true;on.locked=true;on.timedOut=on.timedOut||timedOut;on.answers=on.answers||JSON.parse(JSON.stringify(e.answers));
+ if(on.pending)return;if(!on.locked)syncMatchAnswers285(e);on.pending=true;on.locked=true;on.timedOut=on.timedOut||timedOut;on.answers=on.answers||JSON.parse(JSON.stringify(e.answers));
  clearInterval(quizClock);stopMedia();roomSubmitNotice25('กำลังตรวจและบันทึกคะแนนออนไลน์…',false);
  try{
   let r=await roomCall25('submit',{id:on.id,answers:on.answers},on.token);

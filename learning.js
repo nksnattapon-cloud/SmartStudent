@@ -325,10 +325,52 @@ function markAnswer(i,a){if(!exam)return;exam.answers[i]=a;if(exam.answers.every
 answer=function(i){if(exam)markAnswer(exam.index,i)};
 jump=function(i){if(exam)navigatePage(Math.floor(i/exam.pageSize))};
 const matchColors=['#d16e94','#688ed2','#d09a43','#529d73'];
-function selectMatchLeft(i,j){if(!exam)return;exam.matchLeft[i]=j;examPage()}
-function selectMatchRight(i,j){if(!exam)return;let q=exam.qs[i],left=exam.matchLeft[i];if(left===undefined||left<0)return;let draft=exam.matchDraft[i]||Array(q.left.length).fill(null);for(let k=0;k<draft.length;k++)if(draft[k]===j)draft[k]=null;draft[left]=j;exam.matchDraft[i]=draft;exam.matchLeft[i]=-1;
- if(draft.every(x=>x!==null)){markAnswer(i,[...draft]);}else{exam.answers[i]=null;examPage()}}
-function clearMatch(i){if(!exam)return;exam.matchDraft[i]=Array(exam.qs[i].left.length).fill(null);exam.matchLeft[i]=-1;exam.answers[i]=null;examPage()}
+// One canonical map for drawing, editing and scoring. Null is never index zero.
+function matchIndex285(value,count){
+ const n=typeof value==='number'?value:typeof value==='string'&&/^(0|[1-9][0-9]*)$/.test(value)?Number(value):NaN;
+ return Number.isInteger(n)&&n>=0&&n<count?n:null;
+}
+function matchDraft285(q,input){
+ const n=q?.left?.length||0, r=q?.right?.length||0,used=new Set();
+ return Array.from({length:n},(_,i)=>{
+  const x=Array.isArray(input)?matchIndex285(input[i],r):null;
+  if(x===null||used.has(x))return null;
+  used.add(x);return x;
+ });
+}
+function matchComplete285(q,input){
+ if(!Array.isArray(input)||!q?.left?.length||input.length!==q.left.length)return null;
+ const map=matchDraft285(q,input);return map.every(x=>x!==null)?map:null;
+}
+function syncMatchAnswers285(e){
+ if(!e)return;
+ e.qs.forEach((q,i)=>{
+  if(q.kind!=='match')return;
+  const raw=e.online25?.locked?e.answers[i]:e.matchDraft?.[i]??e.answers[i];
+  e.answers[i]=matchComplete285(q,raw);
+ });
+}
+function selectMatchLeft(i,j){
+ const e=exam,q=e?.qs[i];
+ if(!e||e.online25?.locked||q?.kind!=='match'||matchIndex285(j,q.left.length)===null)return;
+ e.matchLeft[i]=Number(j);examPage();
+}
+function selectMatchRight(i,j){
+ const e=exam,q=e?.qs[i];
+ if(!e||e.online25?.locked||q?.kind!=='match')return;
+ const left=matchIndex285(e.matchLeft[i],q.left.length),right=matchIndex285(j,q.right.length);
+ if(left===null||right===null)return;
+ const draft=matchDraft285(q,e.matchDraft[i]??e.answers[i]);
+ for(let k=0;k<draft.length;k++)if(draft[k]===right)draft[k]=null;
+ draft[left]=right;e.matchDraft[i]=draft;e.matchLeft[i]=-1;
+ const answer=matchComplete285(q,draft);
+ if(answer)markAnswer(i,answer);else{e.answers[i]=null;examPage()}
+}
+function clearMatch(i){
+ const e=exam,q=e?.qs[i];
+ if(!e||e.online25?.locked||q?.kind!=='match')return;
+ e.matchDraft[i]=Array(q.left.length).fill(null);e.matchLeft[i]=-1;e.answers[i]=null;examPage();
+}
 function matchQuestionHTML(q,i){let d=exam.matchDraft[i]||Array(q.left.length).fill(null),sel=exam.matchLeft[i];return '<div class="muted center">แตะด้านซ้าย แล้วแตะคู่ทางขวา</div><div class="match-grid"><div class="match-col">'+q.left.map((x,j)=>'<button class="match-option '+(sel===j?'selected':d[j]!==null?'linked':'')+'" style="--match:'+matchColors[j]+'" onclick="selectMatchLeft('+i+','+j+')">'+esc(x)+'<small>'+(d[j]!==null?'→ '+(d[j]+1):letters[j])+'</small></button>').join('')+'</div><div class="match-center">'+q.left.map((_,j)=>'<div style="height:83px;color:'+matchColors[j]+'">'+(d[j]!==null?'→':'·')+'</div>').join('')+'</div><div class="match-col">'+q.right.map((x,j)=>{let f=d.indexOf(j);return '<button class="match-option '+(f>=0?'linked':'')+'" style="--match:'+matchColors[Math.max(0,f)]+'" onclick="selectMatchRight('+i+','+j+')">'+esc(x)+'<small>'+(j+1)+(f>=0?' • '+letters[f]:'')+'</small></button>'}).join('')+'</div></div><button class="secondary wide" onclick="clearMatch('+i+')">จับคู่ใหม่</button>'}
 // Listen and repeat: independent of exam answers, timer, scoring, and speech recognition.
 let speakingPractice=null;
@@ -376,10 +418,10 @@ examPage=function(){if(!exam){go('home');return}let e=exam,pages=Math.ceil(e.qs.
 let swipeStart=null;
 document.addEventListener('touchstart',ev=>{if(!['exam','review','practice'].includes(view)||ev.target.closest('button,input,select,textarea,details'))return;let t=ev.touches[0];swipeStart={x:t.clientX,y:t.clientY}}, {passive:true});
 document.addEventListener('touchend',ev=>{if(!swipeStart)return;let t=ev.changedTouches[0],dx=t.clientX-swipeStart.x,dy=t.clientY-swipeStart.y;swipeStart=null;if(Math.abs(dx)>75&&Math.abs(dx)>Math.abs(dy)*1.7){if(view==='exam'&&exam)navigatePage(exam.page+(dx<0?1:-1));if(view==='review')reviewJump(reviewIndex+(dx<0?1:-1))}},{passive:true});
-function correctAnswer(q,a){if(a===null||a===undefined)return false;if(q.kind==='match')return Array.isArray(a)&&a.length===q.map.length&&a.every((v,j)=>v===q.map[j]);if(q.kind==='read')return typeof a==='object'&&a.matched===true;return q.answer===a}
+function correctAnswer(q,a){if(a===null||a===undefined)return false;if(q.kind==='match'){const selected=matchComplete285(q,a),expected=matchComplete285(q,q.map);return !!selected&&!!expected&&selected.every((v,j)=>v===expected[j]);}if(q.kind==='read')return typeof a==='object'&&a.matched===true;return q.answer===a}
 function feedback(score,count){let p=count?score/count:0;return p>=.9?{name:'ดีเยี่ยม',icon:'🏆',bg:'#fff0c3',accent:'#e5ae32',text:'#9a6810',message:'สุดยอดเลย',effect:'gold',sub:'ความตั้งใจของหนูยอดเยี่ยมมาก'}:p>=23/30?{name:'ดีมาก',icon:'🌟',bg:'#ece5ff',accent:'#8467d6',text:'#5942a7',message:'เก่งมาก',effect:'stars',sub:'ทำได้ดีมาก พัฒนาต่อไปนะ'}:p>=.6?{name:'ดี',icon:'🎉',bg:'#e0f5e7',accent:'#53ae80',text:'#267f54',message:'ทำได้ดีเลย',effect:'balloons',sub:'ทุกครั้งที่ฝึกทำให้เราเก่งขึ้น'}:p>=.5?{name:'พอใช้',icon:'💪',bg:'#e4efff',accent:'#6594d1',text:'#3469aa',message:'พยายามได้ดีมาก',effect:'gentle',sub:'มาทบทวนข้อที่ยังไม่เข้าใจกัน'}:{name:'ควรฝึกเพิ่มเติม',icon:'🌱',bg:'#fff1df',accent:'#de9a58',text:'#96642f',message:'ไม่เป็นไรนะ',effect:'gentle',sub:'ทุกครั้งที่ฝึกคือการพัฒนาตัวเอง'};}
 function playChime(effect){if(!settings().effects)return;try{let AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;let ctx=new AC(),notes=effect==='gold'?[523,659,784,1047]:effect==='stars'?[523,659,784]:effect==='balloons'?[523,659,698]:[440,523];ctx.resume().then(()=>{notes.forEach((hz,i)=>{let o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+i*.15;o.type='sine';o.frequency.value=hz;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.055,t+.025);g.gain.exponentialRampToValueAtTime(.0001,t+.24);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+.26)});setTimeout(()=>ctx.close(),1300)}).catch(()=>{})}catch(e){}}
-finishExam=function(timedOut=false){let e=exam;if(!e)return;clearInterval(quizClock);stopMedia();let score=e.qs.reduce((n,q,i)=>n+Number(correctAnswer(q,e.answers[i])),0);result={id:String(Date.now())+Math.random(),profile:profile().id,nickname:e.nickname,grade:e.grade,subject:e.subject,title:e.title,level:e.level,category:e.category,sourceMode:e.sourceMode,lang:e.lang,iqType:e.iqType,listenType:e.listenType,date:new Date().toISOString(),score,count:e.qs.length,ms:Date.now()-e.start,qs:e.qs,answers:e.answers,timedOut,listenTextUsed282:Object.keys(e.listenTextUsed282||{}).length,manual:e.answers.filter(a=>a&&typeof a==='object'&&!Array.isArray(a)&&a.manual).length};db.history.unshift(result);let seen=new Set(db.seen[e.seenKey]||[]);e.qs.filter((q,i)=>isAnswered(e.answers[i])).forEach(q=>seen.add(questionID(q)));db.seen[e.seenKey]=[...seen].slice(-3000);persist();exam=null;view='result';filter='all';reviewIndex=0;render();window.scrollTo(0,0);playChime(feedback(score,result.count).effect)}
+finishExam=function(timedOut=false){let e=exam;if(!e)return;syncMatchAnswers285(e);clearInterval(quizClock);stopMedia();let score=e.qs.reduce((n,q,i)=>n+Number(correctAnswer(q,e.answers[i])),0);result={id:String(Date.now())+Math.random(),profile:profile().id,nickname:e.nickname,grade:e.grade,subject:e.subject,title:e.title,level:e.level,category:e.category,sourceMode:e.sourceMode,lang:e.lang,iqType:e.iqType,listenType:e.listenType,date:new Date().toISOString(),score,count:e.qs.length,ms:Date.now()-e.start,qs:e.qs,answers:e.answers,timedOut,listenTextUsed282:Object.keys(e.listenTextUsed282||{}).length,manual:e.answers.filter(a=>a&&typeof a==='object'&&!Array.isArray(a)&&a.manual).length};db.history.unshift(result);let seen=new Set(db.seen[e.seenKey]||[]);e.qs.filter((q,i)=>isAnswered(e.answers[i])).forEach(q=>seen.add(questionID(q)));db.seen[e.seenKey]=[...seen].slice(-3000);persist();exam=null;view='result';filter='all';reviewIndex=0;render();window.scrollTo(0,0);playChime(feedback(score,result.count).effect)}
 function nicknameFor(r){return r.nickname||db.profiles.find(p=>p.id===r.profile)?.name||'นักเรียน'}
 function taskBars(r){let by={};r.qs.forEach((q,i)=>{let k=q.topic||'ทั่วไป';if(!by[k])by[k]={n:0,c:0};by[k].n++;by[k].c+=Number(correctAnswer(q,r.answers[i]))});return '<div class="panel"><h3>ผลการประเมินแยกตามทักษะ</h3>'+Object.entries(by).map(([k,x])=>'<div style="margin:12px 0"><div class="row"><span>'+esc(k)+'</span><b>'+x.c+'/'+x.n+'</b></div><div class="historybar"><div style="width:'+x.c/x.n*100+'%;background:'+(x.c===x.n?'#66b68f':'#e1b758')+'"></div></div></div>').join('')+(Object.entries(by).some(([k,x])=>x.c<x.n)?'<div class="notice"><b>ทักษะที่ควรทบทวน:</b> '+Object.entries(by).filter(([k,x])=>x.c<x.n).map(([k])=>esc(k)).join('、')+'</div>':'')+'</div>'}
 resultPage=function(){if(!result){go('history');return}let r=result,p=r.count?r.score/r.count:0,t=feedback(r.score,r.count),name=nicknameFor(r),effect=t.effect==='gold'||t.effect==='stars'||t.effect==='balloons';

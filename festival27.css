@@ -368,3 +368,13 @@ body.kindergarten23 .v22-picture-board .v22-object .v22-icon{
 @media(min-width:700px){
   body.kindergarten23 .v22-picture-board.dense{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
+
+/* V2.8.5: draw in SVG coordinates, pin every line to the actual port center. */
+.v22-match .v22-match-connector{width:100%;height:100%;display:block;inset:0;position:absolute;pointer-events:none;overflow:visible}
+.match-feedback285{display:grid;gap:3px;padding:11px 13px;margin:12px 0;border-radius:12px;border:1px solid #b4d9bd;color:#176140;background:#effbef;font-size:15px}
+.match-feedback285.not-all-right285{border-color:#e7b9b9;color:#942f3d;background:#fff1ef}
+.match-feedback285 span{font-size:14px}
+.match-right285{color:#187752;font-weight:850}
+.match-wrong285{color:#c13548;font-weight:850}
+.match-unanswered285{font-size:11px;color:#655378}
+body .v22-match-review .match-wrong-card285{border-color:#d34a55}
