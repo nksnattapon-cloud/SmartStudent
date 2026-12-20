@@ -276,7 +276,7 @@ function kgListenPool(g,d,typ=listenType,lang=language){
   const distinct=[...new Map(shuffle(clips).map(r=>[kgEmojiMap[r.icon]||'chicken',r])).entries()];
   for(const [key,r] of distinct){
    const others=distinct.filter(x=>x[0]!==key).map(x=>kgTok(x[0]));
-   b.add('real-sound','sound|'+key,'ฟังเสียงจริง แล้วเลือกภาพที่ตรงกัน',kgTok(key),others,'เสียงที่ได้ยินคือ '+r.th,{kind:'listen',soundId:r.id,target:key,source:r.name+' • '+r.author+' • '+r.license+' (ตัดทอนและแปลงเป็น MP3)',url:r.url});
+   b.add('real-sound','sound|'+key,'ฟังเสียงจริง แล้วเลือกภาพที่ตรงกัน',kgTok(key),others,'เสียงที่ได้ยินคือ '+r.th,{kind:'listen',soundId:r.id,target:key,source:r.name+' • '+r.author+' • '+r.license,url:r.url});
   }
  }
  for(const r of words)b.add('spoken-word','listen|'+l+'|'+r[0],'ฟังคำศัพท์ แล้วเลือกภาพที่ตรงกัน',kgTok(r[0]),words.filter(w=>w[0]!==r[0]&&w[ix]!==r[ix]).map(w=>kgTok(w[0])),r[ix]+' หมายถึง '+r[1],{kind:'listen',spoken:r[ix],lang:code,target:r[0]});

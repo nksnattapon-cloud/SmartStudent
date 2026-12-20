@@ -58,6 +58,14 @@ function kidsChoose288(c){
  s.items=kidsItems288(c);s.index=0;s.screen='learn';kidsDraw288();window.scrollTo(0,0)
 }
 function kidsMove288(delta){let s=kidsEnsure288();if(s.screen!=='learn')return;stopMedia();s.index=(s.index+delta+s.items.length)%s.items.length;kidsDraw288()}
+const kidsSoundKeys289={elephant:'ช้าง',dog:'สุนัข',cat:'แมว',cow:'วัว',pig:'หมู',chicken:'ไก่ตัวผู้',duck:'เป็ด',bird:'นก',frog:'กบ',sheep:'แกะ',train:'รถไฟ',car:'รถยนต์',helicopter:'เฮลิคอปเตอร์',airplane:'เครื่องบิน',rain:'ฝนตก',clock:'นาฬิกาปลุก',telephone:'โทรศัพท์',drum:'กลอง'};
+function kidsSimulatedSound289(r){return r&&soundData.find(s=>s.th===kidsSoundKeys289[r.k])}
+function kidsPlaySimulated289(){
+ const s=kidsEnsure288();if(s.screen!=='learn')return;
+ const clip=kidsSimulatedSound289(s.items[s.index]);if(!clip)return;
+ stopMedia();playSound(clip.id,'kidsSimStatus289');
+}
+function kidsSoundButton289(r){return kidsSimulatedSound289(r)?'<div style="margin-top:10px"><button class="kids-audio288" onclick="kidsPlaySimulated289()">ฟังเสียงจริง</button><div id="kidsSimStatus289" class="kids-status288" role="status"></div></div>':''}
 function kidsSpeak288(){
  let s=kidsEnsure288(),r=s.screen==='learn'?s.items[s.index]:s.screen==='quiz'&&!s.quiz[s.at].reverse?s.quiz[s.at].target:null;
  if(!r)return;const status=document.getElementById('kidsVoice288');
@@ -85,7 +93,7 @@ function kidsDraw288(){
   }).join('')+'</div><p class="kids-note288">ฝึกครั้งละ 10 ข้อ รับสูงสุด 5 ดาว ไม่รวมคะแนน Ranking</p>';
  }else if(s.screen==='learn'){
   const r=s.items[s.index],other=r.c==='thai'||r.c==='abc'?'':s.lang==='en'?r.th:r.en;
-  h='<h1 class="bighead">'+esc(kidsCategoryName288(s.cat))+'</h1>'+(s.cat==='thai'||s.cat==='abc'?'':language)+'<div class="kids-card288"><p class="kids-note288">'+(s.index+1)+' / '+s.items.length+'</p><div class="kids-large288">'+kidsVisual288(r)+'</div><div class="kids-word288">'+esc(kidsLabel288(r,s.lang))+'</div><div class="kids-translation288">'+esc(other)+'</div><button class="kids-audio288" onclick="kidsSpeak288()">ฟังแล้วพูดตาม</button><div id="kidsVoice288" class="kids-status288" aria-live="polite"></div><div class="kids-row288"><button class="kids-secondary288" onclick="kidsMove288(-1)">‹ ก่อนหน้า</button><button class="kids-secondary288" onclick="kidsMove288(1)">ถัดไป ›</button></div></div><button class="kids-primary288" onclick="kidsStart288()">ลองตอบ 10 ข้อ</button><p class="kids-note288">ไม่มีจับเวลา เด็กค่อย ๆ เรียนรู้ได้ตามสบาย</p>';
+  h='<h1 class="bighead">'+esc(kidsCategoryName288(s.cat))+'</h1>'+(s.cat==='thai'||s.cat==='abc'?'':language)+'<div class="kids-card288"><p class="kids-note288">'+(s.index+1)+' / '+s.items.length+'</p><div class="kids-large288">'+kidsVisual288(r)+'</div><div class="kids-word288">'+esc(kidsLabel288(r,s.lang))+'</div><div class="kids-translation288">'+esc(other)+'</div><button class="kids-audio288" onclick="kidsSpeak288()">ฟังแล้วพูดตาม</button>'+kidsSoundButton289(r)+'<div id="kidsVoice288" class="kids-status288" aria-live="polite"></div><div class="kids-row288"><button class="kids-secondary288" onclick="kidsMove288(-1)">‹ ก่อนหน้า</button><button class="kids-secondary288" onclick="kidsMove288(1)">ถัดไป ›</button></div></div><button class="kids-primary288" onclick="kidsStart288()">ลองตอบ 10 ข้อ</button><p class="kids-note288">ไม่มีจับเวลา เด็กค่อย ๆ เรียนรู้ได้ตามสบาย</p>';
  }else if(s.screen==='quiz'){
   let q=s.quiz[s.at],done=s.selected!==null,ok=s.selected===q.answer;
   h='<div class="kids-top288"><b>ข้อ '+(s.at+1)+' / 10</b><span>'+esc(kidsCategoryName288(s.cat))+'</span></div><div class="kids-progress288"><i style="width:'+((s.at+(done?1:0))*10)+'%"></i></div><div class="kids-card288"><h2>'+(q.reverse?'ภาพนี้คืออะไร?':'เลือกภาพที่ตรงกับคำ')+'</h2>'+(q.reverse?'<div class="kids-large288">'+kidsVisual288(q.target)+'</div>':'<div class="kids-word288">'+esc(kidsLabel288(q.target,s.lang))+'</div><button class="kids-audio288" onclick="kidsSpeak288()">ฟังคำศัพท์</button><div id="kidsVoice288" class="kids-status288" aria-live="polite"></div>')+'<div class="kids-optiongrid288">'+q.choices.map((r,i)=>'<button class="kids-opt288'+(done?(i===q.answer?' right':i===s.selected?' wrong':''):'')+'" '+(done?'disabled':'')+' onclick="kidsAnswer288('+i+')">'+(q.reverse?esc(kidsLabel288(r,s.lang)):kidsVisual288(r))+'</button>').join('')+'</div>'+(done?'<div class="kids-feedback288'+(ok?'':' wrong')+'" role="status">'+(ok?'เก่งมาก! ตอบถูกแล้ว':'ไม่เป็นไร ลองจำคำนี้นะ')+'<div>'+esc(kidsLabel288(q.target,s.lang))+'</div></div><button class="kids-primary288" onclick="kidsNext288()">'+(s.at===9?'รับดาว':'ข้อต่อไป ›')+'</button>':'')+'</div>';

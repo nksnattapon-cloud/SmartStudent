@@ -1,6 +1,7 @@
 "use strict";
 // The same original illustrations serve kindergarten and the independent pre-K room.
 // Legacy keys and answers stay stable for old saved tests.
+kgEmojiMap['🐦']='bird';
 const kidsArtMap288=Object.fromEntries(kidsArt288.map(x=>[x.k,x]));
 function kidsSprite288(r, label=r.th){
  const px=r.cols===1?0:r.x/(r.cols-1)*100,py=r.rows===1?0:r.y/(r.rows-1)*100;
