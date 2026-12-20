@@ -1,0 +1,26 @@
+/* Optional online profile photo layered over the original 3D avatar as fallback. */
+.photo-wrap287{display:inline-grid;position:relative;vertical-align:middle;flex:none;isolation:isolate;min-width:0}
+.photo-wrap287>.avatar24,.photo-wrap287>.rank-avatar286{grid-area:1/1;margin:0}
+.photo-wrap287>.photo-online-img287{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;border:2px solid #ffe5a4;box-shadow:0 2px 6px #0a15374d;background:#f2e9da}
+.photo-wrap287.photo-large287{display:block;width:100%;height:100%;aspect-ratio:1}
+.photo-large287>.rank-character286{width:100%;height:100%}
+.photo-large287>.photo-online-img287{inset:5%;width:90%;height:90%;border-radius:50%;border:clamp(2px,1cqw,5px) solid var(--rank-color,#ffe6a0);box-shadow:0 0 0 2px #241d4a,0 7px 13px #0007;background:#112a5e}
+.rank-photo-entry287{margin:10px 14px 12px}
+body.ranking-mode286 .rank-photo-entry287 .photo-entry287{background:linear-gradient(#354b91,#1f2c60);border:1px solid #8ca0dc;color:#fff3ca;font-weight:800}
+.photo-warning287{font-size:13px;line-height:1.6;color:#95560b;background:#fff1cf;border:1px solid #e1b459;border-radius:12px;padding:9px}
+.photo-entry287{margin-top:8px}
+.photo-dialog287{margin:auto;width:min(450px,calc(100% - 24px));max-height:calc(100dvh - 28px);padding:0;border:1px solid var(--line,#d9dce6);border-radius:22px;background:var(--white,#fff);color:var(--ink,#29334c);box-shadow:0 16px 55px #121b4290;color-scheme:normal}
+.photo-dialog287::backdrop{background:#071232b8;backdrop-filter:blur(3px)}
+.photo-panel287{padding:21px 17px;position:relative;max-height:calc(100dvh - 32px);overflow:auto}
+.photo-panel287 h2{margin:0 38px 12px 0;font-size:21px;line-height:1.4}
+.photo-panel287 p{line-height:1.65}
+.photo-close287{position:absolute;top:13px;right:12px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface2);color:var(--ink);font-size:25px}
+.photo-preview287,.photo-published287{display:flex;align-items:center;gap:12px;padding:13px;background:var(--surface2);border:1px solid var(--line);border-radius:16px;margin:12px 0;min-width:0}
+.photo-preview287>.avatar24,.photo-published287>img{width:66px;height:66px;flex:0 0 66px;object-fit:cover;border-radius:50%;border:2px solid #d6b05c}
+.photo-preview287 div,.photo-published287 div{min-width:0;overflow-wrap:anywhere}
+.photo-preview287 small,.photo-published287 small{display:block;font-size:12px;color:var(--sub);margin-top:3px}
+.photo-status287{border-radius:12px;padding:10px;background:var(--surface2);font-weight:700;color:var(--ink);font-size:14px}
+.photo-help287{font-size:13px;color:var(--sub);margin:12px 0}
+.photo-panel287 .room-consent25{margin:13px 0;line-height:1.65}
+.photo-panel287>.secondary,.photo-panel287 form+.secondary{margin-top:10px}
+.photo-panel287 #photoStatus287{min-height:1.4em;white-space:pre-wrap}

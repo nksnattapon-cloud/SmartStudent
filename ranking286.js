@@ -21,11 +21,11 @@ function rankPodium286(place,row){
  if(!row)return '<div class="rank-podium286 rank-place'+place+' rank-empty286" aria-label="อันดับ '+place+' ยังว่าง"><div class="rank-plaque286"><strong>'+place+'</strong><small>ยังว่าง</small></div></div>';
  const name=esc(row.nickname||'นักเรียน');
  return '<div class="rank-podium286 rank-place'+place+(row.mine?' rank-mine286':'')+'" aria-label="อันดับ '+place+' '+name+' '+rankFormat286(row.score)+' คะแนน">'+
- '<div class="rank-person286">'+rankAvatar286(row.avatar,true)+(place===1?'<span class="rank-crown286" aria-hidden="true"></span>':'')+'</div>'+
+ '<div class="rank-person286">'+rankPhotoAvatar287(row,true)+(place===1?'<span class="rank-crown286" aria-hidden="true"></span>':'')+'</div>'+
  '<div class="rank-plaque286"><strong class="rank-place-num286">'+place+'</strong><b title="'+name+'">'+name+'</b><span>'+rankFormat286(row.score)+'</span></div></div>';
 }
 function rankRow286(r){
- return '<div class="rank-row286'+(r.mine?' rank-own-row286':'')+'"><span class="rank-row-number286">'+rankFormat286(r.rank)+'</span>'+rankAvatar286(r.avatar)+'<b class="rank-name286" title="'+esc(r.nickname||'นักเรียน')+'">'+esc(r.nickname||'นักเรียน')+(r.mine?' <small>ฉัน</small>':'')+'</b><strong>'+rankFormat286(r.score)+'</strong></div>';
+ return '<div class="rank-row286'+(r.mine?' rank-own-row286':'')+'"><span class="rank-row-number286">'+rankFormat286(r.rank)+'</span>'+rankPhotoAvatar287(r)+'<b class="rank-name286" title="'+esc(r.nickname||'นักเรียน')+'">'+esc(r.nickname||'นักเรียน')+(r.mine?' <small>ฉัน</small>':'')+'</b><strong>'+rankFormat286(r.score)+'</strong></div>';
 }
 function rankDraw286(){
  if(view!=='ranking')return;
@@ -34,7 +34,7 @@ function rankDraw286(){
  const ownRank=Number(me?.rank||0),ownOffset=ownRank>3?Math.floor((ownRank-4)/30)*30:0;
  const periods=[['week','สัปดาห์นี้'],['month','เดือนนี้'],['all','ทั้งหมด']];
  const info='<details class="rank-rules286"><summary>วิธีคิดคะแนน Ranking</summary><div class="rank-weight286"><span>ง่าย <b>×1</b></span><span>ปานกลาง <b>×2</b></span><span>ยาก <b>×3</b></span></div><p>คิดคะแนนจากสถิติสูงสุดของแต่ละวิชา × ชั้นเรียน × ระดับความยาก ในช่วงเวลาที่เลือก ไม่บวกคะแนนซ้ำ หากคะแนนเท่ากัน ผู้ที่เข้าร่วมก่อนอยู่ลำดับก่อน</p><p>คะแนนรวมใช้ข้อสอบออนไลน์ที่ตรวจจากเซิร์ฟเวอร์เท่านั้น ไม่รวมเกม ฝึกพูด ห้องติว ข้อสอบนำเข้า และการเล่นออฟไลน์ ผู้เรียนที่เข้าร่วมแล้วทุกคนมีอันดับในรายการรวม แม้ได้ 0 คะแนน</p><p>สัปดาห์เริ่มวันจันทร์ตามเวลาไทย ข้อมูลในช่วงสัปดาห์และเดือนเริ่มนับจากข้อมูลที่ระบบยังเก็บได้และหลังอัปเดตนี้ ส่วนคะแนนห้องเรียนเดิมไม่เปลี่ยน</p><p>กรองชั้นหรือวิชาเฉพาะผู้ที่มีผลสอบในหมวดนั้น ผู้ที่ไม่เปิดเผยรายวิชายังติดอันดับแต่ไม่เปิดชื่อบนกระดานที่กรอง</p></details>';
- const own=me?'<section class="rank-own286">'+rankAvatar286(me.avatar)+'<div><small>อันดับของคุณ</small><b>'+(ownRank?'#'+rankFormat286(ownRank):'ยังไม่มีอันดับในหมวดนี้')+'</b></div><strong>'+rankFormat286(me.score)+' <small>คะแนน</small></strong>'+(ownRank>3&&ownOffset!==rank286.offset?'<button class="rank-show-me286" onclick="rankFindMe286()">ดูอันดับของฉัน</button>':'')+'</section>':
+ const own=me?'<section class="rank-own286">'+rankPhotoAvatar287({...me,mine:true})+'<div><small>อันดับของคุณ</small><b>'+(ownRank?'#'+rankFormat286(ownRank):'ยังไม่มีอันดับในหมวดนี้')+'</b></div><strong>'+rankFormat286(me.score)+' <small>คะแนน</small></strong>'+(ownRank>3&&ownOffset!==rank286.offset?'<button class="rank-show-me286" onclick="rankFindMe286()">ดูอันดับของฉัน</button>':'')+'</section>':
  (loaded?'<section class="rank-join286"><b>ทุกคนมีโอกาสติดอันดับ</b><p>เข้าร่วมด้วยชื่อเล่นและตัวละคร แล้วเริ่มทำข้อสอบออนไลน์</p><button onclick="rankJoinPrompt286(false)">เข้าร่วม Ranking</button></section>':'');
  mainContent('<div class="rank-screen286"><div class="rank-header286"><div class="rank-brand286">Smart <b>Student</b></div><h1>จัดอันดับนักเรียน</h1><button class="rank-refresh286" aria-label="รีเฟรชอันดับ" onclick="rankLoad286()" '+(rank286.busy?'disabled':'')+'>↻</button></div>'+
  '<div class="rank-filters286"><div class="rank-period286" role="group" aria-label="ช่วงเวลา">'+periods.map(([v,l])=>'<button aria-pressed="'+(rank286.period===v)+'" class="'+(rank286.period===v?'selected':'')+'" onclick="rankFilter286(\'period\',\''+v+'\')">'+l+'</button>').join('')+'</div><div class="rank-selects286"><select aria-label="ระดับชั้น" onchange="rankFilter286(\'grade\',this.value)">'+rankOptions286(grades,rank286.grade,'ทุกระดับชั้น',x=>x)+'</select><select aria-label="วิชา" onchange="rankFilter286(\'subject\',this.value)">'+rankOptions286(rankSubjects286,rank286.subject,'ทุกวิชา',subName)+'</select></div></div>'+
@@ -43,7 +43,7 @@ function rankDraw286(){
  (rank286.error?'<div class="rank-error286" role="alert">'+esc(rank286.error)+'<button onclick="rankLoad286()">ลองใหม่</button></div>':'')+
  (loaded&&count>3?'<section class="rank-list286" aria-label="รายชื่อผู้เล่นอันดับ 4 เป็นต้นไป">'+rows.map(rankRow286).join('')+(rows.length?'':'<p class="rank-empty-list286">ไม่พบอันดับในหน้านี้</p>')+'</section><div class="rank-pagination286"><button onclick="rankPageOffset286(-30)" '+(rank286.offset===0||rank286.busy?'disabled':'')+'>‹ ก่อนหน้า</button><span>'+(rows.length?rankFormat286(rank286.offset+4)+'–'+rankFormat286(last):'—')+' / '+rankFormat286(count)+'</span><button onclick="rankPageOffset286(30)" '+(last>=count||rank286.busy?'disabled':'')+'>ถัดไป ›</button></div>':'')+
  (loaded&&count===0?'<div class="rank-empty-list286">ยังไม่มีผู้เล่นในช่วงเวลาหรือหมวดนี้<br>เลือกทั้งหมด หรือเริ่มทำข้อสอบออนไลน์</div>':'')+
- own+info+'</div>');
+ own+(me?'<div class="rank-photo-entry287">'+photoButton287('ตั้งค่ารูปโปรไฟล์ออนไลน์')+photoNote287()+'</div>':'')+info+'</div>');
 }
 async function rankLoad286(){
  const req=++rank286.sequence,pid=profile().id,filters={period:rank286.period,grade:rank286.grade,subject:rank286.subject,offset:rank286.offset};
@@ -98,7 +98,7 @@ function rankJoinPrompt286(resume){
   return;
  }
  const avatar=cur.kind==='preset'?cur.index:0;
- roomDialog25('<h2>เข้าร่วม Ranking</h2><div class="room-account26">'+avatarHTML24({kind:'preset',index:avatar})+'<div><b>'+esc(name)+'</b><small>โปรไฟล์ Smart Student</small></div></div><p>ทำข้อสอบออนไลน์เพื่อให้ชื่อเล่นของคุณติดอันดับ พร้อมสะสมคะแนนห้องเรียนตามปกติ</p><form id="rankJoinForm286"><label class="room-consent25"><input type="checkbox" id="rankConsent286" required> ยินยอมให้แสดงชื่อเล่น ตัวละคร คะแนนรวมและอันดับออนไลน์ (หากเป็นเด็ก ให้ผู้ปกครองอนุญาตก่อน)</label><label class="room-consent25"><input type="checkbox" id="rankShare286"> อนุญาตแสดงชื่อเล่นในอันดับแยกชั้น/วิชาและคะแนนรายวิชา</label><p class="muted">ไม่มีการส่งรูปถ่ายจริงไปที่ Ranking • ออกจากห้องเรียนหรือจัดการการเปิดเผยได้ในหน้าห้องเรียน</p><p id="rankJoinStatus286" role="status"></p><button class="primary wide" type="submit">'+(resume?'เข้าร่วมและเริ่มข้อสอบ':'เข้าร่วม')+'</button></form>'+offline);
+ roomDialog25('<h2>เข้าร่วม Ranking</h2><div class="room-account26">'+avatarHTML24({kind:'preset',index:avatar})+'<div><b>'+esc(name)+'</b><small>โปรไฟล์ Smart Student</small></div></div><p>ทำข้อสอบออนไลน์เพื่อให้ชื่อเล่นของคุณติดอันดับ พร้อมสะสมคะแนนห้องเรียนตามปกติ</p><form id="rankJoinForm286"><label class="room-consent25"><input type="checkbox" id="rankConsent286" required> ยินยอมให้แสดงชื่อเล่น ตัวละคร คะแนนรวมและอันดับออนไลน์ (หากเป็นเด็ก ให้ผู้ปกครองอนุญาตก่อน)</label><label class="room-consent25"><input type="checkbox" id="rankShare286"> อนุญาตแสดงชื่อเล่นในอันดับแยกชั้น/วิชาและคะแนนรายวิชา</label><p class="muted">รูปจริงจะไม่ถูกส่งจนกว่าจะเปิดอนุญาตจากเมนูรูปโปรไฟล์ออนไลน์ • จัดการการเปิดเผยได้ทุกเมื่อ</p><p id="rankJoinStatus286" role="status"></p><button class="primary wide" type="submit">'+(resume?'เข้าร่วมและเริ่มข้อสอบ':'เข้าร่วม')+'</button></form>'+offline);
  if(resume)$('#rankOffline286').addEventListener('click',()=>rankOffline286(pid));
  $('#rankJoinForm286').addEventListener('submit',async event=>{
   event.preventDefault();if(profile().id!==pid||!$('#rankConsent286')?.checked)return;
