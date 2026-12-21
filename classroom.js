@@ -79,11 +79,12 @@ startExam=async function(){
  const pid=profile().id,token=roomToken25(pid);
  if(!token||subject==='read'||sourceMode==='custom')return roomPriorStart25();
  if(roomStarting25)return;roomStarting25=true;
- const snapshot={g:grade,s:subject,d:level,cat:category,lang:language,iq:iqType,listen:listenType,pictureVersion:290,pictureAvoid:grades.indexOf(grade)<3?kgRecentPictures285(grade,subject,level,category):[]},title=titleFor(),nickname=profile().name,limit=settings().limit||0,prev=view;
+ const snapshot={g:grade,s:subject,d:level,cat:category,lang:language,iq:iqType,listen:listenType,pictureVersion:292,pictureAvoid:grades.indexOf(grade)<3?kgRecentPictures285(grade,subject,level,category):[]},title=titleFor(),nickname=profile().name,limit=settings().limit||0,prev=view;
  const button=[...$('#app').querySelectorAll('button')].find(x=>x.getAttribute('onclick')==='startExam()');if(button){button.disabled=true;button.textContent='กำลังโหลดข้อสอบออนไลน์…'}
  try{
   const v=await roomCall25('begin',{params:snapshot},token);
   if(profile().id!==pid||view!==prev||grade!==snapshot.g||subject!==snapshot.s||level!==snapshot.d||category!==snapshot.cat||language!==snapshot.lang||listenType!==snapshot.listen||iqType!==snapshot.iq||sourceMode==='custom')return;
+  if(String(snapshot.cat).startsWith('L292:')&&(!v.qs?.every(q=>lessonSelected292(snapshot.g,snapshot.s,snapshot.cat).some(l=>l.id===q.lessonId))||!v.qs?.length))throw Error('กรุณาอัปเดตระบบข้อสอบออนไลน์ก่อนเลือกบทเรียน');
   if(!v.id||v.qs?.length!==30)throw Error('ข้อสอบออนไลน์ไม่สมบูรณ์');
   stopMedia();exam={id:Date.now(),qs:v.qs,seenKey:'classroom25|'+snapshot.g+'|'+snapshot.s+'|'+snapshot.d,answers:Array(30).fill(null),matchDraft:{},matchLeft:{},readDraft:{},memSeen:{},index:0,page:0,pageSize:grades.indexOf(snapshot.g)<3||['listen','iq'].includes(snapshot.s)?1:2,start:Date.now(),grade:snapshot.g,subject:snapshot.s,level:snapshot.d,category:snapshot.cat,sourceMode:'original',lang:snapshot.lang,iqType:snapshot.iq,listenType:snapshot.listen,title,nickname,limit,online25:{id:v.id,pid,token}};
   expiryBusy=false;view='exam';render();clearInterval(quizClock);quizClock=setInterval(updateClock,750);window.scrollTo(0,0);autoQuestion();
